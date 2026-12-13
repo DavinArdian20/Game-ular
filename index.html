@@ -178,12 +178,20 @@
       50% { transform: translateY(-14px) scale(1.15); }
     }
 
+    @keyframes emoteFloatUp {
+      0% { transform: translate(-50%, 10px) scale(0.7); opacity: 0; }
+      18% { transform: translate(-50%, -4px) scale(1.08); opacity: 1; }
+      80% { transform: translate(-50%, -22px) scale(1); opacity: 1; }
+      100% { transform: translate(-50%, -36px) scale(0.92); opacity: 0; }
+    }
+
     .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
     .animate-float-drift { animation: floatDrift 7s ease-in-out infinite; }
     .animate-sparkle { animation: sparkleTwinkle 2.4s ease-in-out infinite; }
     .animate-pop { animation: bouncePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
     .animate-dice-roll { animation: diceRollSpin 0.48s ease-in-out; }
     .animate-token-hop { animation: tokenHop 0.28s ease-out; }
+    .animate-emote-pop { animation: emoteFloatUp 2.3s cubic-bezier(0.22, 1, 0.36, 1) forwards; }
 
     /* Custom Scrollbar */
     ::-webkit-scrollbar { width: 7px; height: 7px; }
@@ -393,165 +401,226 @@
     <!-- Top-Left Welcome Pill -->
     <div class="frosted-pill rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5 text-white">
       <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 border-2 border-[#2E234E] flex items-center justify-center shadow-inner shrink-0">
-        <!-- Golden Dice + Crown Icon -->
-        <svg viewBox="0 0 32 32" class="w-6 h-6">
-          <rect x="6" y="8" width="20" height="20" rx="5" fill="#FFF8E1" stroke="#2E234E" stroke-width="2.5" />
-          <circle cx="12" cy="14" r="2" fill="#E53935" />
-          <circle cx="20" cy="14" r="2" fill="#2E234E" />
-          <circle cx="16" cy="18" r="2.2" fill="#FF9800" />
-          <circle cx="12" cy="22" r="2" fill="#2E234E" />
-          <circle cx="20" cy="22" r="2" fill="#E53935" />
-          <path d="M10 8 L13 3 L16 6 L19 3 L22 8 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="1.8" stroke-linejoin="round" />
-        </svg>
+        <span class="text-lg sm:text-xl">🎲</span>
       </div>
-      <div class="leading-tight pr-1">
-        <div class="text-[11px] sm:text-xs font-bold text-sky-100 tracking-wide">Welcome!</div>
-        <div class="text-sm sm:text-base font-extrabold text-white drop-shadow" id="hudPlayerSummary">2 Adventurers</div>
+      <div class="leading-tight">
+        <div class="text-[11px] sm:text-xs font-bold text-sky-100">Welcome, Explorer!</div>
+        <div id="hudPlayerSummary" class="font-fredoka text-sm sm:text-base font-bold tracking-wide">2 Adventurers</div>
       </div>
     </div>
 
-    <!-- Top-Right Circular Frosted Utility Buttons -->
-    <div class="flex items-center gap-2 sm:gap-3">
-      <!-- Sound Toggle Button -->
-      <button id="btnSoundToggle" onclick="toggleSound()" title="Toggle Sound" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
-        <svg id="iconSoundOn" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 fill-amber-300 stroke-[#2E234E] stroke-[1.8]">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" />
-          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" />
-        </svg>
-        <svg id="iconSoundOff" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 hidden fill-slate-300 stroke-[#2E234E] stroke-[1.8]">
-          <path d="M11 5L6 9H2v6h4l5 4V5z" />
-          <line x1="23" y1="9" x2="17" y2="15" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" />
-          <line x1="17" y1="9" x2="23" y2="15" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" />
-        </svg>
+    <!-- Top-Right Quick Utility Buttons -->
+    <div class="flex items-center gap-2 sm:gap-2.5">
+      <button type="button" onclick="toggleSound()" title="Toggle Sound" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
+        <span id="iconSoundOn" class="text-lg">🔊</span>
+        <span id="iconSoundOff" class="hidden text-lg">🔇</span>
       </button>
-
-      <!-- Quick Rules Button -->
-      <button onclick="openModal('modalHowToPlay')" title="How to Play" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
-        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6">
-          <circle cx="12" cy="12" r="9.5" fill="#FFE082" stroke="#2E234E" stroke-width="2" />
-          <text x="12" y="16.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#2E234E">?</text>
-        </svg>
-      </button>
-
-      <!-- Fullscreen Toggle -->
-      <button onclick="toggleFullscreen()" title="Fullscreen" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
-        <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-white stroke-[2.5] fill-none" stroke-linecap="round" stroke-linejoin="round">
-          <polyline points="15 3 21 3 21 9" />
-          <polyline points="9 21 3 21 3 15" />
-          <line x1="21" y1="3" x2="14" y2="10" />
-          <line x1="3" y1="21" x2="10" y2="14" />
-        </svg>
+      <button type="button" onclick="toggleFullscreen()" title="Fullscreen" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
+        <span class="text-base sm:text-lg">⛶</span>
       </button>
     </div>
   </header>
 
-  <!-- ==================== VIEW 1: FANTASY LOBBY SCREEN ==================== -->
-  <main id="lobbyView" class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 pb-6 pt-1">
+  <!-- ==================== VIEW 1: FANTASY LOBBY ==================== -->
+  <main id="lobbyView" class="relative z-10 flex-1 flex flex-col items-center justify-center px-4 py-3 sm:py-4">
 
-    <!-- HERO TITLE LOGO (Inspired by Quiz Quest Emblem) -->
-    <div class="relative flex flex-col items-center mb-3 sm:mb-4 select-none">
-      <!-- Golden Crown Perched on Top-Left of Title -->
-      <svg viewBox="0 0 80 60" class="w-14 h-11 sm:w-16 sm:h-12 -mb-3 -ml-44 sm:-ml-60 -rotate-12 z-20 drop-shadow-md">
-        <path d="M10 46 L6 16 L26 30 L40 10 L54 30 L74 16 L70 46 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="4" stroke-linejoin="round" />
-        <rect x="10" y="44" width="60" height="9" rx="4" fill="#FF9800" stroke="#2E234E" stroke-width="3.5" />
-        <circle cx="40" cy="28" r="4" fill="#FF5252" />
-        <circle cx="22" cy="34" r="3" fill="#40C4FF" />
-        <circle cx="58" cy="34" r="3" fill="#69F0AE" />
-      </svg>
-
-      <!-- Decorative Sparkles -->
-      <svg viewBox="0 0 24 24" class="w-6 h-6 text-amber-300 absolute -left-6 sm:-left-10 top-6 animate-sparkle">
-        <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="#FFE566" stroke="#2E234E" stroke-width="1.5" />
-      </svg>
-      <svg viewBox="0 0 24 24" class="w-5 h-5 text-amber-300 absolute -right-5 sm:-right-9 top-2 animate-sparkle" style="animation-delay: 0.8s">
-        <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="#FFE566" stroke="#2E234E" stroke-width="1.5" />
-      </svg>
-
-      <!-- Cute Ladder & Friendly Green Snake Emblem on Top-Right -->
-      <svg viewBox="0 0 74 74" class="w-14 h-14 sm:w-16 sm:h-16 absolute -right-6 sm:-right-12 top-5 rotate-12 z-20 drop-shadow">
-        <!-- Mini Ladder -->
-        <rect x="14" y="10" width="6" height="52" rx="3" fill="#C97A3E" stroke="#2E234E" stroke-width="2.5" />
-        <rect x="34" y="10" width="6" height="52" rx="3" fill="#C97A3E" stroke="#2E234E" stroke-width="2.5" />
-        <line x1="18" y1="22" x2="36" y2="22" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
-        <line x1="18" y1="36" x2="36" y2="36" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
-        <line x1="18" y1="50" x2="36" y2="50" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
-        <!-- Cute Coiled Friendly Snake -->
-        <path d="M46 58 C62 58 64 42 48 39 C34 36 36 22 52 22" fill="none" stroke="#2E234E" stroke-width="13" stroke-linecap="round" />
-        <path d="M46 58 C62 58 64 42 48 39 C34 36 36 22 52 22" fill="none" stroke="#66D95A" stroke-width="8" stroke-linecap="round" />
-        <circle cx="55" cy="21" r="8" fill="#66D95A" stroke="#2E234E" stroke-width="2.5" />
-        <circle cx="57" cy="19" r="2" fill="#2E234E" />
-        <path d="M63 22 L69 20 M63 22 L69 25" stroke="#FF5252" stroke-width="2" stroke-linecap="round" />
-      </svg>
-
-      <!-- Main Chunky 3D Title -->
-      <div class="relative text-center leading-none z-10">
-        <h1 class="font-fredoka text-4xl sm:text-6xl font-bold tracking-tight logo-gold">
-          Snake &amp;
-        </h1>
-        <h2 class="font-fredoka text-4xl sm:text-6xl font-bold tracking-tight logo-white -mt-1 sm:-mt-2">
-          Ladder
-        </h2>
+    <!-- Crowned 3D Title Logo & Wooden Subtitle Banner -->
+    <div class="relative flex flex-col items-center text-center mb-3 sm:mb-4 select-none">
+      <!-- Golden Crown & Sparkles -->
+      <div class="relative flex items-center justify-center -mb-2 sm:-mb-3">
+        <span class="animate-sparkle text-amber-300 text-xl sm:text-2xl mr-3 drop-shadow">✦</span>
+        <svg viewBox="0 0 90 54" class="w-16 h-10 sm:w-20 sm:h-12 drop-shadow-md">
+          <path d="M12 44 L6 16 L28 28 L45 8 L62 28 L84 16 L78 44 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="4" stroke-linejoin="round" />
+          <rect x="12" y="42" width="66" height="8" rx="4" fill="#FFA000" stroke="#2E234E" stroke-width="3.5" />
+          <circle cx="6" cy="14" r="4.5" fill="#FFF59D" stroke="#2E234E" stroke-width="2.5" />
+          <circle cx="45" cy="6" r="5" fill="#FFF59D" stroke="#2E234E" stroke-width="2.5" />
+          <circle cx="84" cy="14" r="4.5" fill="#FFF59D" stroke="#2E234E" stroke-width="2.5" />
+        </svg>
+        <span class="animate-sparkle text-amber-300 text-xl sm:text-2xl ml-3 drop-shadow" style="animation-delay:0.8s;">✦</span>
       </div>
 
-      <!-- Wooden Subtitle Plank with Leaf Accents -->
-      <div class="relative -mt-1 z-20 flex items-center">
-        <!-- Left Leaf -->
-        <svg viewBox="0 0 36 36" class="w-8 h-8 -mr-2.5 z-10">
-          <path d="M30 28 C10 30 4 16 10 6 C22 6 32 16 30 28 Z" fill="#76D145" stroke="#2E234E" stroke-width="2.5" />
-          <path d="M28 26 L13 11" stroke="#3E8221" stroke-width="2" stroke-linecap="round" />
-        </svg>
-        <div class="wood-ribbon px-5 sm:px-7 py-1 sm:py-1.5 rounded-full text-amber-100 font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow">
-          Roll &bull; Climb &bull; Conquer
-        </div>
-        <!-- Right Leaf -->
-        <svg viewBox="0 0 36 36" class="w-8 h-8 -ml-2.5 z-10 scale-x-[-1]">
-          <path d="M30 28 C10 30 4 16 10 6 C22 6 32 16 30 28 Z" fill="#76D145" stroke="#2E234E" stroke-width="2.5" />
-          <path d="M28 26 L13 11" stroke="#3E8221" stroke-width="2" stroke-linecap="round" />
-        </svg>
+      <!-- Main Bubbly Logo -->
+      <h1 class="font-fredoka text-4xl sm:text-6xl font-bold leading-none tracking-tight">
+        <span class="logo-gold block">Snake &amp;</span>
+        <span class="logo-white block -mt-1 sm:-mt-2">Ladder</span>
+      </h1>
+
+      <!-- Wooden Ribbon Banner -->
+      <div class="wood-ribbon px-5 sm:px-7 py-1 sm:py-1.5 rounded-full -mt-1 sm:-mt-1.5">
+        <span class="font-fredoka text-xs sm:text-sm font-bold tracking-wider text-amber-100 drop-shadow">
+          Roll • Climb • Conquer
+        </span>
       </div>
     </div>
 
-    <!-- ==================== LOBBY SETUP CARD (PLAYER TABS + AVATARS) ==================== -->
+    <!-- ==================== LOBBY SETUP CARD (LOCAL & ONLINE MULTIPLAYER) ==================== -->
     <section class="frosted-card w-full max-w-3xl rounded-3xl p-4 sm:p-6 mb-4 sm:mb-5 animate-pop">
 
-      <!-- Player Count Segmented Tabs -->
-      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
-        <div class="flex items-center gap-2">
-          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 border-2 border-[#2E234E] font-fredoka text-sm font-bold text-[#2E234E]">
-            👥
-          </span>
-          <span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">Jumlah Pemain</span>
+      <!-- Main Mode Switcher: Local vs Online Multiplayer -->
+      <div class="grid grid-cols-2 bg-[#2E234E]/10 p-1.5 rounded-2xl border-2 border-[#2E234E]/20 gap-1.5 mb-4">
+        <button type="button" id="modeTabLocal" onclick="switchLobbyMode('local')" class="px-3 py-2.5 rounded-xl font-fredoka font-bold text-xs sm:text-base transition-all cursor-pointer">
+          🎮 Lokal (Offline / Bot)
+        </button>
+        <button type="button" id="modeTabOnline" onclick="switchLobbyMode('online')" class="px-3 py-2.5 rounded-xl font-fredoka font-bold text-xs sm:text-base transition-all cursor-pointer flex items-center justify-center gap-1.5">
+          <span>🌐 Online Multiplayer</span>
+          <span id="onlineConnBadge" class="w-2.5 h-2.5 rounded-full bg-amber-400 border border-[#2E234E]" title="Status Koneksi"></span>
+        </button>
+      </div>
+
+      <!-- SUB-VIEW A: LOCAL MODE SETUP -->
+      <div id="localSetupSection">
+        <!-- Player Count Segmented Tabs -->
+        <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+          <div class="flex items-center gap-2">
+            <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 border-2 border-[#2E234E] font-fredoka text-sm font-bold text-[#2E234E]">
+              👥
+            </span>
+            <span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">Jumlah Pemain</span>
+          </div>
+
+          <!-- Segmented Tab Bar: 2, 3, 4 Players -->
+          <div class="grid grid-cols-3 bg-[#2E234E]/10 p-1.5 rounded-2xl border-2 border-[#2E234E]/20 gap-1.5" role="tablist">
+            <button type="button" onclick="setPlayerCount(2)" id="tab-2" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+              2 Players
+            </button>
+            <button type="button" onclick="setPlayerCount(3)" id="tab-3" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+              3 Players
+            </button>
+            <button type="button" onclick="setPlayerCount(4)" id="tab-4" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+              4 Players
+            </button>
+          </div>
         </div>
 
-        <!-- Segmented Tab Bar: 2, 3, 4 Players -->
-        <div class="grid grid-cols-3 bg-[#2E234E]/10 p-1.5 rounded-2xl border-2 border-[#2E234E]/20 gap-1.5" role="tablist">
-          <button type="button" onclick="setPlayerCount(2)" id="tab-2" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
-            2 Players
-          </button>
-          <button type="button" onclick="setPlayerCount(3)" id="tab-3" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
-            3 Players
-          </button>
-          <button type="button" onclick="setPlayerCount(4)" id="tab-4" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
-            4 Players
-          </button>
+        <!-- Active Player Avatar Slots Grid -->
+        <div id="playerSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+          <!-- Dynamically rendered player cards -->
         </div>
       </div>
 
-      <!-- Active Player Avatar Slots Grid -->
-      <div id="playerSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
-        <!-- Dynamically rendered player cards -->
+      <!-- SUB-VIEW B: ONLINE MULTIPLAYER SETUP & WAITING ROOM -->
+      <div id="onlineSetupSection" class="hidden">
+        <!-- Online Error / Info Toast Banner -->
+        <div id="onlineAlertBanner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-rose-100 border-2 border-rose-400 text-rose-900 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2">
+          <span id="onlineAlertText">Pesan status</span>
+          <button type="button" onclick="hideOnlineAlert()" class="text-rose-700 font-black px-1.5 cursor-pointer">✕</button>
+        </div>
+
+        <!-- Step 1: Not yet inside a Room -->
+        <div id="onlineJoinCreateBox" class="space-y-4">
+          <!-- My Online Profile Card -->
+          <div class="rounded-2xl p-3.5 bg-white/95 border-2 border-[#2E234E] shadow-[0_4px_0_rgba(46,35,78,0.18)]">
+            <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
+              <div id="onlineMyAvatarPreview" class="w-14 h-14 rounded-2xl border-[2.5px] border-[#2E234E] shrink-0 overflow-hidden bg-rose-100 mx-auto sm:mx-0"></div>
+              <div class="flex-1">
+                <label for="onlineNicknameInput" class="block text-xs font-extrabold uppercase tracking-wider text-slate-500 mb-1">
+                  Nickname Petualang Kamu
+                </label>
+                <input
+                  id="onlineNicknameInput"
+                  type="text"
+                  maxlength="14"
+                  placeholder="Masukkan namamu..."
+                  oninput="updateOnlineProfileName(this.value)"
+                  class="w-full font-extrabold text-sm sm:text-base text-[#2E234E] bg-slate-100 focus:bg-amber-50 border-2 border-slate-300 focus:border-[#2E234E] rounded-xl px-3 py-2 outline-none"
+                />
+              </div>
+            </div>
+
+            <div class="text-[11px] font-extrabold text-slate-500 mb-1.5">Pilih Avatar Karakter:</div>
+            <div id="onlineAvatarPicker" class="grid grid-cols-6 gap-2"></div>
+          </div>
+
+          <!-- Create Room vs Join Room Grid -->
+          <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+            <!-- Create Room Card -->
+            <div class="rounded-2xl p-3.5 bg-gradient-to-br from-amber-50 to-yellow-100/80 border-2 border-[#2E234E] flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">🏰 Buat Room Baru</div>
+                <p class="text-xs font-bold text-slate-600 mt-0.5">Buat kode room 5 huruf &amp; undang hingga 4 teman bermain bersama.</p>
+              </div>
+              <button type="button" id="btnCreateRoom" onclick="createOnlineRoom()" class="btn-play-gold w-full py-2.5 px-4 rounded-xl font-fredoka text-base sm:text-lg font-bold text-[#4A2808] cursor-pointer">
+                + Buat Room
+              </button>
+            </div>
+
+            <!-- Join Room Card -->
+            <div class="rounded-2xl p-3.5 bg-gradient-to-br from-sky-50 to-indigo-100/80 border-2 border-[#2E234E] flex flex-col justify-between gap-2.5">
+              <div>
+                <div class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">🔑 Gabung Room</div>
+                <p class="text-xs font-bold text-slate-600 mt-0.5">Masukkan kode room dari temanmu untuk langsung masuk.</p>
+              </div>
+              <div class="flex items-center gap-2">
+                <input
+                  id="joinRoomCodeInput"
+                  type="text"
+                  maxlength="5"
+                  placeholder="KODE"
+                  oninput="this.value = this.value.toUpperCase().replace(/[^A-Z0-9]/g, '')"
+                  class="w-28 sm:w-32 text-center font-fredoka font-bold tracking-widest text-base sm:text-lg uppercase bg-white border-2 border-[#2E234E] rounded-xl py-2 px-2 outline-none focus:bg-amber-50"
+                />
+                <button type="button" id="btnJoinRoom" onclick="joinOnlineRoom()" class="flex-1 py-2.5 px-3 rounded-xl bg-indigo-600 hover:bg-indigo-500 text-white font-fredoka font-bold text-sm sm:text-base border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">
+                  Gabung
+                </button>
+              </div>
+            </div>
+          </div>
+        </div>
+
+        <!-- Step 2: Inside Live Online Waiting Room -->
+        <div id="onlineWaitingRoomBox" class="hidden space-y-3.5 animate-pop">
+          <!-- Room Code Header Strip -->
+          <div class="rounded-2xl p-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 border-2 border-[#2E234E] text-white flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-md">
+            <div class="text-center sm:text-left">
+              <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">Kode Room Online (Bagikan ke Teman)</div>
+              <div id="waitingRoomCodeDisplay" class="font-fredoka text-3xl sm:text-4xl font-bold tracking-[0.2em] text-amber-300 drop-shadow">
+                -----
+              </div>
+            </div>
+
+            <div class="flex items-center gap-2">
+              <button type="button" onclick="copyRoomCode()" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-[#2E234E] font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5">
+                <span>📋</span>
+                <span id="copyCodeBtnText">Salin Kode</span>
+              </button>
+              <button type="button" onclick="leaveOnlineRoom()" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">
+                Keluar Room
+              </button>
+            </div>
+          </div>
+
+          <!-- Live Players Roster in Waiting Room -->
+          <div>
+            <div class="flex items-center justify-between mb-2 px-1">
+              <span class="font-fredoka text-sm sm:text-base font-bold text-[#2E234E]">
+                Pemain di Room (<span id="waitingPlayerCount">1</span>/4)
+              </span>
+              <span id="waitingRoomRoleHint" class="text-xs font-extrabold text-indigo-700">
+                Menunggu pemain lain bergabung...
+              </span>
+            </div>
+            <div id="onlineRosterGrid" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5"></div>
+          </div>
+        </div>
       </div>
     </section>
 
     <!-- ==================== PRIMARY & SECONDARY ACTION BUTTONS (MATCHING REFERENCE) ==================== -->
     <div class="flex flex-col items-center w-full max-w-md gap-3.5">
-      <!-- Giant Golden PLAY Button -->
-      <button type="button" onclick="startGame()" class="btn-play-gold w-64 sm:w-72 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
+      <!-- Giant Golden PLAY Button (Local Mode) -->
+      <button id="btnLocalPlay" type="button" onclick="startGame()" class="btn-play-gold w-64 sm:w-72 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
         <svg viewBox="0 0 28 28" class="w-7 h-7 sm:w-8 sm:h-8 fill-[#4A2808] group-hover:scale-110 transition-transform">
           <path d="M7 4.5 C7 3.2 8.5 2.4 9.6 3.1 L24.2 12.6 C25.2 13.3 25.2 14.7 24.2 15.4 L9.6 24.9 C8.5 25.6 7 24.8 7 23.5 Z" />
         </svg>
         <span class="font-fredoka text-3xl sm:text-4xl font-bold text-[#4A2808] tracking-wide">Play</span>
+      </button>
+
+      <!-- Giant Golden START ONLINE GAME Button (Visible when inside Online Waiting Room) -->
+      <button id="btnOnlineStart" type="button" onclick="startOnlineMatch()" class="hidden btn-play-gold w-72 sm:w-80 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-2.5 cursor-pointer group">
+        <svg viewBox="0 0 28 28" class="w-7 h-7 fill-[#4A2808] group-hover:scale-110 transition-transform">
+          <path d="M7 4.5 C7 3.2 8.5 2.4 9.6 3.1 L24.2 12.6 C25.2 13.3 25.2 14.7 24.2 15.4 L9.6 24.9 C8.5 25.6 7 24.8 7 23.5 Z" />
+        </svg>
+        <span id="btnOnlineStartLabel" class="font-fredoka text-2xl sm:text-3xl font-bold text-[#4A2808] tracking-wide">Mulai Game</span>
       </button>
 
       <!-- Secondary Buttons Row: How to Play & Settings -->
@@ -579,6 +648,18 @@
           </svg>
           <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">Settings</span>
         </button>
+
+        <!-- Leaderboard Button -->
+        <button type="button" onclick="openModal('modalLeaderboard')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
+          <svg viewBox="0 0 36 36" class="w-9 h-8 drop-shadow">
+            <path d="M10 6 H26 V15 C26 20 22.5 23 18 23 C13.5 23 10 20 10 15 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
+            <path d="M10 9 H6 V13 C6 15.5 7.8 17 10 17" fill="none" stroke="#FFE082" stroke-width="2.5" stroke-linecap="round" />
+            <path d="M26 9 H30 V13 C30 15.5 28.2 17 26 17" fill="none" stroke="#FFE082" stroke-width="2.5" stroke-linecap="round" />
+            <rect x="15" y="23" width="6" height="4" fill="#FFA000" stroke="#2E234E" stroke-width="2.2" />
+            <rect x="11" y="27" width="14" height="4" rx="2" fill="#FFCA28" stroke="#2E234E" stroke-width="2.2" />
+          </svg>
+          <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">Leaderboard</span>
+        </button>
       </div>
     </div>
   </main>
@@ -597,17 +678,23 @@
 
         <!-- Player Tokens Layer -->
         <div id="tokensLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+
+        <!-- Floating Quick Emotes Layer (Online Multiplayer) -->
+        <div id="emoteOverlayLayer" class="absolute inset-0 pointer-events-none z-30 overflow-hidden"></div>
       </div>
     </div>
 
     <!-- Right / Bottom: Game Control Panel & Turn HUD -->
-    <aside class="frosted-card w-full max-w-[530px] lg:w-80 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
+    <aside class="frosted-card w-full max-w-[530px] lg:w-80 rounded-3xl p-4 sm:p-5 flex flex-col gap-3">
       <!-- Header Row -->
-      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-2.5">
-        <button type="button" onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-extrabold text-xs text-[#2E234E] flex items-center gap-1.5 transition cursor-pointer">
-          <span>&larr;</span> Lobby
+      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-2.5 gap-2">
+        <button type="button" onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-extrabold text-xs text-[#2E234E] flex items-center gap-1.5 transition cursor-pointer shrink-0">
+          <span>&larr;</span> <span id="btnLeaveMatchText">Lobby</span>
         </button>
-        <span id="boardThemeBadge" class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-extrabold text-xs">
+        <span id="onlineRoomGameBadge" class="hidden px-2.5 py-1 rounded-full bg-indigo-600 text-white font-fredoka font-bold text-xs tracking-wider border border-[#2E234E]">
+          ROOM: -----
+        </span>
+        <span id="boardThemeBadge" class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-extrabold text-xs truncate">
           Sky Kingdom
         </span>
       </div>
@@ -643,6 +730,18 @@
         Selamat datang! Kocok dadu untuk memulai petualangan.
       </div>
 
+      <!-- Quick Emote Bar (Shown in Online Multiplayer Mode) -->
+      <div id="quickEmoteBar" class="hidden bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-2">
+        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mb-1 px-1">Quick Emote</div>
+        <div class="grid grid-cols-5 gap-1">
+          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('👋 Halo!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">👋</button>
+          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('😱 Aduh!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">😱</button>
+          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('🎉 Mantap!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">🎉</button>
+          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('😂 Wkwk!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">😂</button>
+          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('🔥 GG!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">🔥</button>
+        </div>
+      </div>
+
       <!-- Player Standings List -->
       <div class="flex flex-col gap-1.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 px-1">Posisi Pemain</div>
@@ -663,6 +762,14 @@
       </div>
 
       <div class="space-y-3 text-sm font-bold text-slate-700">
+        <div class="p-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex items-start gap-3">
+          <span class="text-2xl">🌐</span>
+          <div>
+            <div class="font-extrabold text-indigo-950">Mode Lokal &amp; Online Multiplayer</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pilih tab <b>Online Multiplayer</b> untuk membuat Room ber-kode 5 huruf dan bermain real-time bersama teman di perangkat berbeda!</p>
+          </div>
+        </div>
+
         <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-start gap-3">
           <span class="text-2xl">🎲</span>
           <div>
@@ -718,43 +825,96 @@
         <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
           <div>
             <div class="font-extrabold text-[#2E234E]">Efek Suara (SFX)</div>
-            <div class="text-xs text-slate-500">Suara dadu, langkah, tangga &amp; kemenangan</div>
+            <div class="text-xs text-slate-500">Suara tombol, dadu, tangga &amp; kemenangan</div>
           </div>
           <button id="settingSoundBtn" type="button" onclick="toggleSound()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
             ON
           </button>
         </div>
 
-        <!-- Extra Roll on 6 -->
+        <!-- Master Volume Slider & Test Sound -->
+        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200 space-y-2">
+          <div class="flex items-center justify-between">
+            <span class="font-extrabold text-[#2E234E]">Volume Efek Suara</span>
+            <span id="volumeValueLabel" class="text-xs font-black px-2 py-0.5 rounded-md bg-amber-200 text-[#2E234E]">85%</span>
+          </div>
+          <div class="flex items-center gap-3">
+            <input
+              id="volumeSlider"
+              type="range"
+              min="0"
+              max="100"
+              value="85"
+              oninput="setMasterVolume(this.value)"
+              class="flex-1 accent-amber-500 cursor-pointer h-2 bg-slate-300 rounded-lg"
+            />
+            <button type="button" onclick="SoundFX.testFanfare()" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 border-2 border-[#2E234E] text-xs font-extrabold text-[#2E234E] shadow-[0_2px_0_#2E234E] active:translate-y-0.5 cursor-pointer shrink-0">
+              🔊 Tes Suara
+            </button>
+          </div>
+        </div>
+
+        <!-- Extra Turn on Rolling 6 Toggle -->
         <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
           <div>
             <div class="font-extrabold text-[#2E234E]">Bonus Lempar Angka 6</div>
-            <div class="text-xs text-slate-500">Lempar ulang jika dadu keluar angka 6</div>
+            <div class="text-xs text-slate-500">Kocok dadu lagi jika keluar angka 6</div>
           </div>
           <button id="settingExtraSixBtn" type="button" onclick="toggleExtraSix()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
             ON
           </button>
         </div>
 
-        <!-- Board Theme Selector -->
-        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
-          <div class="font-extrabold text-[#2E234E] mb-2">Tema Papan Petualangan</div>
-          <div class="grid grid-cols-3 gap-2">
-            <button type="button" onclick="setBoardTheme('sky')" id="theme-sky" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-              ☁️ Sky
-            </button>
-            <button type="button" onclick="setBoardTheme('forest')" id="theme-forest" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-              🌿 Forest
-            </button>
-            <button type="button" onclick="setBoardTheme('sunset')" id="theme-sunset" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-              🌅 Sunset
-            </button>
+        <!-- Board Theme Selector & Animation Speed -->
+        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200 space-y-3">
+          <div>
+            <div class="font-extrabold text-[#2E234E] mb-2">Tema Papan Petualangan</div>
+            <div class="grid grid-cols-3 gap-2">
+              <button type="button" onclick="setBoardTheme('sky')" id="theme-sky" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+                ☁️ Sky
+              </button>
+              <button type="button" onclick="setBoardTheme('forest')" id="theme-forest" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+                🌿 Forest
+              </button>
+              <button type="button" onclick="setBoardTheme('sunset')" id="theme-sunset" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+                🌅 Sunset
+              </button>
+            </div>
+          </div>
+
+          <div>
+            <div class="font-extrabold text-[#2E234E] mb-1.5">Kecepatan Langkah Pion</div>
+            <div class="grid grid-cols-2 gap-2">
+              <button type="button" onclick="setAnimSpeed('normal')" id="speed-normal" class="py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+                🐢 Normal
+              </button>
+              <button type="button" onclick="setAnimSpeed('fast')" id="speed-fast" class="py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+                ⚡ Cepat
+              </button>
+            </div>
           </div>
         </div>
       </div>
 
       <button onclick="closeModal('modalSettings')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
         Simpan Pengaturan
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: LEADERBOARD ==================== -->
+  <div id="modalLeaderboard" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop relative">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-300 border-2 border-[#2E234E] flex items-center justify-center text-xl">🏆</span>
+          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Hall of Champions</h3>
+        </div>
+        <button onclick="closeModal('modalLeaderboard')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+      </div>
+      <div id="leaderboardList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
+      <button onclick="closeModal('modalLeaderboard')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
+        Tutup
       </button>
     </div>
   </div>
@@ -772,12 +932,215 @@
         <button onclick="backToLobby()" class="flex-1 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-fredoka font-bold text-[#2E234E] cursor-pointer">
           Ke Lobi
         </button>
-        <button onclick="restartMatch()" class="btn-play-gold flex-1 py-3 rounded-2xl font-fredoka font-bold text-[#4A2808] cursor-pointer">
+        <button id="btnVictoryRematch" onclick="restartMatch()" class="btn-play-gold flex-1 py-3 rounded-2xl font-fredoka font-bold text-[#4A2808] cursor-pointer">
           Main Lagi
         </button>
       </div>
     </div>
   </div>
+
+  <!-- ==================== FIREBASE REAL-TIME MULTIPLAYER MODULE ==================== -->
+  <script type="module">
+    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
+    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
+    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
+
+    const appId = typeof __app_id !== 'undefined' ? __app_id : 'snake-ladder-quest';
+    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
+
+    window.OnlineService = {
+      ready: false,
+      db: null,
+      auth: null,
+      uid: null,
+      unsubscribeRoom: null,
+
+      async init() {
+        if (!rawConfig) {
+          this.updateBadge('offline');
+          return;
+        }
+        try {
+          const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
+          const app = initializeApp(firebaseConfig);
+          this.auth = getAuth(app);
+          this.db = getFirestore(app);
+
+          onAuthStateChanged(this.auth, (user) => {
+            if (user) {
+              this.uid = user.uid;
+              this.ready = true;
+              this.updateBadge('online');
+            }
+          });
+
+          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
+            await signInWithCustomToken(this.auth, __initial_auth_token);
+          } else {
+            await signInAnonymously(this.auth);
+          }
+        } catch (err) {
+          console.error('Firebase init error:', err);
+          this.updateBadge('offline');
+        }
+      },
+
+      updateBadge(status) {
+        const badge = document.getElementById('onlineConnBadge');
+        if (!badge) return;
+        if (status === 'online') {
+          badge.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#2E234E]';
+          badge.title = 'Online Siap';
+        } else {
+          badge.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 border border-[#2E234E]';
+          badge.title = 'Server Online Tidak Tersedia';
+        }
+      },
+
+      roomRef(code) {
+        return doc(this.db, 'artifacts', appId, 'public', 'data', 'snl_rooms', code);
+      },
+
+      async createRoom(code, hostPlayer, theme, extraSix) {
+        if (!this.ready || !this.uid) throw new Error('Koneksi server online belum siap. Coba sesaat lagi.');
+        const ref = this.roomRef(code);
+        const snap = await getDoc(ref);
+        if (snap.exists()) {
+          throw new Error('Kode room bentrok, silakan klik Buat Room sekali lagi.');
+        }
+
+        const roomData = {
+          code,
+          hostUid: this.uid,
+          status: 'waiting', // 'waiting' | 'playing' | 'finished'
+          boardTheme: theme,
+          extraTurnOnSix: extraSix,
+          currentTurn: 0,
+          players: [
+            {
+              uid: this.uid,
+              name: hostPlayer.name,
+              avatarId: hostPlayer.avatarId,
+              pos: 1
+            }
+          ],
+          lastAction: null,
+          lastEmote: null,
+          updatedAt: serverTimestamp()
+        };
+
+        await setDoc(ref, roomData);
+        this.listenToRoom(code);
+        return roomData;
+      },
+
+      async joinRoom(code, joiningPlayer) {
+        if (!this.ready || !this.uid) throw new Error('Koneksi server online belum siap. Coba sesaat lagi.');
+        const ref = this.roomRef(code);
+        const snap = await getDoc(ref);
+        if (!snap.exists()) {
+          throw new Error(`Room "${code}" tidak ditemukan! Periksa kembali kodenya.`);
+        }
+
+        const data = snap.data();
+        const existingIdx = (data.players || []).findIndex(p => p.uid === this.uid);
+
+        if (existingIdx === -1) {
+          if (data.status !== 'waiting') {
+            throw new Error('Pertandingan di room ini sudah dimulai!');
+          }
+          if ((data.players || []).length >= 4) {
+            throw new Error('Room sudah penuh (maksimal 4 pemain).');
+          }
+
+          // Pick distinct avatar automatically if host already took chosen avatar
+          let chosenAvatar = joiningPlayer.avatarId;
+          const usedAvatars = new Set(data.players.map(p => p.avatarId));
+          if (usedAvatars.has(chosenAvatar)) {
+            const free = window.AVATARS_LIST.find(a => !usedAvatars.has(a.id));
+            if (free) chosenAvatar = free.id;
+          }
+
+          const updatedPlayers = [
+            ...data.players,
+            {
+              uid: this.uid,
+              name: joiningPlayer.name,
+              avatarId: chosenAvatar,
+              pos: 1
+            }
+          ];
+
+          await updateDoc(ref, {
+            players: updatedPlayers,
+            updatedAt: serverTimestamp()
+          });
+        }
+
+        this.listenToRoom(code);
+      },
+
+      listenToRoom(code) {
+        if (this.unsubscribeRoom) {
+          this.unsubscribeRoom();
+          this.unsubscribeRoom = null;
+        }
+        const ref = this.roomRef(code);
+        this.unsubscribeRoom = onSnapshot(
+          ref,
+          (snap) => {
+            if (!snap.exists()) {
+              window.handleOnlineRoomClosed();
+              return;
+            }
+            window.handleOnlineRoomUpdate(snap.data());
+          },
+          (err) => {
+            console.error('Room snapshot error:', err);
+          }
+        );
+      },
+
+      async updateRoom(code, payload) {
+        if (!this.ready || !code) return;
+        const ref = this.roomRef(code);
+        await updateDoc(ref, {
+          ...payload,
+          updatedAt: serverTimestamp()
+        });
+      },
+
+      async leaveRoom(code) {
+        if (this.unsubscribeRoom) {
+          this.unsubscribeRoom();
+          this.unsubscribeRoom = null;
+        }
+        if (!this.ready || !this.uid || !code) return;
+        try {
+          const ref = this.roomRef(code);
+          const snap = await getDoc(ref);
+          if (!snap.exists()) return;
+          const data = snap.data();
+          const remaining = (data.players || []).filter(p => p.uid !== this.uid);
+          if (remaining.length === 0) {
+            await updateDoc(ref, { status: 'closed', players: [] });
+          } else {
+            const newHost = data.hostUid === this.uid ? remaining[0].uid : data.hostUid;
+            const safeTurn = data.currentTurn >= remaining.length ? 0 : data.currentTurn;
+            await updateDoc(ref, {
+              players: remaining,
+              hostUid: newHost,
+              currentTurn: safeTurn
+            });
+          }
+        } catch (e) {
+          console.error('Leave room error:', e);
+        }
+      }
+    };
+
+    window.OnlineService.init();
+  </script>
 
   <!-- ==================== APPLICATION LOGIC & SVG AVATARS ==================== -->
   <script>
@@ -882,6 +1245,7 @@
         </svg>`
       }
     ];
+    window.AVATARS_LIST = AVATARS;
 
     // --- 2. BOARD SNAKES & LADDERS TOPOLOGY (10x10) ---
     const LADDERS = {
@@ -932,6 +1296,7 @@
 
     // --- 3. GAME & LOBBY STATE ---
     let state = {
+      lobbyMode: 'local', // 'local' | 'online'
       playerCount: 2,
       players: [
         { id: 0, name: 'Player 1', avatarId: 'adventurer', isBot: false, pos: 1 },
@@ -939,49 +1304,562 @@
         { id: 2, name: 'Player 3', avatarId: 'ranger', isBot: true, pos: 1 },
         { id: 3, name: 'Player 4', avatarId: 'knight', isBot: true, pos: 1 }
       ],
+      online: {
+        nickname: 'Hero_' + Math.floor(100 + Math.random() * 899),
+        avatarId: 'adventurer',
+        roomCode: null,
+        roomData: null,
+        lastProcessedActionId: null,
+        lastProcessedEmoteId: null,
+        prevPlayerCount: 0
+      },
       soundEnabled: true,
+      masterVolume: 0.85,
       extraTurnOnSix: true,
+      animSpeed: 'normal', // 'normal' | 'fast'
       boardTheme: 'sky',
       currentTurn: 0,
       isAnimating: false,
-      gameOver: false
+      gameOver: false,
+      wins: JSON.parse(localStorage.getItem('snl_fantasy_wins') || '{"Red Cape Hero": 3, "Starlight Mage": 2, "Golden Knight": 1}')
     };
 
-    // --- 4. WEB AUDIO SYNTHESIZER (NO EXTERNAL SOUND FILES) ---
-    let audioCtx = null;
-    function playTone(freq, type = 'sine', duration = 0.14, delay = 0, gainVal = 0.14) {
-      if (!state.soundEnabled) return;
+    // --- 4. EXPRESSIVE WEB AUDIO API SYNTHESIZER (SOUNDFX ENGINE) ---
+    const SoundFX = (() => {
+      let ctx = null;
+
+      function ensureContext() {
+        if (!ctx) {
+          const AudioCtx = window.AudioContext || window.webkitAudioContext;
+          if (AudioCtx) ctx = new AudioCtx();
+        }
+        if (ctx && ctx.state === 'suspended') {
+          ctx.resume().catch(() => {});
+        }
+        return ctx;
+      }
+
+      // Auto-unlock AudioContext on first user gesture anywhere on page
+      ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
+        window.addEventListener(evt, () => ensureContext(), { once: true, passive: true });
+      });
+
+      function playNote({ freq = 520, endFreq = null, type = 'triangle', duration = 0.12, delay = 0, gain = 0.18 }) {
+        if (!state.soundEnabled || state.masterVolume <= 0) return;
+        const audio = ensureContext();
+        if (!audio) return;
+
+        try {
+          const now = audio.currentTime + delay;
+          const osc = audio.createOscillator();
+          const env = audio.createGain();
+          const scaledGain = Math.max(0.001, gain * state.masterVolume);
+
+          osc.type = type;
+          osc.frequency.setValueAtTime(freq, now);
+          if (endFreq !== null) {
+            osc.frequency.exponentialRampToValueAtTime(Math.max(20, endFreq), now + duration);
+          }
+
+          env.gain.setValueAtTime(0.0001, now);
+          env.gain.linearRampToValueAtTime(scaledGain, now + 0.012);
+          env.gain.exponentialRampToValueAtTime(0.0001, now + duration);
+
+          osc.connect(env);
+          env.connect(audio.destination);
+          osc.start(now);
+          osc.stop(now + duration + 0.02);
+        } catch (e) {}
+      }
+
+      return {
+        // 1. Standard crisp wooden marimba button pop
+        buttonPop() {
+          playNote({ freq: 540, endFreq: 720, type: 'triangle', duration: 0.085, gain: 0.22 });
+          playNote({ freq: 1080, type: 'sine', duration: 0.045, delay: 0.015, gain: 0.09 });
+        },
+
+        // 2. Modal close soft descending pop
+        modalClose() {
+          playNote({ freq: 520, endFreq: 310, type: 'sine', duration: 0.11, gain: 0.18 });
+        },
+
+        // 3. Player count tab switch (pitch rises with 2 -> 3 -> 4 players)
+        tabSwitch(count) {
+          const base = count === 2 ? 440 : count === 3 ? 523.25 : 659.25;
+          playNote({ freq: base, type: 'triangle', duration: 0.09, gain: 0.2 });
+          playNote({ freq: base * 1.25, type: 'sine', duration: 0.11, delay: 0.045, gain: 0.16 });
+        },
+
+        // 4. Avatar selection magical sparkle chime
+        avatarSelect(index = 0) {
+          const root = 523.25 + index * 45;
+          playNote({ freq: root, type: 'sine', duration: 0.09, gain: 0.18 });
+          playNote({ freq: root * 1.25, type: 'triangle', duration: 0.1, delay: 0.045, gain: 0.17 });
+          playNote({ freq: root * 1.5, type: 'sine', duration: 0.14, delay: 0.09, gain: 0.18 });
+        },
+
+        // 5. Mechanical switch toggle (Bot/Human or Settings)
+        toggleSwitch(isOn = true) {
+          playNote({
+            freq: isOn ? 460 : 580,
+            endFreq: isOn ? 690 : 390,
+            type: 'triangle',
+            duration: 0.08,
+            gain: 0.2
+          });
+        },
+
+        // 6. Heroic Play button fanfare burst
+        playStart() {
+          const notes = [523.25, 659.25, 783.99, 1046.5];
+          notes.forEach((f, idx) => {
+            playNote({ freq: f, type: 'triangle', duration: 0.18, delay: idx * 0.065, gain: 0.24 });
+            playNote({ freq: f * 0.5, type: 'sine', duration: 0.2, delay: idx * 0.065, gain: 0.14 });
+          });
+        },
+
+        // 7. Dice wooden rattle tick & result chime
+        diceTick(step = 0) {
+          const pitch = 300 + ((step * 67) % 240);
+          playNote({ freq: pitch, endFreq: pitch * 0.7, type: 'square', duration: 0.045, gain: 0.09 });
+        },
+        diceResult(val) {
+          const freq = 480 + val * 55;
+          playNote({ freq, type: 'triangle', duration: 0.12, gain: 0.22 });
+          if (val === 6) {
+            playNote({ freq: 880, type: 'sine', duration: 0.16, delay: 0.07, gain: 0.2 });
+          }
+        },
+
+        // 8. Board token hop step
+        tokenHop(pos) {
+          const pitch = 380 + (pos % 10) * 24;
+          playNote({ freq: pitch, endFreq: pitch * 1.28, type: 'sine', duration: 0.095, gain: 0.19 });
+        },
+
+        // 9. Ladder climb ascending harp arpeggio
+        ladderClimb() {
+          [392, 440, 493.88, 587.33, 659.25, 783.99, 987.77].forEach((f, i) => {
+            playNote({ freq: f, type: 'triangle', duration: 0.15, delay: i * 0.055, gain: 0.21 });
+          });
+        },
+
+        // 10. Snake slide comedic descending whistle
+        snakeSlide() {
+          playNote({ freq: 660, endFreq: 190, type: 'sawtooth', duration: 0.48, gain: 0.13 });
+          playNote({ freq: 620, endFreq: 175, type: 'sine', duration: 0.48, delay: 0.03, gain: 0.16 });
+        },
+
+        // 11. Victory celebratory melody
+        victoryFanfare() {
+          const melody = [
+            { f: 523.25, d: 0.14, t: 0.00 },
+            { f: 659.25, d: 0.14, t: 0.12 },
+            { f: 783.99, d: 0.14, t: 0.24 },
+            { f: 1046.5, d: 0.34, t: 0.36 },
+            { f: 783.99, d: 0.14, t: 0.62 },
+            { f: 1046.5, d: 0.45, t: 0.76 }
+          ];
+          melody.forEach(n => {
+            playNote({ freq: n.f, type: 'triangle', duration: n.d, delay: n.t, gain: 0.25 });
+            playNote({ freq: n.f * 0.5, type: 'sine', duration: n.d, delay: n.t, gain: 0.14 });
+          });
+        },
+
+        // 12. Online room player join chime & quick emote bubble pop
+        roomJoin() {
+          playNote({ freq: 587.33, type: 'sine', duration: 0.11, gain: 0.2 });
+          playNote({ freq: 880, type: 'triangle', duration: 0.16, delay: 0.07, gain: 0.22 });
+        },
+
+        emotePop() {
+          playNote({ freq: 620, endFreq: 940, type: 'sine', duration: 0.11, gain: 0.2 });
+        },
+
+        testFanfare() {
+          this.playStart();
+        }
+      };
+    })();
+
+    // Global delegated click sound for any button/input lacking a specialized SFX
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('button');
+      if (btn && !btn.dataset.customSfx) {
+        SoundFX.buttonPop();
+      }
+    }, true);
+
+    // --- 5. LOBBY UI FUNCTIONS (LOCAL & ONLINE) ---
+    function switchLobbyMode(mode) {
+      SoundFX.tabSwitch(mode === 'local' ? 2 : 4);
+      state.lobbyMode = mode;
+
+      const tabLocal = document.getElementById('modeTabLocal');
+      const tabOnline = document.getElementById('modeTabOnline');
+      const activeClass = 'px-3 py-2.5 rounded-xl font-fredoka font-bold text-xs sm:text-base bg-gradient-to-b from-amber-300 to-amber-500 text-[#2E234E] border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] transition-all cursor-pointer flex items-center justify-center gap-1.5';
+      const inactiveClass = 'px-3 py-2.5 rounded-xl font-fredoka font-bold text-xs sm:text-base text-[#2E234E]/75 hover:text-[#2E234E] hover:bg-white/50 transition-all cursor-pointer flex items-center justify-center gap-1.5';
+
+      tabLocal.className = mode === 'local' ? activeClass : inactiveClass;
+      tabOnline.className = mode === 'online' ? activeClass : inactiveClass;
+
+      document.getElementById('localSetupSection').classList.toggle('hidden', mode !== 'local');
+      document.getElementById('onlineSetupSection').classList.toggle('hidden', mode !== 'online');
+
+      updatePrimaryLobbyButton();
+      if (mode === 'online') {
+        renderOnlineProfilePicker();
+        document.getElementById('hudPlayerSummary').textContent = state.online.roomCode
+          ? `Room ${state.online.roomCode}`
+          : 'Online Mode';
+      } else {
+        document.getElementById('hudPlayerSummary').textContent = `${state.playerCount} Adventurers`;
+      }
+    }
+
+    function updatePrimaryLobbyButton() {
+      const btnLocal = document.getElementById('btnLocalPlay');
+      const btnOnline = document.getElementById('btnOnlineStart');
+
+      if (state.lobbyMode === 'local') {
+        btnLocal.classList.remove('hidden');
+        btnOnline.classList.add('hidden');
+        return;
+      }
+
+      btnLocal.classList.add('hidden');
+      if (state.online.roomCode && state.online.roomData) {
+        btnOnline.classList.remove('hidden');
+        const isHost = window.OnlineService && state.online.roomData.hostUid === window.OnlineService.uid;
+        const count = (state.online.roomData.players || []).length;
+        const label = document.getElementById('btnOnlineStartLabel');
+
+        if (!isHost) {
+          btnOnline.disabled = true;
+          btnOnline.classList.add('opacity-75', 'cursor-not-allowed');
+          label.textContent = 'Menunggu Host...';
+        } else if (count < 2) {
+          btnOnline.disabled = true;
+          btnOnline.classList.add('opacity-75', 'cursor-not-allowed');
+          label.textContent = 'Min. 2 Pemain';
+        } else {
+          btnOnline.disabled = false;
+          btnOnline.classList.remove('opacity-75', 'cursor-not-allowed');
+          label.textContent = 'Mulai Game';
+        }
+      } else {
+        btnOnline.classList.add('hidden');
+      }
+    }
+
+    function showOnlineAlert(msg) {
+      const banner = document.getElementById('onlineAlertBanner');
+      document.getElementById('onlineAlertText').textContent = msg;
+      banner.classList.remove('hidden');
+    }
+
+    function hideOnlineAlert() {
+      document.getElementById('onlineAlertBanner').classList.add('hidden');
+    }
+
+    function updateOnlineProfileName(val) {
+      state.online.nickname = val.trim() || 'Adventurer';
+    }
+
+    function selectOnlineAvatar(avatarId) {
+      const idx = AVATARS.findIndex(a => a.id === avatarId);
+      SoundFX.avatarSelect(Math.max(0, idx));
+      state.online.avatarId = avatarId;
+      renderOnlineProfilePicker();
+    }
+
+    function renderOnlineProfilePicker() {
+      const nameInput = document.getElementById('onlineNicknameInput');
+      if (nameInput && !nameInput.value) {
+        nameInput.value = state.online.nickname;
+      }
+      const selected = AVATARS.find(a => a.id === state.online.avatarId) || AVATARS[0];
+      const preview = document.getElementById('onlineMyAvatarPreview');
+      if (preview) {
+        preview.style.background = selected.bg;
+        preview.innerHTML = selected.svg;
+      }
+      const picker = document.getElementById('onlineAvatarPicker');
+      if (picker) {
+        picker.innerHTML = AVATARS.map(av => {
+          const isSel = av.id === state.online.avatarId;
+          return `
+            <button
+              type="button"
+              data-custom-sfx="1"
+              onclick="selectOnlineAvatar('${av.id}')"
+              title="${av.name}"
+              class="aspect-square rounded-xl border-2 transition-transform cursor-pointer overflow-hidden ${
+                isSel ? 'border-[#2E234E] ring-2 ring-amber-400 scale-105 shadow-sm' : 'border-slate-300 hover:border-[#2E234E] hover:scale-105'
+              }"
+            >
+              ${av.svg}
+            </button>
+          `;
+        }).join('');
+      }
+    }
+
+    function generateRoomCode() {
+      const chars = 'ABCDEFGHJKLMNPQRSTUVWXYZ23456789';
+      let code = '';
+      for (let i = 0; i < 5; i++) {
+        code += chars.charAt(Math.floor(Math.random() * chars.length));
+      }
+      return code;
+    }
+
+    async function createOnlineRoom() {
+      hideOnlineAlert();
+      const nickInput = document.getElementById('onlineNicknameInput');
+      const nickname = (nickInput ? nickInput.value.trim() : '') || state.online.nickname || 'Host';
+      state.online.nickname = nickname;
+
+      const btn = document.getElementById('btnCreateRoom');
+      btn.disabled = true;
+      btn.textContent = 'Membuat...';
+
       try {
-        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-        if (audioCtx.state === 'suspended') audioCtx.resume();
-        const osc = audioCtx.createOscillator();
-        const gain = audioCtx.createGain();
-        osc.type = type;
-        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
-        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
-        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
-        osc.connect(gain);
-        gain.connect(audioCtx.destination);
-        osc.start(audioCtx.currentTime + delay);
-        osc.stop(audioCtx.currentTime + delay + duration);
+        const code = generateRoomCode();
+        await window.OnlineService.createRoom(
+          code,
+          { name: nickname, avatarId: state.online.avatarId },
+          state.boardTheme,
+          state.extraTurnOnSix
+        );
+        state.online.roomCode = code;
+        state.online.prevPlayerCount = 1;
+        SoundFX.roomJoin();
+        document.getElementById('onlineJoinCreateBox').classList.add('hidden');
+        document.getElementById('onlineWaitingRoomBox').classList.remove('hidden');
+        document.getElementById('waitingRoomCodeDisplay').textContent = code;
+        document.getElementById('hudPlayerSummary').textContent = `Room ${code}`;
+      } catch (err) {
+        showOnlineAlert(err.message || 'Gagal membuat room online.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = '+ Buat Room';
+      }
+    }
+
+    async function joinOnlineRoom() {
+      hideOnlineAlert();
+      const codeInput = document.getElementById('joinRoomCodeInput');
+      const code = (codeInput ? codeInput.value.trim().toUpperCase() : '');
+      if (code.length < 4) {
+        showOnlineAlert('Masukkan kode room 5 karakter dari temanmu!');
+        return;
+      }
+
+      const nickInput = document.getElementById('onlineNicknameInput');
+      const nickname = (nickInput ? nickInput.value.trim() : '') || state.online.nickname || 'Guest';
+      state.online.nickname = nickname;
+
+      const btn = document.getElementById('btnJoinRoom');
+      btn.disabled = true;
+      btn.textContent = '...';
+
+      try {
+        await window.OnlineService.joinRoom(code, {
+          name: nickname,
+          avatarId: state.online.avatarId
+        });
+        state.online.roomCode = code;
+        SoundFX.roomJoin();
+        document.getElementById('onlineJoinCreateBox').classList.add('hidden');
+        document.getElementById('onlineWaitingRoomBox').classList.remove('hidden');
+        document.getElementById('waitingRoomCodeDisplay').textContent = code;
+        document.getElementById('hudPlayerSummary').textContent = `Room ${code}`;
+      } catch (err) {
+        showOnlineAlert(err.message || 'Gagal bergabung ke room.');
+      } finally {
+        btn.disabled = false;
+        btn.textContent = 'Gabung';
+      }
+    }
+
+    function copyRoomCode() {
+      if (!state.online.roomCode) return;
+      const tempInput = document.createElement('input');
+      tempInput.value = state.online.roomCode;
+      document.body.appendChild(tempInput);
+      tempInput.select();
+      try {
+        document.execCommand('copy');
+        const label = document.getElementById('copyCodeBtnText');
+        label.textContent = 'Tersalin!';
+        setTimeout(() => { label.textContent = 'Salin Kode'; }, 1800);
       } catch (e) {}
+      document.body.removeChild(tempInput);
     }
 
-    function sfxClick() { playTone(560, 'triangle', 0.08, 0, 0.12); }
-    function sfxStep() { playTone(420 + Math.random() * 120, 'sine', 0.09, 0, 0.11); }
-    function sfxLadder() {
-      [392, 494, 587, 784].forEach((f, i) => playTone(f, 'triangle', 0.16, i * 0.08, 0.16));
-    }
-    function sfxSnake() {
-      [440, 370, 311, 220].forEach((f, i) => playTone(f, 'sawtooth', 0.18, i * 0.08, 0.1));
-    }
-    function sfxWin() {
-      [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.28, i * 0.11, 0.18));
+    async function leaveOnlineRoom() {
+      const code = state.online.roomCode;
+      state.online.roomCode = null;
+      state.online.roomData = null;
+      state.online.lastProcessedActionId = null;
+      state.online.lastProcessedEmoteId = null;
+      state.online.prevPlayerCount = 0;
+
+      document.getElementById('onlineWaitingRoomBox').classList.add('hidden');
+      document.getElementById('onlineJoinCreateBox').classList.remove('hidden');
+      document.getElementById('hudPlayerSummary').textContent = 'Online Mode';
+      updatePrimaryLobbyButton();
+
+      if (code && window.OnlineService) {
+        await window.OnlineService.leaveRoom(code);
+      }
     }
 
-    // --- 5. LOBBY UI FUNCTIONS ---
+    window.handleOnlineRoomClosed = function () {
+      state.online.roomCode = null;
+      state.online.roomData = null;
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+      document.getElementById('onlineWaitingRoomBox').classList.add('hidden');
+      document.getElementById('onlineJoinCreateBox').classList.remove('hidden');
+      showOnlineAlert('Room telah ditutup karena semua pemain keluar.');
+      updatePrimaryLobbyButton();
+    };
+
+    window.handleOnlineRoomUpdate = async function (roomData) {
+      if (!roomData || roomData.status === 'closed') {
+        window.handleOnlineRoomClosed();
+        return;
+      }
+
+      const prevCount = state.online.prevPlayerCount;
+      const newCount = (roomData.players || []).length;
+      if (newCount > prevCount && prevCount > 0) {
+        SoundFX.roomJoin();
+      }
+      state.online.prevPlayerCount = newCount;
+      state.online.roomData = roomData;
+      state.boardTheme = roomData.boardTheme || state.boardTheme;
+      state.extraTurnOnSix = roomData.extraTurnOnSix !== undefined ? roomData.extraTurnOnSix : true;
+
+      // Sync Waiting Room Roster
+      renderOnlineWaitingRoster(roomData);
+      updatePrimaryLobbyButton();
+
+      // Handle Incoming Quick Emote
+      if (roomData.lastEmote && roomData.lastEmote.id !== state.online.lastProcessedEmoteId) {
+        state.online.lastProcessedEmoteId = roomData.lastEmote.id;
+        displayFloatingEmote(roomData.lastEmote.senderName, roomData.lastEmote.text);
+      }
+
+      // Transition into Playing Screen when Host starts or resets match
+      if (roomData.status === 'playing') {
+        const lobbyVisible = !document.getElementById('lobbyView').classList.contains('hidden');
+        const victoryVisible = !document.getElementById('modalVictory').classList.contains('hidden');
+
+        if (lobbyVisible || victoryVisible) {
+          document.getElementById('modalVictory').classList.add('hidden');
+          document.getElementById('lobbyView').classList.add('hidden');
+          document.getElementById('gameView').classList.remove('hidden');
+          SoundFX.playStart();
+          state.gameOver = false;
+          state.isAnimating = false;
+          drawDiceFace(6);
+        }
+
+        // Sync players array into state
+        state.playerCount = roomData.players.length;
+        state.players = roomData.players.map((p, idx) => ({
+          id: idx,
+          uid: p.uid,
+          name: p.name,
+          avatarId: p.avatarId,
+          isBot: false,
+          pos: p.pos
+        }));
+
+        // Check if there is a new dice roll action to animate
+        const action = roomData.lastAction;
+        if (action && action.id !== state.online.lastProcessedActionId) {
+          state.online.lastProcessedActionId = action.id;
+          await animateOnlineTurn(action, roomData);
+        } else if (!state.isAnimating) {
+          state.currentTurn = roomData.currentTurn;
+          renderBoard();
+          updateGameHUD();
+        }
+      }
+    };
+
+    function renderOnlineWaitingRoster(roomData) {
+      const rosterEl = document.getElementById('onlineRosterGrid');
+      const countEl = document.getElementById('waitingPlayerCount');
+      const hintEl = document.getElementById('waitingRoomRoleHint');
+      if (!rosterEl) return;
+
+      const players = roomData.players || [];
+      countEl.textContent = players.length;
+
+      const isHost = window.OnlineService && roomData.hostUid === window.OnlineService.uid;
+      hintEl.textContent = isHost
+        ? (players.length >= 2 ? 'Siap dimulai! Klik Mulai Game.' : 'Bagikan kode room ke temanmu!')
+        : 'Menunggu Host memulai permainan...';
+
+      let slotsHtml = players.map((p, idx) => {
+        const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
+        const isMe = window.OnlineService && p.uid === window.OnlineService.uid;
+        const pIsHost = p.uid === roomData.hostUid;
+        return `
+          <div class="rounded-2xl p-2.5 bg-white border-2 border-[#2E234E] flex items-center gap-2.5 shadow-sm">
+            <div class="w-11 h-11 rounded-xl border-2 border-[#2E234E] overflow-hidden shrink-0" style="background:${av.bg}">
+              ${av.svg}
+            </div>
+            <div class="min-w-0 flex-1">
+              <div class="flex items-center gap-1.5">
+                <span class="font-extrabold text-sm text-[#2E234E] truncate">${p.name}</span>
+                ${isMe ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">KAMU</span>' : ''}
+              </div>
+              <div class="flex items-center gap-1.5 mt-0.5">
+                <span class="text-[11px] font-bold text-slate-500">${av.name}</span>
+                ${pIsHost ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-300 text-[#2E234E]">👑 HOST</span>' : ''}
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+
+      for (let i = players.length; i < 4; i++) {
+        slotsHtml += `
+          <div class="rounded-2xl p-2.5 bg-white/50 border-2 border-dashed border-[#2E234E]/30 flex items-center gap-2.5 text-slate-400">
+            <div class="w-11 h-11 rounded-xl border-2 border-dashed border-slate-300 flex items-center justify-center font-fredoka text-lg">?</div>
+            <div class="text-xs font-extrabold">Slot Pemain ${i + 1} (Kosong)</div>
+          </div>
+        `;
+      }
+
+      rosterEl.innerHTML = slotsHtml;
+    }
+
+    async function startOnlineMatch() {
+      const room = state.online.roomData;
+      if (!room || !window.OnlineService || room.hostUid !== window.OnlineService.uid) return;
+      if ((room.players || []).length < 2) return;
+
+      const resetPlayers = room.players.map(p => ({ ...p, pos: 1 }));
+      await window.OnlineService.updateRoom(room.code, {
+        status: 'playing',
+        boardTheme: state.boardTheme,
+        extraTurnOnSix: state.extraTurnOnSix,
+        currentTurn: 0,
+        players: resetPlayers,
+        lastAction: null
+      });
+    }
+
     function setPlayerCount(count) {
-      sfxClick();
+      SoundFX.tabSwitch(count);
       state.playerCount = count;
 
       // Update Tab Active Styling
@@ -999,7 +1877,8 @@
     }
 
     function selectPlayerAvatar(playerIdx, avatarId) {
-      sfxClick();
+      const avIndex = AVATARS.findIndex(a => a.id === avatarId);
+      SoundFX.avatarSelect(Math.max(0, avIndex));
       // Swap if already used by another active player so avatars stay distinct
       const activePlayers = state.players.slice(0, state.playerCount);
       const other = activePlayers.find(p => p.id !== playerIdx && p.avatarId === avatarId);
@@ -1015,8 +1894,8 @@
     }
 
     function togglePlayerBot(playerIdx) {
-      sfxClick();
       state.players[playerIdx].isBot = !state.players[playerIdx].isBot;
+      SoundFX.toggleSwitch(!state.players[playerIdx].isBot);
       renderPlayerSlots();
     }
 
@@ -1051,7 +1930,7 @@
                 </div>
                 <div class="flex items-center justify-between mt-1">
                   <span class="text-[11px] font-bold text-slate-500 truncate">${selectedAvatar.name}</span>
-                  <button type="button" onclick="togglePlayerBot(${idx})" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#2E234E] ${p.isBot ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} cursor-pointer">
+                  <button type="button" data-custom-sfx="1" onclick="togglePlayerBot(${idx})" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#2E234E] ${p.isBot ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} cursor-pointer">
                     ${p.isBot ? '🤖 CPU' : '🧑 Human'}
                   </button>
                 </div>
@@ -1066,6 +1945,7 @@
                 return `
                   <button
                     type="button"
+                    data-custom-sfx="1"
                     onclick="selectPlayerAvatar(${idx}, '${av.id}')"
                     title="${av.name}"
                     class="relative aspect-square rounded-xl border-2 transition-transform cursor-pointer overflow-hidden ${
@@ -1088,37 +1968,76 @@
 
     // --- 6. MODALS & SETTINGS ---
     function openModal(id) {
-      sfxClick();
       document.getElementById(id).classList.remove('hidden');
+      if (id === 'modalLeaderboard') renderLeaderboard();
       syncSettingsUI();
     }
 
     function closeModal(id) {
-      sfxClick();
+      SoundFX.modalClose();
       document.getElementById(id).classList.add('hidden');
     }
 
     function toggleSound() {
       state.soundEnabled = !state.soundEnabled;
-      if (state.soundEnabled) sfxClick();
+      if (state.soundEnabled) SoundFX.toggleSwitch(true);
       document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
       document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
       syncSettingsUI();
     }
 
+    function setMasterVolume(val) {
+      state.masterVolume = Number(val) / 100;
+      document.getElementById('volumeValueLabel').textContent = `${val}%`;
+      if (state.masterVolume > 0 && !state.soundEnabled) {
+        state.soundEnabled = true;
+        document.getElementById('iconSoundOn').classList.remove('hidden');
+        document.getElementById('iconSoundOff').classList.add('hidden');
+      }
+      syncSettingsUI();
+    }
+
     function toggleExtraSix() {
-      sfxClick();
       state.extraTurnOnSix = !state.extraTurnOnSix;
+      SoundFX.toggleSwitch(state.extraTurnOnSix);
+      syncSettingsUI();
+    }
+
+    function setAnimSpeed(speed) {
+      SoundFX.toggleSwitch(speed === 'fast');
+      state.animSpeed = speed;
       syncSettingsUI();
     }
 
     function setBoardTheme(themeKey) {
-      sfxClick();
+      SoundFX.toggleSwitch(true);
       state.boardTheme = themeKey;
       syncSettingsUI();
       if (!document.getElementById('gameView').classList.contains('hidden')) {
         renderBoard();
       }
+    }
+
+    function renderLeaderboard() {
+      const listEl = document.getElementById('leaderboardList');
+      const entries = Object.entries(state.wins).sort((a, b) => b[1] - a[1]);
+      if (!entries.length) {
+        listEl.innerHTML = `<div class="text-center text-sm font-bold text-slate-500 py-6">Belum ada juara tercatat. Ayo mulai bermain!</div>`;
+        return;
+      }
+      listEl.innerHTML = entries.map(([name, count], idx) => `
+        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 border-[#2E234E]/20 ${idx === 0 ? 'bg-amber-100 border-[#2E234E]' : 'bg-slate-50'}">
+          <div class="flex items-center gap-2.5">
+            <span class="w-7 h-7 rounded-full flex items-center justify-center font-fredoka font-bold text-xs border-2 border-[#2E234E] ${idx === 0 ? 'bg-amber-400 text-[#2E234E]' : 'bg-white text-slate-700'}">
+              ${idx === 0 ? '👑' : idx + 1}
+            </span>
+            <span class="font-extrabold text-sm text-[#2E234E]">${name}</span>
+          </div>
+          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-300/80 text-[#2E234E] border border-[#2E234E]">
+            ${count} Win${count > 1 ? 's' : ''}
+          </span>
+        </div>
+      `).join('');
     }
 
     function syncSettingsUI() {
@@ -1140,10 +2059,17 @@
           }`;
         }
       });
+      ['normal', 'fast'].forEach(sp => {
+        const el = document.getElementById(`speed-${sp}`);
+        if (el) {
+          el.className = `py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer ${
+            state.animSpeed === sp ? 'bg-amber-300 text-[#2E234E] shadow-[0_2px_0_#2E234E]' : 'bg-white text-slate-600'
+          }`;
+        }
+      });
     }
 
     function toggleFullscreen() {
-      sfxClick();
       if (!document.fullscreenElement) {
         document.documentElement.requestFullscreen().catch(() => {});
       } else {
@@ -1322,32 +2248,57 @@
 
     function updateGameHUD() {
       const activePlayers = state.players.slice(0, state.playerCount);
-      const curr = activePlayers[state.currentTurn];
+      const curr = activePlayers[state.currentTurn] || activePlayers[0];
       const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
+      const isOnline = state.lobbyMode === 'online' && Boolean(state.online.roomCode);
 
       document.getElementById('turnAvatarBox').innerHTML = av.svg;
       document.getElementById('turnPlayerName').textContent = `${curr.name} ${curr.isBot ? '(CPU)' : ''}`;
       document.getElementById('turnPlayerPos').textContent = `Petak: ${curr.pos} / 100`;
 
+      // Toggle Online-specific HUD controls
+      const roomBadge = document.getElementById('onlineRoomGameBadge');
+      const emoteBar = document.getElementById('quickEmoteBar');
+      const leaveText = document.getElementById('btnLeaveMatchText');
+      if (isOnline) {
+        roomBadge.classList.remove('hidden');
+        roomBadge.textContent = `ROOM: ${state.online.roomCode}`;
+        emoteBar.classList.remove('hidden');
+        leaveText.textContent = 'Keluar';
+      } else {
+        roomBadge.classList.add('hidden');
+        emoteBar.classList.add('hidden');
+        leaveText.textContent = 'Lobby';
+      }
+
       const rollBtn = document.getElementById('btnRollDice');
-      if (state.isAnimating || curr.isBot || state.gameOver) {
+      const isMyOnlineTurn = !isOnline || (window.OnlineService && curr.uid === window.OnlineService.uid);
+
+      if (state.isAnimating || curr.isBot || state.gameOver || !isMyOnlineTurn) {
         rollBtn.disabled = true;
         rollBtn.classList.add('opacity-70', 'cursor-not-allowed');
-        document.getElementById('rollSubLabel').textContent = curr.isBot ? 'Giliran CPU...' : 'Sedang bergerak...';
+        if (curr.isBot) {
+          document.getElementById('rollSubLabel').textContent = 'Giliran CPU...';
+        } else if (!isMyOnlineTurn) {
+          document.getElementById('rollSubLabel').textContent = `Menunggu ${curr.name}...`;
+        } else {
+          document.getElementById('rollSubLabel').textContent = 'Sedang bergerak...';
+        }
       } else {
         rollBtn.disabled = false;
         rollBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-        document.getElementById('rollSubLabel').textContent = 'Klik untuk jalan';
+        document.getElementById('rollSubLabel').textContent = 'Giliranmu! Klik';
       }
 
       document.getElementById('standingsList').innerHTML = activePlayers.map((p, idx) => {
         const pav = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
         const active = idx === state.currentTurn;
+        const isMe = isOnline && window.OnlineService && p.uid === window.OnlineService.uid;
         return `
           <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border-2 ${active ? 'bg-amber-100 border-[#2E234E]' : 'bg-white/80 border-slate-200'}">
             <div class="flex items-center gap-2 min-w-0">
               <div class="w-6 h-6 rounded-lg border border-[#2E234E] overflow-hidden shrink-0">${pav.svg}</div>
-              <span class="text-xs font-extrabold text-[#2E234E] truncate">${p.name}</span>
+              <span class="text-xs font-extrabold text-[#2E234E] truncate">${p.name}${isMe ? ' (Kamu)' : ''}</span>
             </div>
             <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#2E234E]/10 text-[#2E234E]">#${p.pos}</span>
           </div>
@@ -1356,7 +2307,8 @@
     }
 
     function startGame() {
-      sfxClick();
+      SoundFX.playStart();
+      state.lobbyMode = 'local';
       state.players.forEach(p => { p.pos = 1; });
       state.currentTurn = 0;
       state.isAnimating = false;
@@ -1372,24 +2324,215 @@
       checkBotTurn();
     }
 
-    function backToLobby() {
-      sfxClick();
+    async function backToLobby() {
       closeModal('modalVictory');
       state.isAnimating = false;
       state.gameOver = true;
       document.getElementById('gameView').classList.add('hidden');
       document.getElementById('lobbyView').classList.remove('hidden');
+
+      if (state.lobbyMode === 'online' && state.online.roomCode) {
+        await leaveOnlineRoom();
+      }
     }
 
-    function restartMatch() {
+    async function restartMatch() {
       closeModal('modalVictory');
-      startGame();
+      if (state.lobbyMode === 'online' && state.online.roomCode) {
+        await startOnlineMatch();
+      } else {
+        startGame();
+      }
     }
 
     function handleRollClick() {
       const curr = state.players[state.currentTurn];
       if (state.isAnimating || state.gameOver || curr.isBot) return;
-      executeTurn();
+
+      if (state.lobbyMode === 'online' && state.online.roomCode) {
+        if (!window.OnlineService || curr.uid !== window.OnlineService.uid) return;
+        executeOnlineRoll();
+      } else {
+        executeTurn();
+      }
+    }
+
+    async function executeOnlineRoll() {
+      const room = state.online.roomData;
+      if (!room || state.isAnimating) return;
+
+      state.isAnimating = true;
+      updateGameHUD();
+
+      const turnIdx = room.currentTurn;
+      const actor = room.players[turnIdx];
+      const startPos = actor.pos;
+      const roll = Math.floor(Math.random() * 6) + 1;
+
+      // Compute final landing square
+      let pos = startPos;
+      let dir = 1;
+      for (let s = 0; s < roll; s++) {
+        if (pos === 100) dir = -1;
+        pos += dir;
+      }
+      const afterWalkPos = pos;
+      let specialType = null;
+      if (LADDERS[pos]) {
+        pos = LADDERS[pos];
+        specialType = 'ladder';
+      } else if (SNAKES[pos]) {
+        pos = SNAKES[pos];
+        specialType = 'snake';
+      }
+
+      const won = pos === 100;
+      const bonusTurn = !won && roll === 6 && room.extraTurnOnSix;
+      const nextTurn = bonusTurn ? turnIdx : (turnIdx + 1) % room.players.length;
+
+      const updatedPlayers = room.players.map((p, idx) =>
+        idx === turnIdx ? { ...p, pos } : p
+      );
+
+      const actionPayload = {
+        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+        playerIdx: turnIdx,
+        playerName: actor.name,
+        roll,
+        fromPos: startPos,
+        afterWalkPos,
+        finalPos: pos,
+        specialType,
+        bonusTurn,
+        won
+      };
+
+      await window.OnlineService.updateRoom(room.code, {
+        players: updatedPlayers,
+        currentTurn: nextTurn,
+        status: won ? 'finished' : 'playing',
+        lastAction: actionPayload
+      });
+    }
+
+    async function animateOnlineTurn(action, roomData) {
+      state.isAnimating = true;
+      state.currentTurn = action.playerIdx;
+      updateGameHUD();
+
+      const stepDelay = state.animSpeed === 'fast' ? 120 : 220;
+      const diceBox = document.getElementById('diceBox');
+      diceBox.classList.add('animate-dice-roll');
+
+      for (let i = 0; i < 6; i++) {
+        drawDiceFace(Math.floor(Math.random() * 6) + 1);
+        SoundFX.diceTick(i);
+        await sleep(60);
+      }
+
+      drawDiceFace(action.roll);
+      SoundFX.diceResult(action.roll);
+      diceBox.classList.remove('animate-dice-roll');
+
+      const statusEl = document.getElementById('gameStatusMsg');
+      statusEl.textContent = `${action.playerName} mendapat dadu angka ${action.roll}!`;
+
+      // Temporarily rewind animated player to fromPos so steps animate smoothly on all devices
+      const animPlayer = state.players[action.playerIdx];
+      if (animPlayer) {
+        animPlayer.pos = action.fromPos;
+        renderTokens();
+
+        let dir = 1;
+        for (let s = 0; s < action.roll; s++) {
+          if (animPlayer.pos === 100) dir = -1;
+          animPlayer.pos += dir;
+          SoundFX.tokenHop(animPlayer.pos);
+          renderTokens();
+          updateGameHUD();
+          await sleep(stepDelay);
+        }
+
+        if (action.specialType === 'ladder') {
+          statusEl.textContent = `🪜 Hebat! ${action.playerName} menaiki tangga ke petak ${action.finalPos}!`;
+          SoundFX.ladderClimb();
+          await sleep(300);
+          animPlayer.pos = action.finalPos;
+          renderTokens();
+          updateGameHUD();
+          await sleep(320);
+        } else if (action.specialType === 'snake') {
+          statusEl.textContent = `🐍 Ups! ${action.playerName} tergelincir ular turun ke petak ${action.finalPos}!`;
+          SoundFX.snakeSlide();
+          await sleep(300);
+          animPlayer.pos = action.finalPos;
+          renderTokens();
+          updateGameHUD();
+          await sleep(320);
+        }
+      }
+
+      if (action.won) {
+        state.gameOver = true;
+        state.isAnimating = false;
+        SoundFX.victoryFanfare();
+        state.wins[action.playerName] = (state.wins[action.playerName] || 0) + 1;
+        localStorage.setItem('snl_fantasy_wins', JSON.stringify(state.wins));
+        const av = AVATARS.find(a => a.id === (animPlayer ? animPlayer.avatarId : 'adventurer')) || AVATARS[0];
+        document.getElementById('winnerAvatarShowcase').innerHTML = av.svg;
+        document.getElementById('winnerNameText').textContent = action.playerName;
+
+        const isHost = window.OnlineService && roomData.hostUid === window.OnlineService.uid;
+        const rematchBtn = document.getElementById('btnVictoryRematch');
+        if (rematchBtn) {
+          rematchBtn.classList.toggle('hidden', !isHost);
+        }
+        openModal('modalVictory');
+        return;
+      }
+
+      // Sync exact authoritative state from Firestore
+      state.players = roomData.players.map((p, idx) => ({
+        id: idx,
+        uid: p.uid,
+        name: p.name,
+        avatarId: p.avatarId,
+        isBot: false,
+        pos: p.pos
+      }));
+      state.currentTurn = roomData.currentTurn;
+      const nextP = state.players[state.currentTurn];
+      statusEl.textContent = action.bonusTurn
+        ? `🎲 Angka 6! ${action.playerName} mendapat bonus lempar dadu lagi!`
+        : `Giliran ${nextP ? nextP.name : 'Pemain berikutnya'}!`;
+
+      state.isAnimating = false;
+      renderTokens();
+      updateGameHUD();
+    }
+
+    async function sendQuickEmote(emoteText) {
+      if (state.lobbyMode !== 'online' || !state.online.roomCode || !window.OnlineService) return;
+      const me = state.players.find(p => p.uid === window.OnlineService.uid);
+      const senderName = me ? me.name : state.online.nickname;
+      await window.OnlineService.updateRoom(state.online.roomCode, {
+        lastEmote: {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          senderName,
+          text: emoteText
+        }
+      });
+    }
+
+    function displayFloatingEmote(senderName, text) {
+      SoundFX.emotePop();
+      const layer = document.getElementById('emoteOverlayLayer');
+      if (!layer) return;
+      const bubble = document.createElement('div');
+      bubble.className = 'animate-emote-pop absolute left-1/2 bottom-12 px-4 py-2 rounded-2xl bg-white/95 border-[2.5px] border-[#2E234E] shadow-lg text-center whitespace-nowrap';
+      bubble.innerHTML = `<span class="text-[11px] font-black text-indigo-700 block leading-none">${senderName}</span><span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">${text}</span>`;
+      layer.appendChild(bubble);
+      setTimeout(() => bubble.remove(), 2350);
     }
 
     function checkBotTurn() {
@@ -1414,33 +2557,35 @@
       // Rapid visual roll faces
       for (let i = 0; i < 6; i++) {
         drawDiceFace(Math.floor(Math.random() * 6) + 1);
-        sfxStep();
+        SoundFX.diceTick(i);
         await sleep(65);
       }
 
       const roll = Math.floor(Math.random() * 6) + 1;
       drawDiceFace(roll);
+      SoundFX.diceResult(roll);
       diceBox.classList.remove('animate-dice-roll');
 
       const statusEl = document.getElementById('gameStatusMsg');
       statusEl.textContent = `${curr.name} mendapat dadu angka ${roll}!`;
 
       // Step-by-step forward movement (bounce back if > 100)
+      const stepDelay = state.animSpeed === 'fast' ? 120 : 230;
       let direction = 1;
       for (let s = 0; s < roll; s++) {
         if (curr.pos === 100) direction = -1;
         curr.pos += direction;
-        sfxStep();
+        SoundFX.tokenHop(curr.pos);
         renderTokens();
         updateGameHUD();
-        await sleep(230);
+        await sleep(stepDelay);
       }
 
       // Check Ladder or Snake
       if (LADDERS[curr.pos]) {
         const dest = LADDERS[curr.pos];
         statusEl.textContent = `🪜 Hebat! ${curr.name} menaiki tangga ke petak ${dest}!`;
-        sfxLadder();
+        SoundFX.ladderClimb();
         await sleep(320);
         curr.pos = dest;
         renderTokens();
@@ -1449,7 +2594,7 @@
       } else if (SNAKES[curr.pos]) {
         const dest = SNAKES[curr.pos];
         statusEl.textContent = `🐍 Ups! ${curr.name} tergelincir ular turun ke petak ${dest}!`;
-        sfxSnake();
+        SoundFX.snakeSlide();
         await sleep(320);
         curr.pos = dest;
         renderTokens();
@@ -1461,10 +2606,14 @@
       if (curr.pos === 100) {
         state.gameOver = true;
         state.isAnimating = false;
-        sfxWin();
+        SoundFX.victoryFanfare();
+        state.wins[curr.name] = (state.wins[curr.name] || 0) + 1;
+        localStorage.setItem('snl_fantasy_wins', JSON.stringify(state.wins));
         const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
         document.getElementById('winnerAvatarShowcase').innerHTML = av.svg;
         document.getElementById('winnerNameText').textContent = curr.name;
+        const rematchBtn = document.getElementById('btnVictoryRematch');
+        if (rematchBtn) rematchBtn.classList.remove('hidden');
         openModal('modalVictory');
         return;
       }
@@ -1489,6 +2638,7 @@
 
     // Initialize Lobby on Load
     window.addEventListener('DOMContentLoaded', () => {
+      switchLobbyMode('local');
       setPlayerCount(2);
       syncSettingsUI();
     });
