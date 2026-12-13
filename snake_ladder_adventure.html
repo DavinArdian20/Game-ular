@@ -1,0 +1,1497 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Snake & Ladder — Fantasy Quest</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Fredoka:wght@600;700&family=Nunito:wght@600;700;800;900&display=swap" rel="stylesheet" />
+
+  <style>
+    :root {
+      --indigo-outline: #2E234E;
+      --gold-top: #FFE566;
+      --gold-mid: #FFCA28;
+      --gold-bot: #FF9800;
+      --wood-top: #A46334;
+      --wood-bot: #6B3C1E;
+    }
+
+    * {
+      box-sizing: border-box;
+      user-select: none;
+      -webkit-tap-highlight-color: transparent;
+    }
+
+    body {
+      margin: 0;
+      font-family: 'Nunito', sans-serif;
+      overflow-x: hidden;
+      min-height: 100vh;
+      background: linear-gradient(180deg, #4B9BF5 0%, #7AC0FF 45%, #B9E2FF 78%, #FFE7C7 100%);
+      color: #2E234E;
+    }
+
+    .font-fredoka {
+      font-family: 'Fredoka', sans-serif;
+    }
+
+    /* Bubbly 3D Logo Text */
+    .logo-gold {
+      background: linear-gradient(180deg, #FFF59D 0%, #FFD54F 42%, #FF9800 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 0 #2E234E)
+              drop-shadow(0 -2px 0 #2E234E)
+              drop-shadow(3px 0 0 #2E234E)
+              drop-shadow(-3px 0 0 #2E234E)
+              drop-shadow(0 10px 14px rgba(46, 35, 78, 0.35));
+    }
+
+    .logo-white {
+      background: linear-gradient(180deg, #FFFFFF 0%, #F1F5FF 70%, #DCE6FF 100%);
+      -webkit-background-clip: text;
+      -webkit-text-fill-color: transparent;
+      filter: drop-shadow(0 5px 0 #2E234E)
+              drop-shadow(0 -2px 0 #2E234E)
+              drop-shadow(3px 0 0 #2E234E)
+              drop-shadow(-3px 0 0 #2E234E)
+              drop-shadow(0 10px 14px rgba(46, 35, 78, 0.35));
+    }
+
+    /* Wooden Subtitle Banner */
+    .wood-ribbon {
+      background: linear-gradient(180deg, #B56E38 0%, #8E4F24 65%, #6F3B18 100%);
+      border: 3.5px solid #2E234E;
+      box-shadow: 0 5px 0 #2E234E, inset 0 3px 0 rgba(255, 214, 153, 0.45);
+    }
+
+    /* Frosted Fantasy Slate Glass */
+    .frosted-pill {
+      background: rgba(65, 92, 148, 0.56);
+      backdrop-filter: blur(10px);
+      -webkit-backdrop-filter: blur(10px);
+      border: 2px solid rgba(255, 255, 255, 0.65);
+      box-shadow: 0 6px 18px rgba(34, 52, 94, 0.25), inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    .frosted-card {
+      background: rgba(255, 255, 255, 0.84);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      border: 3.5px solid #2E234E;
+      box-shadow: 0 12px 0 #2E234E, 0 22px 40px rgba(32, 48, 92, 0.35), inset 0 4px 0 rgba(255, 255, 255, 0.9);
+    }
+
+    /* Glossy Golden Primary Play Button */
+    .btn-play-gold {
+      background: linear-gradient(180deg, #FFE66D 0%, #FFC933 48%, #FF9E1B 100%);
+      border: 4px solid #2E234E;
+      box-shadow:
+        0 8px 0 #2E234E,
+        0 14px 25px rgba(46, 35, 78, 0.35),
+        inset 0 5px 0 rgba(255, 255, 255, 0.78),
+        inset 0 -5px 0 rgba(214, 108, 0, 0.55);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
+    }
+
+    .btn-play-gold:hover {
+      transform: translateY(-3px) scale(1.02);
+      filter: brightness(1.04);
+      box-shadow:
+        0 11px 0 #2E234E,
+        0 18px 30px rgba(46, 35, 78, 0.4),
+        inset 0 5px 0 rgba(255, 255, 255, 0.85),
+        inset 0 -5px 0 rgba(214, 108, 0, 0.55);
+    }
+
+    .btn-play-gold:active {
+      transform: translateY(5px) scale(0.98);
+      box-shadow:
+        0 3px 0 #2E234E,
+        0 6px 12px rgba(46, 35, 78, 0.3),
+        inset 0 3px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    /* Secondary Frosted Indigo Action Square Buttons */
+    .btn-frosted-action {
+      background: linear-gradient(180deg, rgba(102, 128, 184, 0.85) 0%, rgba(69, 91, 146, 0.92) 100%);
+      backdrop-filter: blur(8px);
+      border: 3px solid rgba(255, 255, 255, 0.82);
+      outline: 2.5px solid #2E234E;
+      box-shadow:
+        0 7px 0 #2E234E,
+        0 12px 20px rgba(34, 50, 92, 0.35),
+        inset 0 3px 0 rgba(255, 255, 255, 0.45);
+      transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease;
+    }
+
+    .btn-frosted-action:hover {
+      transform: translateY(-3px) scale(1.03);
+      box-shadow:
+        0 10px 0 #2E234E,
+        0 16px 24px rgba(34, 50, 92, 0.4),
+        inset 0 3px 0 rgba(255, 255, 255, 0.6);
+    }
+
+    .btn-frosted-action:active {
+      transform: translateY(4px) scale(0.97);
+      box-shadow:
+        0 3px 0 #2E234E,
+        inset 0 2px 0 rgba(255, 255, 255, 0.35);
+    }
+
+    /* Floating Animations */
+    @keyframes floatSlow {
+      0%, 100% { transform: translateY(0px); }
+      50% { transform: translateY(-10px); }
+    }
+
+    @keyframes floatDrift {
+      0%, 100% { transform: translate(0px, 0px); }
+      50% { transform: translate(12px, -7px); }
+    }
+
+    @keyframes sparkleTwinkle {
+      0%, 100% { transform: scale(1) rotate(0deg); opacity: 1; }
+      50% { transform: scale(0.65) rotate(18deg); opacity: 0.7; }
+    }
+
+    @keyframes bouncePop {
+      0% { transform: scale(0.88); opacity: 0; }
+      70% { transform: scale(1.03); opacity: 1; }
+      100% { transform: scale(1); opacity: 1; }
+    }
+
+    @keyframes diceRollSpin {
+      0% { transform: rotate(0deg) scale(1); }
+      25% { transform: rotate(-18deg) scale(1.14) translateY(-8px); }
+      50% { transform: rotate(22deg) scale(1.18) translateY(-12px); }
+      75% { transform: rotate(-14deg) scale(1.12) translateY(-6px); }
+      100% { transform: rotate(0deg) scale(1) translateY(0); }
+    }
+
+    @keyframes tokenHop {
+      0%, 100% { transform: translateY(0) scale(1); }
+      50% { transform: translateY(-14px) scale(1.15); }
+    }
+
+    .animate-float-slow { animation: floatSlow 5.5s ease-in-out infinite; }
+    .animate-float-drift { animation: floatDrift 7s ease-in-out infinite; }
+    .animate-sparkle { animation: sparkleTwinkle 2.4s ease-in-out infinite; }
+    .animate-pop { animation: bouncePop 0.32s cubic-bezier(0.34, 1.56, 0.64, 1) forwards; }
+    .animate-dice-roll { animation: diceRollSpin 0.48s ease-in-out; }
+    .animate-token-hop { animation: tokenHop 0.28s ease-out; }
+
+    /* Custom Scrollbar */
+    ::-webkit-scrollbar { width: 7px; height: 7px; }
+    ::-webkit-scrollbar-track { background: rgba(46, 35, 78, 0.08); border-radius: 99px; }
+    ::-webkit-scrollbar-thumb { background: rgba(46, 35, 78, 0.35); border-radius: 99px; }
+
+    /* Board Grid & Themes */
+    .board-frame {
+      border: 4px solid #2E234E;
+      box-shadow: 0 12px 0 #2E234E, 0 22px 40px rgba(27, 40, 78, 0.38);
+    }
+
+    .token-wrapper {
+      transition: left 0.26s cubic-bezier(0.34, 1.56, 0.64, 1), top 0.26s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+  </style>
+</head>
+<body class="relative min-h-screen flex flex-col justify-between">
+
+  <!-- ==================== FULLSCREEN FANTASY ILLUSTRATED BACKDROP ==================== -->
+  <div class="fixed inset-0 pointer-events-none overflow-hidden z-0" aria-hidden="true">
+    <svg viewBox="0 0 1440 900" preserveAspectRatio="xMidYMid slice" class="w-full h-full">
+      <defs>
+        <linearGradient id="skyGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#3E8EF7" />
+          <stop offset="48%" stop-color="#76BEFF" />
+          <stop offset="82%" stop-color="#BCE4FF" />
+          <stop offset="100%" stop-color="#FFF0D6" />
+        </linearGradient>
+        <linearGradient id="hillGreen" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#9BE15D" />
+          <stop offset="60%" stop-color="#68B83B" />
+          <stop offset="100%" stop-color="#4A8E2A" />
+        </linearGradient>
+        <linearGradient id="hillFar" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#97C9F7" />
+          <stop offset="100%" stop-color="#79B1EC" />
+        </linearGradient>
+        <linearGradient id="cliffBrown" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#C89368" />
+          <stop offset="100%" stop-color="#8B5A38" />
+        </linearGradient>
+        <linearGradient id="waterfallGrad" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stop-color="#A8F0FF" stop-opacity="0.95" />
+          <stop offset="100%" stop-color="#E8FCFF" stop-opacity="0.1" />
+        </linearGradient>
+      </defs>
+
+      <!-- Sky Base -->
+      <rect width="1440" height="900" fill="url(#skyGrad)" />
+
+      <!-- Sun Glow -->
+      <circle cx="720" cy="240" r="340" fill="#FFFDF5" opacity="0.22" />
+      <circle cx="720" cy="240" r="210" fill="#FFFFFF" opacity="0.25" />
+
+      <!-- Distant Fluffy Clouds -->
+      <g fill="#FFFFFF" opacity="0.88">
+        <path d="M90 190 Q120 145 170 160 Q210 120 265 150 Q315 145 330 185 Q365 195 355 225 L75 225 Q55 205 90 190 Z" />
+        <path d="M1070 140 Q1105 95 1160 110 Q1210 75 1265 110 Q1320 105 1340 145 Q1385 160 1370 195 L1050 195 Q1030 165 1070 140 Z" />
+        <path d="M470 95 Q495 68 530 78 Q560 55 595 78 Q630 78 640 105 L460 105 Z" opacity="0.7" />
+      </g>
+
+      <!-- Distant Misty Mountains -->
+      <path d="M0 540 L180 390 L350 495 L530 370 L720 510 L930 385 L1140 480 L1320 365 L1440 440 L1440 900 L0 900 Z" fill="url(#hillFar)" opacity="0.45" />
+
+      <!-- Floating Island Left (with tiny waterfall) -->
+      <g class="animate-float-slow">
+        <polygon points="85,320 235,320 195,435 155,465 120,420" fill="url(#cliffBrown)" />
+        <polygon points="155,320 235,320 195,435 155,465" fill="#7C4E30" opacity="0.45" />
+        <ellipse cx="160" cy="318" rx="82" ry="22" fill="#8CD84E" />
+        <path d="M82 318 Q160 342 238 318 Q232 336 160 344 Q88 336 82 318 Z" fill="#5FA832" />
+        <!-- Mini Waterfall -->
+        <rect x="148" y="328" width="16" height="190" rx="8" fill="url(#waterfallGrad)" />
+        <!-- Mini Pine Trees -->
+        <polygon points="122,265 104,310 140,310" fill="#4C9A2A" />
+        <polygon points="122,248 108,285 136,285" fill="#76C843" />
+        <polygon points="196,274 180,312 212,312" fill="#4C9A2A" />
+        <polygon points="196,258 184,290 208,290" fill="#76C843" />
+      </g>
+
+      <!-- Hot Air Balloon (Left-Mid Sky) -->
+      <g class="animate-float-drift" transform="translate(275, 165)">
+        <line x1="28" y1="62" x2="32" y2="78" stroke="#6B4226" stroke-width="2" />
+        <line x1="48" y1="62" x2="44" y2="78" stroke="#6B4226" stroke-width="2" />
+        <rect x="29" y="77" width="18" height="14" rx="3" fill="#9E6234" stroke="#4A2C16" stroke-width="2" />
+        <path d="M38 0 C12 0 4 28 24 62 L52 62 C72 28 64 0 38 0 Z" fill="#FFF8EE" />
+        <path d="M38 0 C23 0 18 28 30 62 L46 62 C58 28 53 0 38 0 Z" fill="#EE6352" />
+        <path d="M38 0 C33 0 31 28 35 62 L41 62 C45 28 43 0 38 0 Z" fill="#FFD166" />
+      </g>
+
+      <!-- Right Castle Hill & Fairy-Tale Castle -->
+      <g transform="translate(1050, 145)">
+        <!-- Castle Hill -->
+        <path d="M-20 350 Q170 250 390 330 L390 650 L-40 650 Z" fill="url(#hillGreen)" />
+        <!-- Castle Base Wall -->
+        <rect x="115" y="185" width="150" height="105" rx="6" fill="#F6F2FF" stroke="#7A86B6" stroke-width="2" />
+        <!-- Left & Right Towers -->
+        <rect x="92" y="145" width="38" height="145" fill="#EDE7FF" stroke="#7A86B6" stroke-width="2" />
+        <polygon points="86,145 111,88 136,145" fill="#4E89E8" />
+        <line x1="111" y1="68" x2="111" y2="90" stroke="#2E234E" stroke-width="2.5" />
+        <polygon points="111,68 130,74 111,80" fill="#FF6B6B" />
+
+        <rect x="250" y="145" width="38" height="145" fill="#EDE7FF" stroke="#7A86B6" stroke-width="2" />
+        <polygon points="244,145 269,88 294,145" fill="#4E89E8" />
+        <line x1="269" y1="68" x2="269" y2="90" stroke="#2E234E" stroke-width="2.5" />
+        <polygon points="269,68 288,74 269,80" fill="#FF6B6B" />
+
+        <!-- Central Tall Spire -->
+        <rect x="162" y="110" width="56" height="180" fill="#FFFFFF" stroke="#7A86B6" stroke-width="2" />
+        <polygon points="154,110 190,32 226,110" fill="#3B76DB" />
+        <line x1="190" y1="10" x2="190" y2="34" stroke="#2E234E" stroke-width="3" />
+        <polygon points="190,10 214,17 190,24" fill="#FFD166" />
+
+        <!-- Glowing Castle Gate -->
+        <path d="M168 290 L168 238 A22 22 0 0 1 212 238 L212 290 Z" fill="#6EC6FF" stroke="#5D6B9E" stroke-width="3" />
+        <path d="M174 290 L174 242 A16 16 0 0 1 206 242 L206 290 Z" fill="#D8F6FF" />
+
+        <!-- Castle Hill Bushes -->
+        <circle cx="95" cy="292" r="28" fill="#59A933" />
+        <circle cx="122" cy="298" r="22" fill="#7BD148" />
+        <circle cx="285" cy="292" r="30" fill="#59A933" />
+        <circle cx="255" cy="298" r="22" fill="#7BD148" />
+      </g>
+
+      <!-- Foreground Rolling Hills -->
+      <path d="M-40 610 Q280 510 620 640 T1480 560 L1480 920 L-40 920 Z" fill="#82CE4B" />
+      <path d="M-40 680 Q440 590 880 710 T1480 650 L1480 920 L-40 920 Z" fill="url(#hillGreen)" />
+
+      <!-- Winding Golden-Topped Stepping Stones Path on Right -->
+      <g>
+        <path d="M980 860 C1040 770 1180 720 1140 630 C1105 550 1210 495 1235 435" fill="none" stroke="#E8D3A3" stroke-width="46" stroke-linecap="round" opacity="0.65" />
+        <!-- Stepping Stone 1 -->
+        <g transform="translate(1030, 745)">
+          <rect x="-34" y="-12" width="68" height="28" rx="12" fill="#8AA6D6" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="-26" y="-18" width="52" height="18" rx="9" fill="#FFD54F" stroke="#2E234E" stroke-width="2" />
+        </g>
+        <!-- Stepping Stone 2 -->
+        <g transform="translate(1135, 650)">
+          <rect x="-30" y="-10" width="60" height="24" rx="10" fill="#A699D8" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="-22" y="-15" width="44" height="15" rx="7" fill="#FFE082" stroke="#2E234E" stroke-width="2" />
+        </g>
+        <!-- Stepping Stone 3 -->
+        <g transform="translate(1165, 560)">
+          <rect x="-26" y="-9" width="52" height="20" rx="9" fill="#8AA6D6" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="-19" y="-13" width="38" height="13" rx="6" fill="#FFD54F" stroke="#2E234E" stroke-width="2" />
+        </g>
+        <!-- Decorative Miniature Ladder along the hillside -->
+        <g transform="translate(1082, 575) rotate(22)">
+          <rect x="0" y="0" width="6" height="78" rx="3" fill="#B56E38" stroke="#2E234E" stroke-width="2" />
+          <rect x="22" y="0" width="6" height="78" rx="3" fill="#B56E38" stroke="#2E234E" stroke-width="2" />
+          <line x1="4" y1="16" x2="24" y2="16" stroke="#D68C4E" stroke-width="5" stroke-linecap="round" />
+          <line x1="4" y1="36" x2="24" y2="36" stroke="#D68C4E" stroke-width="5" stroke-linecap="round" />
+          <line x1="4" y1="56" x2="24" y2="56" stroke="#D68C4E" stroke-width="5" stroke-linecap="round" />
+        </g>
+      </g>
+
+      <!-- Left Rocky Cliff & Friendly Red-Cape Mascot (Inspired by Reference) -->
+      <g transform="translate(20, 440)">
+        <!-- Cliff -->
+        <path d="M-20 260 L150 235 L270 305 L340 460 L-20 460 Z" fill="url(#cliffBrown)" />
+        <path d="M-20 260 Q95 225 185 255 Q130 278 -20 282 Z" fill="#77C942" />
+        <!-- Wooden Fence Post -->
+        <rect x="265" y="340" width="14" height="58" rx="4" fill="#A46334" stroke="#2E234E" stroke-width="2.5" />
+        <rect x="302" y="352" width="14" height="48" rx="4" fill="#A46334" stroke="#2E234E" stroke-width="2.5" />
+        <rect x="255" y="356" width="72" height="11" rx="4" fill="#C47D44" stroke="#2E234E" stroke-width="2.5" />
+
+        <!-- Cute Mascot Explorer Character -->
+        <g transform="translate(105, 92)">
+          <!-- Flowing Red Cape -->
+          <path d="M35 88 C-10 92 -42 128 -55 152 C-25 156 12 148 48 134 Z" fill="#D9383A" stroke="#2E234E" stroke-width="3" stroke-linejoin="round" />
+          <!-- Boots & Legs -->
+          <rect x="36" y="138" width="14" height="24" rx="5" fill="#3B354D" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="56" y="138" width="14" height="24" rx="5" fill="#3B354D" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="32" y="156" width="22" height="11" rx="5" fill="#F4F6FA" stroke="#2E234E" stroke-width="2.5" />
+          <rect x="54" y="156" width="22" height="11" rx="5" fill="#F4F6FA" stroke="#2E234E" stroke-width="2.5" />
+          <!-- Jacket Torso -->
+          <rect x="32" y="88" width="42" height="52" rx="14" fill="#FFFFFF" stroke="#2E234E" stroke-width="3" />
+          <path d="M47 88 L47 140 M59 88 L59 140" stroke="#D9383A" stroke-width="3" />
+          <!-- Pointing Right Arm -->
+          <path d="M72 96 L104 86 L108 97 L74 112 Z" fill="#FFFFFF" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
+          <circle cx="108" cy="90" r="7" fill="#FFE0C8" stroke="#2E234E" stroke-width="2.5" />
+          <!-- Head -->
+          <circle cx="53" cy="54" r="34" fill="#FFE0C8" stroke="#2E234E" stroke-width="3" />
+          <!-- Fluffy Brown Hair -->
+          <path d="M18 52 C14 24 38 12 56 14 C76 10 92 26 88 50 C82 38 72 34 62 39 C54 32 42 33 34 40 C26 36 21 43 18 52 Z" fill="#6A4432" stroke="#2E234E" stroke-width="3" stroke-linejoin="round" />
+          <!-- Expressive Eyes & Smile -->
+          <ellipse cx="44" cy="56" rx="4.5" ry="6" fill="#2E234E" />
+          <circle cx="45.5" cy="54" r="1.8" fill="#FFFFFF" />
+          <ellipse cx="66" cy="56" rx="4.5" ry="6" fill="#2E234E" />
+          <circle cx="67.5" cy="54" r="1.8" fill="#FFFFFF" />
+          <path d="M50 67 Q56 75 62 67 Z" fill="#E85D75" stroke="#2E234E" stroke-width="2" />
+        </g>
+      </g>
+
+      <!-- Foreground Foliage Bushes -->
+      <g>
+        <circle cx="30" cy="870" r="65" fill="#4B962B" />
+        <circle cx="110" cy="890" r="55" fill="#6BC23E" />
+        <circle cx="1390" cy="870" r="72" fill="#4B962B" />
+        <circle cx="1310" cy="895" r="52" fill="#6BC23E" />
+      </g>
+    </svg>
+  </div>
+
+  <!-- ==================== TOP BAR HUD ==================== -->
+  <header class="relative z-20 flex items-center justify-between px-4 sm:px-7 pt-3 sm:pt-4">
+    <!-- Top-Left Welcome Pill -->
+    <div class="frosted-pill rounded-full px-3.5 py-1.5 sm:px-4 sm:py-2 flex items-center gap-2.5 text-white">
+      <div class="w-9 h-9 sm:w-10 sm:h-10 rounded-full bg-gradient-to-b from-amber-300 to-amber-500 border-2 border-[#2E234E] flex items-center justify-center shadow-inner shrink-0">
+        <!-- Golden Dice + Crown Icon -->
+        <svg viewBox="0 0 32 32" class="w-6 h-6">
+          <rect x="6" y="8" width="20" height="20" rx="5" fill="#FFF8E1" stroke="#2E234E" stroke-width="2.5" />
+          <circle cx="12" cy="14" r="2" fill="#E53935" />
+          <circle cx="20" cy="14" r="2" fill="#2E234E" />
+          <circle cx="16" cy="18" r="2.2" fill="#FF9800" />
+          <circle cx="12" cy="22" r="2" fill="#2E234E" />
+          <circle cx="20" cy="22" r="2" fill="#E53935" />
+          <path d="M10 8 L13 3 L16 6 L19 3 L22 8 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="1.8" stroke-linejoin="round" />
+        </svg>
+      </div>
+      <div class="leading-tight pr-1">
+        <div class="text-[11px] sm:text-xs font-bold text-sky-100 tracking-wide">Welcome!</div>
+        <div class="text-sm sm:text-base font-extrabold text-white drop-shadow" id="hudPlayerSummary">2 Adventurers</div>
+      </div>
+    </div>
+
+    <!-- Top-Right Circular Frosted Utility Buttons -->
+    <div class="flex items-center gap-2 sm:gap-3">
+      <!-- Sound Toggle Button -->
+      <button id="btnSoundToggle" onclick="toggleSound()" title="Toggle Sound" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
+        <svg id="iconSoundOn" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 fill-amber-300 stroke-[#2E234E] stroke-[1.8]">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <path d="M15.54 8.46a5 5 0 0 1 0 7.07" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" />
+          <path d="M19.07 4.93a10 10 0 0 1 0 14.14" fill="none" stroke="#FFF" stroke-width="2.2" stroke-linecap="round" />
+        </svg>
+        <svg id="iconSoundOff" viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6 hidden fill-slate-300 stroke-[#2E234E] stroke-[1.8]">
+          <path d="M11 5L6 9H2v6h4l5 4V5z" />
+          <line x1="23" y1="9" x2="17" y2="15" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" />
+          <line x1="17" y1="9" x2="23" y2="15" stroke="#FF6B6B" stroke-width="2.5" stroke-linecap="round" />
+        </svg>
+      </button>
+
+      <!-- Quick Rules Button -->
+      <button onclick="openModal('modalHowToPlay')" title="How to Play" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 sm:w-6 sm:h-6">
+          <circle cx="12" cy="12" r="9.5" fill="#FFE082" stroke="#2E234E" stroke-width="2" />
+          <text x="12" y="16.5" text-anchor="middle" font-family="Fredoka, sans-serif" font-weight="700" font-size="14" fill="#2E234E">?</text>
+        </svg>
+      </button>
+
+      <!-- Fullscreen Toggle -->
+      <button onclick="toggleFullscreen()" title="Fullscreen" class="frosted-pill w-10 h-10 sm:w-11 sm:h-11 rounded-full flex items-center justify-center text-white hover:scale-105 active:scale-95 transition cursor-pointer">
+        <svg viewBox="0 0 24 24" class="w-5 h-5 stroke-white stroke-[2.5] fill-none" stroke-linecap="round" stroke-linejoin="round">
+          <polyline points="15 3 21 3 21 9" />
+          <polyline points="9 21 3 21 3 15" />
+          <line x1="21" y1="3" x2="14" y2="10" />
+          <line x1="3" y1="21" x2="10" y2="14" />
+        </svg>
+      </button>
+    </div>
+  </header>
+
+  <!-- ==================== VIEW 1: FANTASY LOBBY SCREEN ==================== -->
+  <main id="lobbyView" class="relative z-10 flex-1 flex flex-col items-center justify-center px-3 sm:px-6 pb-6 pt-1">
+
+    <!-- HERO TITLE LOGO (Inspired by Quiz Quest Emblem) -->
+    <div class="relative flex flex-col items-center mb-3 sm:mb-4 select-none">
+      <!-- Golden Crown Perched on Top-Left of Title -->
+      <svg viewBox="0 0 80 60" class="w-14 h-11 sm:w-16 sm:h-12 -mb-3 -ml-44 sm:-ml-60 -rotate-12 z-20 drop-shadow-md">
+        <path d="M10 46 L6 16 L26 30 L40 10 L54 30 L74 16 L70 46 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="4" stroke-linejoin="round" />
+        <rect x="10" y="44" width="60" height="9" rx="4" fill="#FF9800" stroke="#2E234E" stroke-width="3.5" />
+        <circle cx="40" cy="28" r="4" fill="#FF5252" />
+        <circle cx="22" cy="34" r="3" fill="#40C4FF" />
+        <circle cx="58" cy="34" r="3" fill="#69F0AE" />
+      </svg>
+
+      <!-- Decorative Sparkles -->
+      <svg viewBox="0 0 24 24" class="w-6 h-6 text-amber-300 absolute -left-6 sm:-left-10 top-6 animate-sparkle">
+        <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="#FFE566" stroke="#2E234E" stroke-width="1.5" />
+      </svg>
+      <svg viewBox="0 0 24 24" class="w-5 h-5 text-amber-300 absolute -right-5 sm:-right-9 top-2 animate-sparkle" style="animation-delay: 0.8s">
+        <path d="M12 1 L14.8 9.2 L23 12 L14.8 14.8 L12 23 L9.2 14.8 L1 12 L9.2 9.2 Z" fill="#FFE566" stroke="#2E234E" stroke-width="1.5" />
+      </svg>
+
+      <!-- Cute Ladder & Friendly Green Snake Emblem on Top-Right -->
+      <svg viewBox="0 0 74 74" class="w-14 h-14 sm:w-16 sm:h-16 absolute -right-6 sm:-right-12 top-5 rotate-12 z-20 drop-shadow">
+        <!-- Mini Ladder -->
+        <rect x="14" y="10" width="6" height="52" rx="3" fill="#C97A3E" stroke="#2E234E" stroke-width="2.5" />
+        <rect x="34" y="10" width="6" height="52" rx="3" fill="#C97A3E" stroke="#2E234E" stroke-width="2.5" />
+        <line x1="18" y1="22" x2="36" y2="22" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="18" y1="36" x2="36" y2="36" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
+        <line x1="18" y1="50" x2="36" y2="50" stroke="#E59B5E" stroke-width="4.5" stroke-linecap="round" />
+        <!-- Cute Coiled Friendly Snake -->
+        <path d="M46 58 C62 58 64 42 48 39 C34 36 36 22 52 22" fill="none" stroke="#2E234E" stroke-width="13" stroke-linecap="round" />
+        <path d="M46 58 C62 58 64 42 48 39 C34 36 36 22 52 22" fill="none" stroke="#66D95A" stroke-width="8" stroke-linecap="round" />
+        <circle cx="55" cy="21" r="8" fill="#66D95A" stroke="#2E234E" stroke-width="2.5" />
+        <circle cx="57" cy="19" r="2" fill="#2E234E" />
+        <path d="M63 22 L69 20 M63 22 L69 25" stroke="#FF5252" stroke-width="2" stroke-linecap="round" />
+      </svg>
+
+      <!-- Main Chunky 3D Title -->
+      <div class="relative text-center leading-none z-10">
+        <h1 class="font-fredoka text-4xl sm:text-6xl font-bold tracking-tight logo-gold">
+          Snake &amp;
+        </h1>
+        <h2 class="font-fredoka text-4xl sm:text-6xl font-bold tracking-tight logo-white -mt-1 sm:-mt-2">
+          Ladder
+        </h2>
+      </div>
+
+      <!-- Wooden Subtitle Plank with Leaf Accents -->
+      <div class="relative -mt-1 z-20 flex items-center">
+        <!-- Left Leaf -->
+        <svg viewBox="0 0 36 36" class="w-8 h-8 -mr-2.5 z-10">
+          <path d="M30 28 C10 30 4 16 10 6 C22 6 32 16 30 28 Z" fill="#76D145" stroke="#2E234E" stroke-width="2.5" />
+          <path d="M28 26 L13 11" stroke="#3E8221" stroke-width="2" stroke-linecap="round" />
+        </svg>
+        <div class="wood-ribbon px-5 sm:px-7 py-1 sm:py-1.5 rounded-full text-amber-100 font-extrabold text-xs sm:text-sm tracking-wider uppercase shadow">
+          Roll &bull; Climb &bull; Conquer
+        </div>
+        <!-- Right Leaf -->
+        <svg viewBox="0 0 36 36" class="w-8 h-8 -ml-2.5 z-10 scale-x-[-1]">
+          <path d="M30 28 C10 30 4 16 10 6 C22 6 32 16 30 28 Z" fill="#76D145" stroke="#2E234E" stroke-width="2.5" />
+          <path d="M28 26 L13 11" stroke="#3E8221" stroke-width="2" stroke-linecap="round" />
+        </svg>
+      </div>
+    </div>
+
+    <!-- ==================== LOBBY SETUP CARD (PLAYER TABS + AVATARS) ==================== -->
+    <section class="frosted-card w-full max-w-3xl rounded-3xl p-4 sm:p-6 mb-4 sm:mb-5 animate-pop">
+
+      <!-- Player Count Segmented Tabs -->
+      <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
+        <div class="flex items-center gap-2">
+          <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 border-2 border-[#2E234E] font-fredoka text-sm font-bold text-[#2E234E]">
+            👥
+          </span>
+          <span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">Jumlah Pemain</span>
+        </div>
+
+        <!-- Segmented Tab Bar: 2, 3, 4 Players -->
+        <div class="grid grid-cols-3 bg-[#2E234E]/10 p-1.5 rounded-2xl border-2 border-[#2E234E]/20 gap-1.5" role="tablist">
+          <button type="button" onclick="setPlayerCount(2)" id="tab-2" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            2 Players
+          </button>
+          <button type="button" onclick="setPlayerCount(3)" id="tab-3" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            3 Players
+          </button>
+          <button type="button" onclick="setPlayerCount(4)" id="tab-4" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
+            4 Players
+          </button>
+        </div>
+      </div>
+
+      <!-- Active Player Avatar Slots Grid -->
+      <div id="playerSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
+        <!-- Dynamically rendered player cards -->
+      </div>
+    </section>
+
+    <!-- ==================== PRIMARY & SECONDARY ACTION BUTTONS (MATCHING REFERENCE) ==================== -->
+    <div class="flex flex-col items-center w-full max-w-md gap-3.5">
+      <!-- Giant Golden PLAY Button -->
+      <button type="button" onclick="startGame()" class="btn-play-gold w-64 sm:w-72 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
+        <svg viewBox="0 0 28 28" class="w-7 h-7 sm:w-8 sm:h-8 fill-[#4A2808] group-hover:scale-110 transition-transform">
+          <path d="M7 4.5 C7 3.2 8.5 2.4 9.6 3.1 L24.2 12.6 C25.2 13.3 25.2 14.7 24.2 15.4 L9.6 24.9 C8.5 25.6 7 24.8 7 23.5 Z" />
+        </svg>
+        <span class="font-fredoka text-3xl sm:text-4xl font-bold text-[#4A2808] tracking-wide">Play</span>
+      </button>
+
+      <!-- Secondary Buttons Row: How to Play & Settings -->
+      <div class="flex items-center justify-center gap-3.5 sm:gap-4">
+        <!-- How to Play Button -->
+        <button type="button" onclick="openModal('modalHowToPlay')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
+          <!-- Open Storybook Icon -->
+          <svg viewBox="0 0 40 34" class="w-9 h-8 drop-shadow">
+            <path d="M20 7 C14 4 6 5 3 8 L3 28 C6 25 14 24 20 27 C26 24 34 25 37 28 L37 8 C34 5 26 4 20 7 Z" fill="#F8FAFC" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
+            <line x1="20" y1="7" x2="20" y2="27" stroke="#2E234E" stroke-width="2.2" />
+            <line x1="8" y1="12" x2="16" y2="11" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+            <line x1="8" y1="17" x2="16" y2="16" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+            <line x1="24" y1="11" x2="32" y2="12" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+            <line x1="24" y1="16" x2="32" y2="17" stroke="#94A3B8" stroke-width="2" stroke-linecap="round" />
+          </svg>
+          <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">How to Play</span>
+        </button>
+
+        <!-- Settings Button -->
+        <button type="button" onclick="openModal('modalSettings')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
+          <!-- Metallic Gear Icon -->
+          <svg viewBox="0 0 36 36" class="w-9 h-8 drop-shadow">
+            <path d="M15.2 3 L20.8 3 L21.7 6.8 C22.9 7.2 24 7.8 25 8.6 L28.7 7.3 L31.5 12.1 L28.5 14.8 C28.7 15.8 28.8 16.9 28.8 18 C28.8 19.1 28.7 20.2 28.5 21.2 L31.5 23.9 L28.7 28.7 L25 27.4 C24 28.2 22.9 28.8 21.7 29.2 L20.8 33 L15.2 33 L14.3 29.2 C13.1 28.8 12 28.2 11 27.4 L7.3 28.7 L4.5 23.9 L7.5 21.2 C7.3 20.2 7.2 19.1 7.2 18 C7.2 16.9 7.3 15.8 7.5 14.8 L4.5 12.1 L7.3 7.3 L11 8.6 C12 7.8 13.1 7.2 14.3 6.8 Z" fill="#E2E8F0" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
+            <circle cx="18" cy="18" r="5.5" fill="#94A3B8" stroke="#2E234E" stroke-width="2.3" />
+          </svg>
+          <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">Settings</span>
+        </button>
+      </div>
+    </div>
+  </main>
+
+  <!-- ==================== VIEW 2: PLAYABLE SNAKES & LADDERS GAME BOARD ==================== -->
+  <section id="gameView" class="hidden relative z-10 flex-1 flex flex-col lg:flex-row items-center justify-center gap-4 lg:gap-6 px-3 sm:px-6 py-2 sm:py-4 max-w-6xl mx-auto w-full">
+
+    <!-- Left / Top: 10x10 Snakes & Ladders Board -->
+    <div class="relative w-full max-w-[530px] aspect-square board-frame rounded-3xl bg-[#FFFDF7] p-2 sm:p-2.5 flex flex-col">
+      <div id="boardContainer" class="relative w-full h-full rounded-2xl overflow-hidden border-2 border-[#2E234E]">
+        <!-- 100 Tiles Grid -->
+        <div id="boardGrid" class="grid grid-cols-10 grid-rows-10 w-full h-full"></div>
+
+        <!-- SVG Overlay for Ladders & Friendly Snakes -->
+        <svg id="boardSvgOverlay" viewBox="0 0 1000 1000" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
+
+        <!-- Player Tokens Layer -->
+        <div id="tokensLayer" class="absolute inset-0 pointer-events-none z-20"></div>
+      </div>
+    </div>
+
+    <!-- Right / Bottom: Game Control Panel & Turn HUD -->
+    <aside class="frosted-card w-full max-w-[530px] lg:w-80 rounded-3xl p-4 sm:p-5 flex flex-col gap-3.5">
+      <!-- Header Row -->
+      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-2.5">
+        <button type="button" onclick="backToLobby()" class="px-3 py-1.5 rounded-xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-extrabold text-xs text-[#2E234E] flex items-center gap-1.5 transition cursor-pointer">
+          <span>&larr;</span> Lobby
+        </button>
+        <span id="boardThemeBadge" class="px-3 py-1 rounded-full bg-sky-100 border border-sky-300 text-sky-900 font-extrabold text-xs">
+          Sky Kingdom
+        </span>
+      </div>
+
+      <!-- Current Turn Banner -->
+      <div id="turnCard" class="rounded-2xl p-3 bg-gradient-to-r from-amber-100 to-yellow-50 border-2 border-[#2E234E] flex items-center gap-3 shadow-sm">
+        <div id="turnAvatarBox" class="w-12 h-12 rounded-2xl border-2 border-[#2E234E] bg-white flex items-center justify-center shrink-0 overflow-hidden"></div>
+        <div class="min-w-0 flex-1">
+          <div class="text-[11px] font-extrabold uppercase tracking-wider text-amber-800">Giliran Sekarang</div>
+          <div id="turnPlayerName" class="font-fredoka text-lg font-bold text-[#2E234E] truncate">Player 1</div>
+          <div id="turnPlayerPos" class="text-xs font-bold text-slate-600">Petak: 1 / 100</div>
+        </div>
+      </div>
+
+      <!-- Interactive 3D Dice & Roll Button -->
+      <div class="flex items-center justify-between gap-3 bg-[#2E234E]/5 p-3 rounded-2xl border-2 border-[#2E234E]/15">
+        <!-- Dice Visual -->
+        <div id="diceBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-[3px] border-[#2E234E] shadow-[0_5px_0_#2E234E] flex items-center justify-center shrink-0">
+          <svg id="diceSvg" viewBox="0 0 100 100" class="w-12 h-12 sm:w-14 sm:h-14">
+            <circle cx="50" cy="50" r="11" fill="#E53935" />
+          </svg>
+        </div>
+
+        <!-- Roll Action Button -->
+        <button id="btnRollDice" type="button" onclick="handleRollClick()" class="btn-play-gold flex-1 py-3.5 px-4 rounded-2xl font-fredoka text-xl sm:text-2xl font-bold text-[#4A2808] flex flex-col items-center justify-center leading-tight cursor-pointer">
+          <span>🎲 Kocok Dadu</span>
+          <span id="rollSubLabel" class="font-nunito text-[11px] font-extrabold text-[#6E3B0A]">Klik untuk jalan</span>
+        </button>
+      </div>
+
+      <!-- Status / Event Message Banner -->
+      <div id="gameStatusMsg" class="rounded-xl bg-indigo-50 border-2 border-indigo-200 px-3 py-2 text-center text-xs sm:text-sm font-extrabold text-indigo-950">
+        Selamat datang! Kocok dadu untuk memulai petualangan.
+      </div>
+
+      <!-- Player Standings List -->
+      <div class="flex flex-col gap-1.5">
+        <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 px-1">Posisi Pemain</div>
+        <div id="standingsList" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
+      </div>
+    </aside>
+  </section>
+
+  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
+  <div id="modalHowToPlay" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-lg rounded-3xl p-5 sm:p-6 animate-pop relative max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-amber-300 border-2 border-[#2E234E] flex items-center justify-center text-xl">📖</span>
+          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Cara Bermain</h3>
+        </div>
+        <button onclick="closeModal('modalHowToPlay')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-3 text-sm font-bold text-slate-700">
+        <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-start gap-3">
+          <span class="text-2xl">🎲</span>
+          <div>
+            <div class="font-extrabold text-[#2E234E]">1. Kocok Dadu &amp; Maju</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Setiap pemain bergiliran mengocok dadu (1–6) untuk melangkah maju dari petak 1 menuju petak 100.</p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-start gap-3">
+          <span class="text-2xl">🪜</span>
+          <div>
+            <div class="font-extrabold text-emerald-900">2. Naiki Tangga Emas</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Jika berhenti tepat di kaki tangga, karaktermu otomatis memanjat ke petak yang lebih tinggi!</p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 flex items-start gap-3">
+          <span class="text-2xl">🐍</span>
+          <div>
+            <div class="font-extrabold text-rose-900">3. Hati-hati Kepala Ular</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Jika mendarat di kepala ular, kamu akan meluncur turun mengikuti ekornya.</p>
+          </div>
+        </div>
+
+        <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start gap-3">
+          <span class="text-2xl">👑</span>
+          <div>
+            <div class="font-extrabold text-amber-900">4. Bonus Angka 6 &amp; Garis Finish</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Dapat angka 6 memberi kesempatan lempar ekstra! Pemain pertama yang mencapai petak 100 menjadi Juara Kastil.</p>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modalHowToPlay')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
+        Mengerti, Ayo Main!
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: SETTINGS ==================== -->
+  <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop relative">
+      <div class="flex items-center justify-between mb-4">
+        <div class="flex items-center gap-2.5">
+          <span class="w-10 h-10 rounded-2xl bg-indigo-200 border-2 border-[#2E234E] flex items-center justify-center text-xl">⚙️</span>
+          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Pengaturan</h3>
+        </div>
+        <button onclick="closeModal('modalSettings')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+      </div>
+
+      <div class="space-y-4 text-sm font-bold">
+        <!-- Sound Effects Toggle -->
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
+          <div>
+            <div class="font-extrabold text-[#2E234E]">Efek Suara (SFX)</div>
+            <div class="text-xs text-slate-500">Suara dadu, langkah, tangga &amp; kemenangan</div>
+          </div>
+          <button id="settingSoundBtn" type="button" onclick="toggleSound()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
+            ON
+          </button>
+        </div>
+
+        <!-- Extra Roll on 6 -->
+        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
+          <div>
+            <div class="font-extrabold text-[#2E234E]">Bonus Lempar Angka 6</div>
+            <div class="text-xs text-slate-500">Lempar ulang jika dadu keluar angka 6</div>
+          </div>
+          <button id="settingExtraSixBtn" type="button" onclick="toggleExtraSix()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
+            ON
+          </button>
+        </div>
+
+        <!-- Board Theme Selector -->
+        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
+          <div class="font-extrabold text-[#2E234E] mb-2">Tema Papan Petualangan</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" onclick="setBoardTheme('sky')" id="theme-sky" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+              ☁️ Sky
+            </button>
+            <button type="button" onclick="setBoardTheme('forest')" id="theme-forest" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+              🌿 Forest
+            </button>
+            <button type="button" onclick="setBoardTheme('sunset')" id="theme-sunset" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
+              🌅 Sunset
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <button onclick="closeModal('modalSettings')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
+        Simpan Pengaturan
+      </button>
+    </div>
+  </div>
+
+  <!-- ==================== MODAL: VICTORY CELEBRATION ==================== -->
+  <div id="modalVictory" class="hidden fixed inset-0 z-50 bg-[#1B1433]/75 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-6 text-center animate-pop relative overflow-hidden">
+      <div class="text-5xl mb-2">🏆👑🎉</div>
+      <h3 class="font-fredoka text-3xl font-bold text-[#2E234E]">Selamat Juara!</h3>
+      <div id="winnerAvatarShowcase" class="w-24 h-24 mx-auto my-3 rounded-3xl border-4 border-[#2E234E] bg-amber-100 flex items-center justify-center shadow-lg"></div>
+      <p id="winnerNameText" class="font-fredoka text-2xl font-bold text-amber-600">Player 1</p>
+      <p class="text-sm font-bold text-slate-600 mt-1 mb-5">Berhasil menaklukkan puncak Kastil Petak 100!</p>
+
+      <div class="flex gap-3">
+        <button onclick="backToLobby()" class="flex-1 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-fredoka font-bold text-[#2E234E] cursor-pointer">
+          Ke Lobi
+        </button>
+        <button onclick="restartMatch()" class="btn-play-gold flex-1 py-3 rounded-2xl font-fredoka font-bold text-[#4A2808] cursor-pointer">
+          Main Lagi
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ==================== APPLICATION LOGIC & SVG AVATARS ==================== -->
+  <script>
+    // --- 1. CUSTOM CHIBI FANTASY AVATARS (6 EXPRESSIVE CHARACTERS) ---
+    const AVATARS = [
+      {
+        id: 'adventurer',
+        name: 'Red Cape Hero',
+        color: '#EF4444',
+        bg: '#FEE2E2',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#FEE2E2"/>
+          <path d="M18 56 C10 64 12 74 22 76 L58 76 C68 74 70 64 62 56 Z" fill="#DC2626" stroke="#2E234E" stroke-width="3"/>
+          <rect x="26" y="54" width="28" height="22" rx="10" fill="#FFFFFF" stroke="#2E234E" stroke-width="3"/>
+          <circle cx="40" cy="36" r="21" fill="#FFE0C8" stroke="#2E234E" stroke-width="3"/>
+          <path d="M19 34 C17 16 32 10 42 12 C54 9 64 18 61 34 C56 26 49 23 43 27 C37 22 30 23 25 28 Z" fill="#6A4432" stroke="#2E234E" stroke-width="3"/>
+          <circle cx="33" cy="37" r="3" fill="#2E234E"/><circle cx="47" cy="37" r="3" fill="#2E234E"/>
+          <path d="M36 45 Q40 50 44 45" fill="none" stroke="#2E234E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'sorceress',
+        name: 'Starlight Mage',
+        color: '#8B5CF6',
+        bg: '#EDE9FE',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#EDE9FE"/>
+          <rect x="25" y="55" width="30" height="21" rx="10" fill="#7C3AED" stroke="#2E234E" stroke-width="3"/>
+          <circle cx="40" cy="39" r="19" fill="#FFE4D0" stroke="#2E234E" stroke-width="3"/>
+          <path d="M21 36 C21 22 59 22 59 36" fill="#F472B6" stroke="#2E234E" stroke-width="2.5"/>
+          <polygon points="15,24 65,24 40,4" fill="#6D28D9" stroke="#2E234E" stroke-width="3" stroke-linejoin="round"/>
+          <ellipse cx="40" cy="24" rx="26" ry="5" fill="#8B5CF6" stroke="#2E234E" stroke-width="2.5"/>
+          <polygon points="40,11 42,15 46,15 43,18 44,21 40,19 36,21 37,18 34,15 38,15" fill="#FACC15"/>
+          <circle cx="34" cy="40" r="2.8" fill="#2E234E"/><circle cx="46" cy="40" r="2.8" fill="#2E234E"/>
+          <path d="M37 47 Q40 51 43 47" fill="none" stroke="#2E234E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'ranger',
+        name: 'Emerald Elf',
+        color: '#10B981',
+        bg: '#D1FAE5',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#D1FAE5"/>
+          <rect x="25" y="55" width="30" height="21" rx="10" fill="#059669" stroke="#2E234E" stroke-width="3"/>
+          <polygon points="15,36 22,31 22,42" fill="#FFE0C8" stroke="#2E234E" stroke-width="2.5"/>
+          <polygon points="65,36 58,31 58,42" fill="#FFE0C8" stroke="#2E234E" stroke-width="2.5"/>
+          <circle cx="40" cy="37" r="20" fill="#FFE0C8" stroke="#2E234E" stroke-width="3"/>
+          <path d="M20 34 C20 14 60 14 60 34 C50 24 30 24 20 34 Z" fill="#FBBF24" stroke="#2E234E" stroke-width="3"/>
+          <path d="M22 22 L40 9 L58 22 Z" fill="#10B981" stroke="#2E234E" stroke-width="2.5"/>
+          <circle cx="33" cy="38" r="2.8" fill="#2E234E"/><circle cx="47" cy="38" r="2.8" fill="#2E234E"/>
+          <path d="M36 45 Q40 49 44 45" fill="none" stroke="#2E234E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'knight',
+        name: 'Golden Knight',
+        color: '#F59E0B',
+        bg: '#FEF3C7',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#FEF3C7"/>
+          <rect x="24" y="55" width="32" height="21" rx="10" fill="#3B82F6" stroke="#2E234E" stroke-width="3"/>
+          <circle cx="40" cy="37" r="20" fill="#FFE0C8" stroke="#2E234E" stroke-width="3"/>
+          <path d="M20 33 C20 14 60 14 60 33 L56 26 L24 26 Z" fill="#FACC15" stroke="#2E234E" stroke-width="3"/>
+          <path d="M36 14 L40 5 L44 14 Z" fill="#EF4444" stroke="#2E234E" stroke-width="2"/>
+          <circle cx="33" cy="38" r="2.8" fill="#2E234E"/><circle cx="47" cy="38" r="2.8" fill="#2E234E"/>
+          <path d="M36 45 Q40 50 44 45" fill="none" stroke="#2E234E" stroke-width="2.5" stroke-linecap="round"/>
+        </svg>`
+      },
+      {
+        id: 'fox',
+        name: 'Mystic Fox',
+        color: '#F97316',
+        bg: '#FFEDD5',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#FFEDD5"/>
+          <rect x="26" y="55" width="28" height="21" rx="10" fill="#EA580C" stroke="#2E234E" stroke-width="3"/>
+          <polygon points="18,28 22,8 35,21" fill="#F97316" stroke="#2E234E" stroke-width="3" stroke-linejoin="round"/>
+          <polygon points="62,28 58,8 45,21" fill="#F97316" stroke="#2E234E" stroke-width="3" stroke-linejoin="round"/>
+          <circle cx="40" cy="38" r="20" fill="#F97316" stroke="#2E234E" stroke-width="3"/>
+          <path d="M21 40 C26 48 35 44 40 38 C45 44 54 48 59 40 C58 52 49 58 40 58 C31 58 22 52 21 40 Z" fill="#FFF7ED"/>
+          <circle cx="33" cy="37" r="2.8" fill="#2E234E"/><circle cx="47" cy="37" r="2.8" fill="#2E234E"/>
+          <circle cx="40" cy="44" r="2.5" fill="#2E234E"/>
+        </svg>`
+      },
+      {
+        id: 'panda',
+        name: 'Sky Panda',
+        color: '#0EA5E9',
+        bg: '#E0F2FE',
+        svg: `<svg viewBox="0 0 80 80" class="w-full h-full">
+          <circle cx="40" cy="40" r="38" fill="#E0F2FE"/>
+          <rect x="25" y="55" width="30" height="21" rx="10" fill="#0284C7" stroke="#2E234E" stroke-width="3"/>
+          <circle cx="22" cy="20" r="8" fill="#2E234E"/>
+          <circle cx="58" cy="20" r="8" fill="#2E234E"/>
+          <circle cx="40" cy="38" r="21" fill="#FFFFFF" stroke="#2E234E" stroke-width="3"/>
+          <ellipse cx="32" cy="37" rx="5" ry="6" fill="#2E234E"/>
+          <ellipse cx="48" cy="37" rx="5" ry="6" fill="#2E234E"/>
+          <circle cx="33" cy="35.5" r="1.8" fill="#FFFFFF"/><circle cx="49" cy="35.5" r="1.8" fill="#FFFFFF"/>
+          <ellipse cx="40" cy="44" rx="3" ry="2" fill="#2E234E"/>
+          <path d="M36 48 Q40 52 44 48" fill="none" stroke="#2E234E" stroke-width="2.2" stroke-linecap="round"/>
+        </svg>`
+      }
+    ];
+
+    // --- 2. BOARD SNAKES & LADDERS TOPOLOGY (10x10) ---
+    const LADDERS = {
+      4: 25,
+      13: 46,
+      21: 42,
+      33: 55,
+      44: 76,
+      50: 69,
+      62: 81,
+      74: 92
+    };
+
+    const SNAKES = {
+      27: 5,
+      40: 18,
+      54: 31,
+      66: 45,
+      78: 58,
+      89: 53,
+      95: 72,
+      99: 63
+    };
+
+    const BOARD_THEMES = {
+      sky: {
+        label: 'Sky Kingdom',
+        even: '#F0F9FF',
+        odd: '#DBEAFE',
+        special: '#FEF3C7',
+        border: '#93C5FD'
+      },
+      forest: {
+        label: 'Emerald Forest',
+        even: '#F0FDF4',
+        odd: '#DCFCE7',
+        special: '#FEF9C3',
+        border: '#86EFAC'
+      },
+      sunset: {
+        label: 'Sunset Ruins',
+        even: '#FFF7ED',
+        odd: '#FFEDD5',
+        special: '#FCE7F3',
+        border: '#FDBA74'
+      }
+    };
+
+    // --- 3. GAME & LOBBY STATE ---
+    let state = {
+      playerCount: 2,
+      players: [
+        { id: 0, name: 'Player 1', avatarId: 'adventurer', isBot: false, pos: 1 },
+        { id: 1, name: 'Player 2', avatarId: 'sorceress', isBot: false, pos: 1 },
+        { id: 2, name: 'Player 3', avatarId: 'ranger', isBot: true, pos: 1 },
+        { id: 3, name: 'Player 4', avatarId: 'knight', isBot: true, pos: 1 }
+      ],
+      soundEnabled: true,
+      extraTurnOnSix: true,
+      boardTheme: 'sky',
+      currentTurn: 0,
+      isAnimating: false,
+      gameOver: false
+    };
+
+    // --- 4. WEB AUDIO SYNTHESIZER (NO EXTERNAL SOUND FILES) ---
+    let audioCtx = null;
+    function playTone(freq, type = 'sine', duration = 0.14, delay = 0, gainVal = 0.14) {
+      if (!state.soundEnabled) return;
+      try {
+        if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+        if (audioCtx.state === 'suspended') audioCtx.resume();
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = type;
+        osc.frequency.setValueAtTime(freq, audioCtx.currentTime + delay);
+        gain.gain.setValueAtTime(gainVal, audioCtx.currentTime + delay);
+        gain.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + delay + duration);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(audioCtx.currentTime + delay);
+        osc.stop(audioCtx.currentTime + delay + duration);
+      } catch (e) {}
+    }
+
+    function sfxClick() { playTone(560, 'triangle', 0.08, 0, 0.12); }
+    function sfxStep() { playTone(420 + Math.random() * 120, 'sine', 0.09, 0, 0.11); }
+    function sfxLadder() {
+      [392, 494, 587, 784].forEach((f, i) => playTone(f, 'triangle', 0.16, i * 0.08, 0.16));
+    }
+    function sfxSnake() {
+      [440, 370, 311, 220].forEach((f, i) => playTone(f, 'sawtooth', 0.18, i * 0.08, 0.1));
+    }
+    function sfxWin() {
+      [523, 659, 784, 1046].forEach((f, i) => playTone(f, 'triangle', 0.28, i * 0.11, 0.18));
+    }
+
+    // --- 5. LOBBY UI FUNCTIONS ---
+    function setPlayerCount(count) {
+      sfxClick();
+      state.playerCount = count;
+
+      // Update Tab Active Styling
+      [2, 3, 4].forEach(n => {
+        const tab = document.getElementById(`tab-${n}`);
+        if (n === count) {
+          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm bg-gradient-to-b from-amber-300 to-amber-500 text-[#2E234E] border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] scale-[1.03] transition-all cursor-pointer';
+        } else {
+          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm text-[#2E234E]/75 hover:text-[#2E234E] hover:bg-white/50 transition-all cursor-pointer';
+        }
+      });
+
+      document.getElementById('hudPlayerSummary').textContent = `${count} Adventurers`;
+      renderPlayerSlots();
+    }
+
+    function selectPlayerAvatar(playerIdx, avatarId) {
+      sfxClick();
+      // Swap if already used by another active player so avatars stay distinct
+      const activePlayers = state.players.slice(0, state.playerCount);
+      const other = activePlayers.find(p => p.id !== playerIdx && p.avatarId === avatarId);
+      if (other) {
+        other.avatarId = state.players[playerIdx].avatarId;
+      }
+      state.players[playerIdx].avatarId = avatarId;
+      renderPlayerSlots();
+    }
+
+    function updatePlayerName(playerIdx, val) {
+      state.players[playerIdx].name = val.trim() || `Player ${playerIdx + 1}`;
+    }
+
+    function togglePlayerBot(playerIdx) {
+      sfxClick();
+      state.players[playerIdx].isBot = !state.players[playerIdx].isBot;
+      renderPlayerSlots();
+    }
+
+    function renderPlayerSlots() {
+      const container = document.getElementById('playerSlotsContainer');
+      const activePlayers = state.players.slice(0, state.playerCount);
+
+      container.innerHTML = activePlayers.map((p, idx) => {
+        const selectedAvatar = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
+        return `
+          <div class="rounded-2xl p-3 bg-white/95 border-2 border-[#2E234E] shadow-[0_4px_0_rgba(46,35,78,0.2)] flex flex-col gap-2.5 animate-pop">
+            <div class="flex items-center gap-2.5">
+              <!-- Active Avatar Preview Ring -->
+              <div class="w-12 h-12 rounded-2xl border-[2.5px] border-[#2E234E] shrink-0 overflow-hidden shadow-sm" style="background:${selectedAvatar.bg}">
+                ${selectedAvatar.svg}
+              </div>
+
+              <!-- Editable Name & Character Tag -->
+              <div class="flex-1 min-w-0">
+                <div class="flex items-center gap-1.5">
+                  <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-md text-white" style="background:${selectedAvatar.color}">
+                    P${idx + 1}
+                  </span>
+                  <input
+                    type="text"
+                    maxlength="14"
+                    value="${p.name}"
+                    onchange="updatePlayerName(${idx}, this.value)"
+                    aria-label="Nama Pemain ${idx + 1}"
+                    class="w-full font-extrabold text-sm text-[#2E234E] bg-slate-100 focus:bg-amber-50 border border-slate-300 focus:border-[#2E234E] rounded-lg px-2 py-1 outline-none"
+                  />
+                </div>
+                <div class="flex items-center justify-between mt-1">
+                  <span class="text-[11px] font-bold text-slate-500 truncate">${selectedAvatar.name}</span>
+                  <button type="button" onclick="togglePlayerBot(${idx})" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#2E234E] ${p.isBot ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} cursor-pointer">
+                    ${p.isBot ? '🤖 CPU' : '🧑 Human'}
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- 6 Avatar Quick-Pick Row -->
+            <div class="grid grid-cols-6 gap-1.5 pt-1 border-t border-slate-200">
+              ${AVATARS.map(av => {
+                const isSelected = av.id === p.avatarId;
+                const isTakenByOther = activePlayers.some(op => op.id !== p.id && op.avatarId === av.id);
+                return `
+                  <button
+                    type="button"
+                    onclick="selectPlayerAvatar(${idx}, '${av.id}')"
+                    title="${av.name}"
+                    class="relative aspect-square rounded-xl border-2 transition-transform cursor-pointer overflow-hidden ${
+                      isSelected
+                        ? 'border-[#2E234E] ring-2 ring-amber-400 scale-105 shadow-sm'
+                        : isTakenByOther
+                        ? 'border-slate-300 opacity-50 hover:opacity-90'
+                        : 'border-slate-300 hover:border-[#2E234E] hover:scale-105'
+                    }"
+                  >
+                    ${av.svg}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- 6. MODALS & SETTINGS ---
+    function openModal(id) {
+      sfxClick();
+      document.getElementById(id).classList.remove('hidden');
+      syncSettingsUI();
+    }
+
+    function closeModal(id) {
+      sfxClick();
+      document.getElementById(id).classList.add('hidden');
+    }
+
+    function toggleSound() {
+      state.soundEnabled = !state.soundEnabled;
+      if (state.soundEnabled) sfxClick();
+      document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
+      document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
+      syncSettingsUI();
+    }
+
+    function toggleExtraSix() {
+      sfxClick();
+      state.extraTurnOnSix = !state.extraTurnOnSix;
+      syncSettingsUI();
+    }
+
+    function setBoardTheme(themeKey) {
+      sfxClick();
+      state.boardTheme = themeKey;
+      syncSettingsUI();
+      if (!document.getElementById('gameView').classList.contains('hidden')) {
+        renderBoard();
+      }
+    }
+
+    function syncSettingsUI() {
+      const sBtn = document.getElementById('settingSoundBtn');
+      if (sBtn) {
+        sBtn.textContent = state.soundEnabled ? 'ON' : 'OFF';
+        sBtn.className = `px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] cursor-pointer ${state.soundEnabled ? 'bg-emerald-400 text-[#2E234E]' : 'bg-slate-300 text-slate-600'}`;
+      }
+      const eBtn = document.getElementById('settingExtraSixBtn');
+      if (eBtn) {
+        eBtn.textContent = state.extraTurnOnSix ? 'ON' : 'OFF';
+        eBtn.className = `px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] cursor-pointer ${state.extraTurnOnSix ? 'bg-emerald-400 text-[#2E234E]' : 'bg-slate-300 text-slate-600'}`;
+      }
+      ['sky', 'forest', 'sunset'].forEach(t => {
+        const el = document.getElementById(`theme-${t}`);
+        if (el) {
+          el.className = `theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer ${
+            state.boardTheme === t ? 'bg-amber-300 text-[#2E234E] shadow-[0_2px_0_#2E234E]' : 'bg-white text-slate-600'
+          }`;
+        }
+      });
+    }
+
+    function toggleFullscreen() {
+      sfxClick();
+      if (!document.fullscreenElement) {
+        document.documentElement.requestFullscreen().catch(() => {});
+      } else {
+        document.exitFullscreen().catch(() => {});
+      }
+    }
+
+    // --- 7. BOARD COORDINATES & SVG RENDERING ---
+    function tileToCoords(tile) {
+      const idx = tile - 1;
+      const rowFromBottom = Math.floor(idx / 10);
+      const colInRow = idx % 10;
+      const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
+      const rowFromTop = 9 - rowFromBottom;
+      return {
+        x: col * 100 + 50,
+        y: rowFromTop * 100 + 50,
+        col,
+        rowFromTop
+      };
+    }
+
+    function renderBoard() {
+      const grid = document.getElementById('boardGrid');
+      const theme = BOARD_THEMES[state.boardTheme];
+      document.getElementById('boardThemeBadge').textContent = theme.label;
+
+      let cellsHtml = '';
+      for (let r = 0; r < 10; r++) {
+        const rowFromBottom = 9 - r;
+        for (let c = 0; c < 10; c++) {
+          const colInRow = rowFromBottom % 2 === 0 ? c : 9 - c;
+          const tileNum = rowFromBottom * 10 + colInRow + 1;
+          const isLadderBase = Boolean(LADDERS[tileNum]);
+          const isSnakeHead = Boolean(SNAKES[tileNum]);
+          const isFinish = tileNum === 100;
+          const isStart = tileNum === 1;
+
+          let bg = (r + c) % 2 === 0 ? theme.even : theme.odd;
+          if (isFinish || isStart) bg = '#FDE68A';
+          else if (isLadderBase) bg = '#D1FAE5';
+          else if (isSnakeHead) bg = '#FFE4E6';
+
+          cellsHtml += `
+            <div style="background:${bg}; border-color:${theme.border};" class="relative border flex flex-col justify-between p-0.5 sm:p-1 select-none">
+              <span class="text-[9px] sm:text-xs font-black leading-none ${isFinish ? 'text-amber-700' : 'text-[#2E234E]/75'}">
+                ${isFinish ? '👑100' : isStart ? '🚩1' : tileNum}
+              </span>
+              ${isLadderBase ? `<span class="self-end text-[8px] sm:text-[10px] font-extrabold text-emerald-700">▲${LADDERS[tileNum]}</span>` : ''}
+              ${isSnakeHead ? `<span class="self-end text-[8px] sm:text-[10px] font-extrabold text-rose-600">▼${SNAKES[tileNum]}</span>` : ''}
+            </div>
+          `;
+        }
+      }
+      grid.innerHTML = cellsHtml;
+      renderBoardOverlay();
+      renderTokens();
+    }
+
+    function renderBoardOverlay() {
+      const svg = document.getElementById('boardSvgOverlay');
+      let markup = '';
+
+      // Draw Wooden Ladders
+      Object.entries(LADDERS).forEach(([startStr, end]) => {
+        const start = Number(startStr);
+        const p1 = tileToCoords(start);
+        const p2 = tileToCoords(end);
+        const dx = p2.x - p1.x;
+        const dy = p2.y - p1.y;
+        const len = Math.hypot(dx, dy);
+        const nx = (-dy / len) * 14;
+        const ny = (dx / len) * 14;
+
+        // Rails
+        markup += `
+          <line x1="${p1.x + nx}" y1="${p1.y + ny}" x2="${p2.x + nx}" y2="${p2.y + ny}" stroke="#2E234E" stroke-width="11" stroke-linecap="round" />
+          <line x1="${p1.x + nx}" y1="${p1.y + ny}" x2="${p2.x + nx}" y2="${p2.y + ny}" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
+          <line x1="${p1.x - nx}" y1="${p1.y - ny}" x2="${p2.x - nx}" y2="${p2.y - ny}" stroke="#2E234E" stroke-width="11" stroke-linecap="round" />
+          <line x1="${p1.x - nx}" y1="${p1.y - ny}" x2="${p2.x - nx}" y2="${p2.y - ny}" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
+        `;
+
+        // Rungs
+        const steps = Math.max(3, Math.floor(len / 42));
+        for (let i = 1; i < steps; i++) {
+          const t = i / steps;
+          const rx = p1.x + dx * t;
+          const ry = p1.y + dy * t;
+          markup += `
+            <line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#2E234E" stroke-width="9" stroke-linecap="round" />
+            <line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" />
+          `;
+        }
+      });
+
+      // Draw Colorful Curved Snakes
+      const snakeColors = ['#EF4444', '#8B5CF6', '#EC4899', '#10B981', '#F97316'];
+      Object.entries(SNAKES).forEach(([headStr, tail], idx) => {
+        const head = Number(headStr);
+        const p1 = tileToCoords(head);
+        const p2 = tileToCoords(tail);
+        const midX = (p1.x + p2.x) / 2;
+        const midY = (p1.y + p2.y) / 2;
+        const perpX = -(p2.y - p1.y) * 0.25;
+        const perpY = (p2.x - p1.x) * 0.25;
+        const c1x = (p1.x + midX) / 2 + perpX;
+        const c1y = (p1.y + midY) / 2 + perpY;
+        const c2x = (midX + p2.x) / 2 - perpX;
+        const c2y = (midY + p2.y) / 2 - perpY;
+        const col = snakeColors[idx % snakeColors.length];
+
+        const d = `M ${p1.x} ${p1.y} Q ${c1x} ${c1y}, ${midX} ${midY} Q ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+        markup += `
+          <path d="${d}" fill="none" stroke="#2E234E" stroke-width="17" stroke-linecap="round" opacity="0.88" />
+          <path d="${d}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" />
+          <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round" opacity="0.65" />
+          <!-- Cute Snake Head -->
+          <circle cx="${p1.x}" cy="${p1.y}" r="14" fill="${col}" stroke="#2E234E" stroke-width="3.5" />
+          <circle cx="${p1.x - 4}" cy="${p1.y - 3}" r="2.5" fill="#FFFFFF" />
+          <circle cx="${p1.x + 4}" cy="${p1.y - 3}" r="2.5" fill="#FFFFFF" />
+          <circle cx="${p1.x - 4}" cy="${p1.y - 3}" r="1.2" fill="#2E234E" />
+          <circle cx="${p1.x + 4}" cy="${p1.y - 3}" r="1.2" fill="#2E234E" />
+        `;
+      });
+
+      svg.innerHTML = markup;
+    }
+
+    function renderTokens() {
+      const layer = document.getElementById('tokensLayer');
+      const activePlayers = state.players.slice(0, state.playerCount);
+
+      // Group players on same tile so they offset slightly and don't completely overlap
+      const offsets = [
+        { dx: -1.6, dy: -1.6 },
+        { dx: 1.6, dy: -1.6 },
+        { dx: -1.6, dy: 1.6 },
+        { dx: 1.6, dy: 1.6 }
+      ];
+
+      layer.innerHTML = activePlayers.map((p, i) => {
+        const coords = tileToCoords(p.pos);
+        const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
+        const sameTileCount = activePlayers.filter(op => op.pos === p.pos).length;
+        const off = sameTileCount > 1 ? offsets[i] : { dx: 0, dy: 0 };
+        const leftPct = coords.x / 10 + off.dx;
+        const topPct = coords.y / 10 + off.dy;
+        const isCurrent = i === state.currentTurn;
+
+        return `
+          <div
+            style="left: ${leftPct}%; top: ${topPct}%; border-color: #2E234E; background: ${av.bg};"
+            class="token-wrapper absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-9 sm:h-9 rounded-full border-[2.5px] shadow-md overflow-hidden ${isCurrent ? 'ring-2 ring-amber-400 scale-110 z-30' : 'z-20'}"
+          >
+            ${av.svg}
+          </div>
+        `;
+      }).join('');
+    }
+
+    // --- 8. DICE & TURN GAMEPLAY FLOW ---
+    function drawDiceFace(val) {
+      const pips = {
+        1: [[50, 50]],
+        2: [[28, 28], [72, 72]],
+        3: [[26, 26], [50, 50], [74, 74]],
+        4: [[28, 28], [72, 28], [28, 72], [72, 72]],
+        5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+        6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
+      };
+      const svg = document.getElementById('diceSvg');
+      svg.innerHTML = pips[val].map(([cx, cy]) => `
+        <circle cx="${cx}" cy="${cy}" r="10.5" fill="${val === 1 || val === 6 ? '#E53935' : '#2E234E'}" />
+      `).join('');
+    }
+
+    function updateGameHUD() {
+      const activePlayers = state.players.slice(0, state.playerCount);
+      const curr = activePlayers[state.currentTurn];
+      const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
+
+      document.getElementById('turnAvatarBox').innerHTML = av.svg;
+      document.getElementById('turnPlayerName').textContent = `${curr.name} ${curr.isBot ? '(CPU)' : ''}`;
+      document.getElementById('turnPlayerPos').textContent = `Petak: ${curr.pos} / 100`;
+
+      const rollBtn = document.getElementById('btnRollDice');
+      if (state.isAnimating || curr.isBot || state.gameOver) {
+        rollBtn.disabled = true;
+        rollBtn.classList.add('opacity-70', 'cursor-not-allowed');
+        document.getElementById('rollSubLabel').textContent = curr.isBot ? 'Giliran CPU...' : 'Sedang bergerak...';
+      } else {
+        rollBtn.disabled = false;
+        rollBtn.classList.remove('opacity-70', 'cursor-not-allowed');
+        document.getElementById('rollSubLabel').textContent = 'Klik untuk jalan';
+      }
+
+      document.getElementById('standingsList').innerHTML = activePlayers.map((p, idx) => {
+        const pav = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
+        const active = idx === state.currentTurn;
+        return `
+          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border-2 ${active ? 'bg-amber-100 border-[#2E234E]' : 'bg-white/80 border-slate-200'}">
+            <div class="flex items-center gap-2 min-w-0">
+              <div class="w-6 h-6 rounded-lg border border-[#2E234E] overflow-hidden shrink-0">${pav.svg}</div>
+              <span class="text-xs font-extrabold text-[#2E234E] truncate">${p.name}</span>
+            </div>
+            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#2E234E]/10 text-[#2E234E]">#${p.pos}</span>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function startGame() {
+      sfxClick();
+      state.players.forEach(p => { p.pos = 1; });
+      state.currentTurn = 0;
+      state.isAnimating = false;
+      state.gameOver = false;
+
+      document.getElementById('lobbyView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      document.getElementById('gameStatusMsg').textContent = `Giliran ${state.players[0].name}! Kocok dadu untuk memulai.`;
+
+      drawDiceFace(6);
+      renderBoard();
+      updateGameHUD();
+      checkBotTurn();
+    }
+
+    function backToLobby() {
+      sfxClick();
+      closeModal('modalVictory');
+      state.isAnimating = false;
+      state.gameOver = true;
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+    }
+
+    function restartMatch() {
+      closeModal('modalVictory');
+      startGame();
+    }
+
+    function handleRollClick() {
+      const curr = state.players[state.currentTurn];
+      if (state.isAnimating || state.gameOver || curr.isBot) return;
+      executeTurn();
+    }
+
+    function checkBotTurn() {
+      const curr = state.players[state.currentTurn];
+      if (!state.gameOver && !state.isAnimating && curr && curr.isBot) {
+        setTimeout(() => {
+          if (!state.gameOver && !state.isAnimating && state.players[state.currentTurn].isBot) {
+            executeTurn();
+          }
+        }, 750);
+      }
+    }
+
+    async function executeTurn() {
+      state.isAnimating = true;
+      updateGameHUD();
+
+      const curr = state.players[state.currentTurn];
+      const diceBox = document.getElementById('diceBox');
+      diceBox.classList.add('animate-dice-roll');
+
+      // Rapid visual roll faces
+      for (let i = 0; i < 6; i++) {
+        drawDiceFace(Math.floor(Math.random() * 6) + 1);
+        sfxStep();
+        await sleep(65);
+      }
+
+      const roll = Math.floor(Math.random() * 6) + 1;
+      drawDiceFace(roll);
+      diceBox.classList.remove('animate-dice-roll');
+
+      const statusEl = document.getElementById('gameStatusMsg');
+      statusEl.textContent = `${curr.name} mendapat dadu angka ${roll}!`;
+
+      // Step-by-step forward movement (bounce back if > 100)
+      let direction = 1;
+      for (let s = 0; s < roll; s++) {
+        if (curr.pos === 100) direction = -1;
+        curr.pos += direction;
+        sfxStep();
+        renderTokens();
+        updateGameHUD();
+        await sleep(230);
+      }
+
+      // Check Ladder or Snake
+      if (LADDERS[curr.pos]) {
+        const dest = LADDERS[curr.pos];
+        statusEl.textContent = `🪜 Hebat! ${curr.name} menaiki tangga ke petak ${dest}!`;
+        sfxLadder();
+        await sleep(320);
+        curr.pos = dest;
+        renderTokens();
+        updateGameHUD();
+        await sleep(350);
+      } else if (SNAKES[curr.pos]) {
+        const dest = SNAKES[curr.pos];
+        statusEl.textContent = `🐍 Ups! ${curr.name} tergelincir ular turun ke petak ${dest}!`;
+        sfxSnake();
+        await sleep(320);
+        curr.pos = dest;
+        renderTokens();
+        updateGameHUD();
+        await sleep(350);
+      }
+
+      // Check Victory
+      if (curr.pos === 100) {
+        state.gameOver = true;
+        state.isAnimating = false;
+        sfxWin();
+        const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
+        document.getElementById('winnerAvatarShowcase').innerHTML = av.svg;
+        document.getElementById('winnerNameText').textContent = curr.name;
+        openModal('modalVictory');
+        return;
+      }
+
+      // Advance Turn or Bonus Turn on 6
+      if (roll === 6 && state.extraTurnOnSix) {
+        statusEl.textContent = `🎲 Angka 6! ${curr.name} mendapat bonus lempar dadu lagi!`;
+      } else {
+        state.currentTurn = (state.currentTurn + 1) % state.playerCount;
+        const nextPlayer = state.players[state.currentTurn];
+        statusEl.textContent = `Giliran ${nextPlayer.name}!`;
+      }
+
+      state.isAnimating = false;
+      updateGameHUD();
+      checkBotTurn();
+    }
+
+    function sleep(ms) {
+      return new Promise(resolve => setTimeout(resolve, ms));
+    }
+
+    // Initialize Lobby on Load
+    window.addEventListener('DOMContentLoaded', () => {
+      setPlayerCount(2);
+      syncSettingsUI();
+    });
+  </script>
+</body>
+</html>
