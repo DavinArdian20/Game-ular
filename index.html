@@ -78,7 +78,7 @@
     }
 
     .frosted-card {
-      background: rgba(255, 255, 255, 0.84);
+      background: rgba(255, 255, 255, 0.86);
       backdrop-filter: blur(14px);
       -webkit-backdrop-filter: blur(14px);
       border: 3.5px solid #2E234E;
@@ -97,7 +97,7 @@
       transition: transform 0.14s cubic-bezier(0.34, 1.56, 0.64, 1), box-shadow 0.14s ease, filter 0.14s ease;
     }
 
-    .btn-play-gold:hover {
+    .btn-play-gold:hover:not(:disabled) {
       transform: translateY(-3px) scale(1.02);
       filter: brightness(1.04);
       box-shadow:
@@ -107,7 +107,7 @@
         inset 0 -5px 0 rgba(214, 108, 0, 0.55);
     }
 
-    .btn-play-gold:active {
+    .btn-play-gold:active:not(:disabled) {
       transform: translateY(5px) scale(0.98);
       box-shadow:
         0 3px 0 #2E234E,
@@ -284,11 +284,8 @@
 
       <!-- Right Castle Hill & Fairy-Tale Castle -->
       <g transform="translate(1050, 145)">
-        <!-- Castle Hill -->
         <path d="M-20 350 Q170 250 390 330 L390 650 L-40 650 Z" fill="url(#hillGreen)" />
-        <!-- Castle Base Wall -->
         <rect x="115" y="185" width="150" height="105" rx="6" fill="#F6F2FF" stroke="#7A86B6" stroke-width="2" />
-        <!-- Left & Right Towers -->
         <rect x="92" y="145" width="38" height="145" fill="#EDE7FF" stroke="#7A86B6" stroke-width="2" />
         <polygon points="86,145 111,88 136,145" fill="#4E89E8" />
         <line x1="111" y1="68" x2="111" y2="90" stroke="#2E234E" stroke-width="2.5" />
@@ -299,17 +296,14 @@
         <line x1="269" y1="68" x2="269" y2="90" stroke="#2E234E" stroke-width="2.5" />
         <polygon points="269,68 288,74 269,80" fill="#FF6B6B" />
 
-        <!-- Central Tall Spire -->
         <rect x="162" y="110" width="56" height="180" fill="#FFFFFF" stroke="#7A86B6" stroke-width="2" />
         <polygon points="154,110 190,32 226,110" fill="#3B76DB" />
         <line x1="190" y1="10" x2="190" y2="34" stroke="#2E234E" stroke-width="3" />
         <polygon points="190,10 214,17 190,24" fill="#FFD166" />
 
-        <!-- Glowing Castle Gate -->
         <path d="M168 290 L168 238 A22 22 0 0 1 212 238 L212 290 Z" fill="#6EC6FF" stroke="#5D6B9E" stroke-width="3" />
         <path d="M174 290 L174 242 A16 16 0 0 1 206 242 L206 290 Z" fill="#D8F6FF" />
 
-        <!-- Castle Hill Bushes -->
         <circle cx="95" cy="292" r="28" fill="#59A933" />
         <circle cx="122" cy="298" r="22" fill="#7BD148" />
         <circle cx="285" cy="292" r="30" fill="#59A933" />
@@ -323,22 +317,18 @@
       <!-- Winding Golden-Topped Stepping Stones Path on Right -->
       <g>
         <path d="M980 860 C1040 770 1180 720 1140 630 C1105 550 1210 495 1235 435" fill="none" stroke="#E8D3A3" stroke-width="46" stroke-linecap="round" opacity="0.65" />
-        <!-- Stepping Stone 1 -->
         <g transform="translate(1030, 745)">
           <rect x="-34" y="-12" width="68" height="28" rx="12" fill="#8AA6D6" stroke="#2E234E" stroke-width="2.5" />
           <rect x="-26" y="-18" width="52" height="18" rx="9" fill="#FFD54F" stroke="#2E234E" stroke-width="2" />
         </g>
-        <!-- Stepping Stone 2 -->
         <g transform="translate(1135, 650)">
           <rect x="-30" y="-10" width="60" height="24" rx="10" fill="#A699D8" stroke="#2E234E" stroke-width="2.5" />
           <rect x="-22" y="-15" width="44" height="15" rx="7" fill="#FFE082" stroke="#2E234E" stroke-width="2" />
         </g>
-        <!-- Stepping Stone 3 -->
         <g transform="translate(1165, 560)">
           <rect x="-26" y="-9" width="52" height="20" rx="9" fill="#8AA6D6" stroke="#2E234E" stroke-width="2.5" />
           <rect x="-19" y="-13" width="38" height="13" rx="6" fill="#FFD54F" stroke="#2E234E" stroke-width="2" />
         </g>
-        <!-- Decorative Miniature Ladder along the hillside -->
         <g transform="translate(1082, 575) rotate(22)">
           <rect x="0" y="0" width="6" height="78" rx="3" fill="#B56E38" stroke="#2E234E" stroke-width="2" />
           <rect x="22" y="0" width="6" height="78" rx="3" fill="#B56E38" stroke="#2E234E" stroke-width="2" />
@@ -348,36 +338,26 @@
         </g>
       </g>
 
-      <!-- Left Rocky Cliff & Friendly Red-Cape Mascot (Inspired by Reference) -->
+      <!-- Left Rocky Cliff & Friendly Red-Cape Mascot -->
       <g transform="translate(20, 440)">
-        <!-- Cliff -->
         <path d="M-20 260 L150 235 L270 305 L340 460 L-20 460 Z" fill="url(#cliffBrown)" />
         <path d="M-20 260 Q95 225 185 255 Q130 278 -20 282 Z" fill="#77C942" />
-        <!-- Wooden Fence Post -->
         <rect x="265" y="340" width="14" height="58" rx="4" fill="#A46334" stroke="#2E234E" stroke-width="2.5" />
         <rect x="302" y="352" width="14" height="48" rx="4" fill="#A46334" stroke="#2E234E" stroke-width="2.5" />
         <rect x="255" y="356" width="72" height="11" rx="4" fill="#C47D44" stroke="#2E234E" stroke-width="2.5" />
 
-        <!-- Cute Mascot Explorer Character -->
         <g transform="translate(105, 92)">
-          <!-- Flowing Red Cape -->
           <path d="M35 88 C-10 92 -42 128 -55 152 C-25 156 12 148 48 134 Z" fill="#D9383A" stroke="#2E234E" stroke-width="3" stroke-linejoin="round" />
-          <!-- Boots & Legs -->
           <rect x="36" y="138" width="14" height="24" rx="5" fill="#3B354D" stroke="#2E234E" stroke-width="2.5" />
           <rect x="56" y="138" width="14" height="24" rx="5" fill="#3B354D" stroke="#2E234E" stroke-width="2.5" />
           <rect x="32" y="156" width="22" height="11" rx="5" fill="#F4F6FA" stroke="#2E234E" stroke-width="2.5" />
           <rect x="54" y="156" width="22" height="11" rx="5" fill="#F4F6FA" stroke="#2E234E" stroke-width="2.5" />
-          <!-- Jacket Torso -->
           <rect x="32" y="88" width="42" height="52" rx="14" fill="#FFFFFF" stroke="#2E234E" stroke-width="3" />
           <path d="M47 88 L47 140 M59 88 L59 140" stroke="#D9383A" stroke-width="3" />
-          <!-- Pointing Right Arm -->
           <path d="M72 96 L104 86 L108 97 L74 112 Z" fill="#FFFFFF" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
           <circle cx="108" cy="90" r="7" fill="#FFE0C8" stroke="#2E234E" stroke-width="2.5" />
-          <!-- Head -->
           <circle cx="53" cy="54" r="34" fill="#FFE0C8" stroke="#2E234E" stroke-width="3" />
-          <!-- Fluffy Brown Hair -->
           <path d="M18 52 C14 24 38 12 56 14 C76 10 92 26 88 50 C82 38 72 34 62 39 C54 32 42 33 34 40 C26 36 21 43 18 52 Z" fill="#6A4432" stroke="#2E234E" stroke-width="3" stroke-linejoin="round" />
-          <!-- Expressive Eyes & Smile -->
           <ellipse cx="44" cy="56" rx="4.5" ry="6" fill="#2E234E" />
           <circle cx="45.5" cy="54" r="1.8" fill="#FFFFFF" />
           <ellipse cx="66" cy="56" rx="4.5" ry="6" fill="#2E234E" />
@@ -426,7 +406,6 @@
 
     <!-- Crowned 3D Title Logo & Wooden Subtitle Banner -->
     <div class="relative flex flex-col items-center text-center mb-3 sm:mb-4 select-none">
-      <!-- Golden Crown & Sparkles -->
       <div class="relative flex items-center justify-center -mb-2 sm:-mb-3">
         <span class="animate-sparkle text-amber-300 text-xl sm:text-2xl mr-3 drop-shadow">✦</span>
         <svg viewBox="0 0 90 54" class="w-16 h-10 sm:w-20 sm:h-12 drop-shadow-md">
@@ -439,13 +418,11 @@
         <span class="animate-sparkle text-amber-300 text-xl sm:text-2xl ml-3 drop-shadow" style="animation-delay:0.8s;">✦</span>
       </div>
 
-      <!-- Main Bubbly Logo -->
       <h1 class="font-fredoka text-4xl sm:text-6xl font-bold leading-none tracking-tight">
         <span class="logo-gold block">Snake &amp;</span>
         <span class="logo-white block -mt-1 sm:-mt-2">Ladder</span>
       </h1>
 
-      <!-- Wooden Ribbon Banner -->
       <div class="wood-ribbon px-5 sm:px-7 py-1 sm:py-1.5 rounded-full -mt-1 sm:-mt-1.5">
         <span class="font-fredoka text-xs sm:text-sm font-bold tracking-wider text-amber-100 drop-shadow">
           Roll • Climb • Conquer
@@ -469,7 +446,6 @@
 
       <!-- SUB-VIEW A: LOCAL MODE SETUP -->
       <div id="localSetupSection">
-        <!-- Player Count Segmented Tabs -->
         <div class="flex flex-col sm:flex-row sm:items-center justify-between gap-2.5 mb-4">
           <div class="flex items-center gap-2">
             <span class="inline-flex items-center justify-center w-7 h-7 rounded-lg bg-amber-400 border-2 border-[#2E234E] font-fredoka text-sm font-bold text-[#2E234E]">
@@ -478,7 +454,6 @@
             <span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">Jumlah Pemain</span>
           </div>
 
-          <!-- Segmented Tab Bar: 2, 3, 4 Players -->
           <div class="grid grid-cols-3 bg-[#2E234E]/10 p-1.5 rounded-2xl border-2 border-[#2E234E]/20 gap-1.5" role="tablist">
             <button type="button" onclick="setPlayerCount(2)" id="tab-2" class="player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm transition-all cursor-pointer">
               2 Players
@@ -492,14 +467,22 @@
           </div>
         </div>
 
-        <!-- Active Player Avatar Slots Grid -->
-        <div id="playerSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5">
-          <!-- Dynamically rendered player cards -->
-        </div>
+        <div id="playerSlotsContainer" class="grid grid-cols-1 sm:grid-cols-2 gap-3 sm:gap-3.5"></div>
       </div>
 
       <!-- SUB-VIEW B: ONLINE MULTIPLAYER SETUP & WAITING ROOM -->
       <div id="onlineSetupSection" class="hidden">
+        <!-- Live WebSocket Server Status Strip -->
+        <div class="mb-3 px-3 py-1.5 rounded-xl bg-slate-900/5 border border-[#2E234E]/15 flex items-center justify-between gap-2 text-xs font-extrabold">
+          <div class="flex items-center gap-2 min-w-0">
+            <span id="onlineStatusDot" class="w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0"></span>
+            <span id="onlineServerStatusText" class="text-slate-700 truncate">Menghubungkan WebSocket...</span>
+          </div>
+          <button type="button" id="btnReconnectWs" onclick="window.OnlineService.reconnectNow()" class="hidden px-2.5 py-0.5 rounded-lg bg-amber-300 hover:bg-amber-400 border border-[#2E234E] text-[11px] font-black text-[#2E234E] cursor-pointer shrink-0">
+            🔄 Hubungkan Ulang
+          </button>
+        </div>
+
         <!-- Online Error / Info Toast Banner -->
         <div id="onlineAlertBanner" class="hidden mb-3 px-3.5 py-2 rounded-xl bg-rose-100 border-2 border-rose-400 text-rose-900 text-xs sm:text-sm font-extrabold flex items-center justify-between gap-2">
           <span id="onlineAlertText">Pesan status</span>
@@ -508,7 +491,6 @@
 
         <!-- Step 1: Not yet inside a Room -->
         <div id="onlineJoinCreateBox" class="space-y-4">
-          <!-- My Online Profile Card -->
           <div class="rounded-2xl p-3.5 bg-white/95 border-2 border-[#2E234E] shadow-[0_4px_0_rgba(46,35,78,0.18)]">
             <div class="flex flex-col sm:flex-row sm:items-center gap-3 mb-3">
               <div id="onlineMyAvatarPreview" class="w-14 h-14 rounded-2xl border-[2.5px] border-[#2E234E] shrink-0 overflow-hidden bg-rose-100 mx-auto sm:mx-0"></div>
@@ -531,13 +513,12 @@
             <div id="onlineAvatarPicker" class="grid grid-cols-6 gap-2"></div>
           </div>
 
-          <!-- Create Room vs Join Room Grid -->
           <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
             <!-- Create Room Card -->
             <div class="rounded-2xl p-3.5 bg-gradient-to-br from-amber-50 to-yellow-100/80 border-2 border-[#2E234E] flex flex-col justify-between gap-2.5">
               <div>
                 <div class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">🏰 Buat Room Baru</div>
-                <p class="text-xs font-bold text-slate-600 mt-0.5">Buat kode room 5 huruf &amp; undang hingga 4 teman bermain bersama.</p>
+                <p class="text-xs font-bold text-slate-600 mt-0.5">Buat kode room 5 huruf &amp; undang hingga 4 teman bermain bersama (HP &amp; Laptop).</p>
               </div>
               <button type="button" id="btnCreateRoom" onclick="createOnlineRoom()" class="btn-play-gold w-full py-2.5 px-4 rounded-xl font-fredoka text-base sm:text-lg font-bold text-[#4A2808] cursor-pointer">
                 + Buat Room
@@ -569,7 +550,6 @@
 
         <!-- Step 2: Inside Live Online Waiting Room -->
         <div id="onlineWaitingRoomBox" class="hidden space-y-3.5 animate-pop">
-          <!-- Room Code Header Strip -->
           <div class="rounded-2xl p-3.5 bg-gradient-to-r from-indigo-600 to-sky-600 border-2 border-[#2E234E] text-white flex flex-col sm:flex-row items-center justify-between gap-2.5 shadow-md">
             <div class="text-center sm:text-left">
               <div class="text-[11px] font-extrabold uppercase tracking-wider text-sky-200">Kode Room Online (Bagikan ke Teman)</div>
@@ -577,19 +557,21 @@
                 -----
               </div>
             </div>
-
-            <div class="flex items-center gap-2">
-              <button type="button" onclick="copyRoomCode()" class="px-3.5 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-[#2E234E] font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5">
+            <div class="flex flex-wrap items-center justify-center gap-2">
+              <button type="button" onclick="copyRoomCode()" class="px-3 py-2 rounded-xl bg-amber-300 hover:bg-amber-400 text-[#2E234E] font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5">
                 <span>📋</span>
                 <span id="copyCodeBtnText">Salin Kode</span>
               </button>
+              <button type="button" onclick="copyRoomLink()" class="px-3 py-2 rounded-xl bg-emerald-300 hover:bg-emerald-400 text-[#2E234E] font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer flex items-center gap-1.5">
+                <span>🔗</span>
+                <span id="copyLinkBtnText">Salin Link</span>
+              </button>
               <button type="button" onclick="leaveOnlineRoom()" class="px-3 py-2 rounded-xl bg-rose-500 hover:bg-rose-600 text-white font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">
-                Keluar Room
+                Keluar
               </button>
             </div>
           </div>
 
-          <!-- Live Players Roster in Waiting Room -->
           <div>
             <div class="flex items-center justify-between mb-2 px-1">
               <span class="font-fredoka text-sm sm:text-base font-bold text-[#2E234E]">
@@ -605,7 +587,7 @@
       </div>
     </section>
 
-    <!-- ==================== PRIMARY & SECONDARY ACTION BUTTONS (MATCHING REFERENCE) ==================== -->
+    <!-- ==================== PRIMARY & SECONDARY ACTION BUTTONS ==================== -->
     <div class="flex flex-col items-center w-full max-w-md gap-3.5">
       <!-- Giant Golden PLAY Button (Local Mode) -->
       <button id="btnLocalPlay" type="button" onclick="startGame()" class="btn-play-gold w-64 sm:w-72 py-3.5 sm:py-4 rounded-full flex items-center justify-center gap-3 cursor-pointer group">
@@ -623,11 +605,9 @@
         <span id="btnOnlineStartLabel" class="font-fredoka text-2xl sm:text-3xl font-bold text-[#4A2808] tracking-wide">Mulai Game</span>
       </button>
 
-      <!-- Secondary Buttons Row: How to Play & Settings -->
+      <!-- Secondary Buttons Row: How to Play, Settings & Leaderboard -->
       <div class="flex items-center justify-center gap-3.5 sm:gap-4">
-        <!-- How to Play Button -->
         <button type="button" onclick="openModal('modalHowToPlay')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
-          <!-- Open Storybook Icon -->
           <svg viewBox="0 0 40 34" class="w-9 h-8 drop-shadow">
             <path d="M20 7 C14 4 6 5 3 8 L3 28 C6 25 14 24 20 27 C26 24 34 25 37 28 L37 8 C34 5 26 4 20 7 Z" fill="#F8FAFC" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
             <line x1="20" y1="7" x2="20" y2="27" stroke="#2E234E" stroke-width="2.2" />
@@ -639,9 +619,7 @@
           <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">How to Play</span>
         </button>
 
-        <!-- Settings Button -->
         <button type="button" onclick="openModal('modalSettings')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
-          <!-- Metallic Gear Icon -->
           <svg viewBox="0 0 36 36" class="w-9 h-8 drop-shadow">
             <path d="M15.2 3 L20.8 3 L21.7 6.8 C22.9 7.2 24 7.8 25 8.6 L28.7 7.3 L31.5 12.1 L28.5 14.8 C28.7 15.8 28.8 16.9 28.8 18 C28.8 19.1 28.7 20.2 28.5 21.2 L31.5 23.9 L28.7 28.7 L25 27.4 C24 28.2 22.9 28.8 21.7 29.2 L20.8 33 L15.2 33 L14.3 29.2 C13.1 28.8 12 28.2 11 27.4 L7.3 28.7 L4.5 23.9 L7.5 21.2 C7.3 20.2 7.2 19.1 7.2 18 C7.2 16.9 7.3 15.8 7.5 14.8 L4.5 12.1 L7.3 7.3 L11 8.6 C12 7.8 13.1 7.2 14.3 6.8 Z" fill="#E2E8F0" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
             <circle cx="18" cy="18" r="5.5" fill="#94A3B8" stroke="#2E234E" stroke-width="2.3" />
@@ -649,7 +627,6 @@
           <span class="font-extrabold text-xs sm:text-sm tracking-tight drop-shadow">Settings</span>
         </button>
 
-        <!-- Leaderboard Button -->
         <button type="button" onclick="openModal('modalLeaderboard')" class="btn-frosted-action w-28 sm:w-32 py-2.5 px-2 rounded-2xl flex flex-col items-center justify-center gap-1 text-white cursor-pointer">
           <svg viewBox="0 0 36 36" class="w-9 h-8 drop-shadow">
             <path d="M10 6 H26 V15 C26 20 22.5 23 18 23 C13.5 23 10 20 10 15 Z" fill="#FFD54F" stroke="#2E234E" stroke-width="2.5" stroke-linejoin="round" />
@@ -670,16 +647,9 @@
     <!-- Left / Top: 10x10 Snakes & Ladders Board -->
     <div class="relative w-full max-w-[530px] aspect-square board-frame rounded-3xl bg-[#FFFDF7] p-2 sm:p-2.5 flex flex-col">
       <div id="boardContainer" class="relative w-full h-full rounded-2xl overflow-hidden border-2 border-[#2E234E]">
-        <!-- 100 Tiles Grid -->
         <div id="boardGrid" class="grid grid-cols-10 grid-rows-10 w-full h-full"></div>
-
-        <!-- SVG Overlay for Ladders & Friendly Snakes -->
         <svg id="boardSvgOverlay" viewBox="0 0 1000 1000" class="absolute inset-0 w-full h-full pointer-events-none z-10"></svg>
-
-        <!-- Player Tokens Layer -->
         <div id="tokensLayer" class="absolute inset-0 pointer-events-none z-20"></div>
-
-        <!-- Floating Quick Emotes Layer (Online Multiplayer) -->
         <div id="emoteOverlayLayer" class="absolute inset-0 pointer-events-none z-30 overflow-hidden"></div>
       </div>
     </div>
@@ -711,14 +681,12 @@
 
       <!-- Interactive 3D Dice & Roll Button -->
       <div class="flex items-center justify-between gap-3 bg-[#2E234E]/5 p-3 rounded-2xl border-2 border-[#2E234E]/15">
-        <!-- Dice Visual -->
         <div id="diceBox" class="w-16 h-16 sm:w-20 sm:h-20 rounded-2xl bg-white border-[3px] border-[#2E234E] shadow-[0_5px_0_#2E234E] flex items-center justify-center shrink-0">
           <svg id="diceSvg" viewBox="0 0 100 100" class="w-12 h-12 sm:w-14 sm:h-14">
             <circle cx="50" cy="50" r="11" fill="#E53935" />
           </svg>
         </div>
 
-        <!-- Roll Action Button -->
         <button id="btnRollDice" type="button" onclick="handleRollClick()" class="btn-play-gold flex-1 py-3.5 px-4 rounded-2xl font-fredoka text-xl sm:text-2xl font-bold text-[#4A2808] flex flex-col items-center justify-center leading-tight cursor-pointer">
           <span>🎲 Kocok Dadu</span>
           <span id="rollSubLabel" class="font-nunito text-[11px] font-extrabold text-[#6E3B0A]">Klik untuk jalan</span>
@@ -730,289 +698,491 @@
         Selamat datang! Kocok dadu untuk memulai petualangan.
       </div>
 
-      <!-- Quick Emote Bar (Shown in Online Multiplayer Mode) -->
-      <div id="quickEmoteBar" class="hidden bg-amber-50/90 border-2 border-amber-300 rounded-2xl p-2">
-        <div class="text-[10px] font-extrabold uppercase tracking-wider text-amber-800 mb-1 px-1">Quick Emote</div>
-        <div class="grid grid-cols-5 gap-1">
-          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('👋 Halo!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">👋</button>
-          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('😱 Aduh!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">😱</button>
-          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('🎉 Mantap!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">🎉</button>
-          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('😂 Wkwk!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">😂</button>
-          <button type="button" data-custom-sfx="1" onclick="sendQuickEmote('🔥 GG!')" class="py-1 px-1 rounded-xl bg-white hover:bg-amber-100 border border-[#2E234E]/30 text-xs font-extrabold cursor-pointer active:scale-95 transition">🔥</button>
+      <!-- Quick Emotes Bar (Online Multiplayer Only) -->
+      <div id="onlineQuickEmotesBar" class="hidden">
+        <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500 mb-1">Reaksi Cepat</div>
+        <div class="grid grid-cols-5 gap-1.5">
+          <button type="button" onclick="sendQuickEmote('👋 Halo!')" class="py-1.5 px-1 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer active:scale-95">👋</button>
+          <button type="button" onclick="sendQuickEmote('😱 Aduh!')" class="py-1.5 px-1 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer active:scale-95">😱</button>
+          <button type="button" onclick="sendQuickEmote('🎉 Mantap!')" class="py-1.5 px-1 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer active:scale-95">🎉</button>
+          <button type="button" onclick="sendQuickEmote('😂 Wkwk!')" class="py-1.5 px-1 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer active:scale-95">😂</button>
+          <button type="button" onclick="sendQuickEmote('🔥 GG!')" class="py-1.5 px-1 rounded-xl bg-white hover:bg-amber-50 border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer active:scale-95">🔥</button>
         </div>
       </div>
 
       <!-- Player Standings List -->
-      <div class="flex flex-col gap-1.5">
+      <div class="space-y-1.5">
         <div class="text-xs font-extrabold uppercase tracking-wider text-slate-500 px-1">Posisi Pemain</div>
-        <div id="standingsList" class="grid grid-cols-2 lg:grid-cols-1 gap-1.5"></div>
+        <div id="gamePlayersList" class="space-y-1.5 max-h-48 overflow-y-auto pr-0.5"></div>
       </div>
     </aside>
   </section>
 
-  <!-- ==================== MODAL: HOW TO PLAY ==================== -->
-  <div id="modalHowToPlay" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="frosted-card w-full max-w-lg rounded-3xl p-5 sm:p-6 animate-pop relative max-h-[90vh] overflow-y-auto">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-10 h-10 rounded-2xl bg-amber-300 border-2 border-[#2E234E] flex items-center justify-center text-xl">📖</span>
-          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Cara Bermain</h3>
-        </div>
-        <button onclick="closeModal('modalHowToPlay')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+  <!-- ==================== MODAL 1: HOW TO PLAY ==================== -->
+  <div id="modalHowToPlay" class="hidden fixed inset-0 z-50 bg-[#1B1433]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-lg rounded-3xl p-5 sm:p-6 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-3 mb-4">
+        <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-[#2E234E] flex items-center gap-2">
+          <span>📖</span> Cara Bermain
+        </h2>
+        <button type="button" onclick="closeModal('modalHowToPlay')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-black border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">✕</button>
       </div>
 
-      <div class="space-y-3 text-sm font-bold text-slate-700">
-        <div class="p-3 rounded-2xl bg-indigo-50 border-2 border-indigo-200 flex items-start gap-3">
-          <span class="text-2xl">🌐</span>
-          <div>
-            <div class="font-extrabold text-indigo-950">Mode Lokal &amp; Online Multiplayer</div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pilih tab <b>Online Multiplayer</b> untuk membuat Room ber-kode 5 huruf dan bermain real-time bersama teman di perangkat berbeda!</p>
-          </div>
-        </div>
-
+      <div class="space-y-3 text-sm sm:text-base font-bold text-slate-700">
         <div class="p-3 rounded-2xl bg-sky-50 border-2 border-sky-200 flex items-start gap-3">
           <span class="text-2xl">🎲</span>
           <div>
-            <div class="font-extrabold text-[#2E234E]">1. Kocok Dadu &amp; Maju</div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Setiap pemain bergiliran mengocok dadu (1–6) untuk melangkah maju dari petak 1 menuju petak 100.</p>
+            <div class="font-fredoka text-base font-bold text-[#2E234E]">1. Kocok Dadu &amp; Melangkah</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Tekan tombol <b>Kocok Dadu</b> saat giliranmu tiba untuk memajukan avatar sesuai angka dadu (1–6).</p>
           </div>
         </div>
 
         <div class="p-3 rounded-2xl bg-emerald-50 border-2 border-emerald-200 flex items-start gap-3">
           <span class="text-2xl">🪜</span>
           <div>
-            <div class="font-extrabold text-emerald-900">2. Naiki Tangga Emas</div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Jika berhenti tepat di kaki tangga, karaktermu otomatis memanjat ke petak yang lebih tinggi!</p>
+            <div class="font-fredoka text-base font-bold text-emerald-900">2. Naiki Tangga Emas</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Berhenti tepat di dasar tangga akan membawamu melonjak naik ke petak yang lebih tinggi secara instan!</p>
           </div>
         </div>
 
         <div class="p-3 rounded-2xl bg-rose-50 border-2 border-rose-200 flex items-start gap-3">
           <span class="text-2xl">🐍</span>
           <div>
-            <div class="font-extrabold text-rose-900">3. Hati-hati Kepala Ular</div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Jika mendarat di kepala ular, kamu akan meluncur turun mengikuti ekornya.</p>
+            <div class="font-fredoka text-base font-bold text-rose-900">3. Waspadai Ular Licin</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Jika berhenti di kepala ular, kamu akan meluncur turun menuju ekornya.</p>
           </div>
         </div>
 
         <div class="p-3 rounded-2xl bg-amber-50 border-2 border-amber-200 flex items-start gap-3">
           <span class="text-2xl">👑</span>
           <div>
-            <div class="font-extrabold text-amber-900">4. Bonus Angka 6 &amp; Garis Finish</div>
-            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Dapat angka 6 memberi kesempatan lempar ekstra! Pemain pertama yang mencapai petak 100 menjadi Juara Kastil.</p>
+            <div class="font-fredoka text-base font-bold text-amber-900">4. Capai Petak 100!</div>
+            <p class="text-xs sm:text-sm text-slate-600 mt-0.5">Pemain pertama yang mencapai tepat petak <b>100</b> menjadi pemenang! Jika angka dadu melebihi 100, pion akan memantul mundur.</p>
           </div>
         </div>
       </div>
 
-      <button onclick="closeModal('modalHowToPlay')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
-        Mengerti, Ayo Main!
+      <button type="button" onclick="closeModal('modalHowToPlay')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-xl font-bold text-[#4A2808] cursor-pointer">
+        Siap Berpetualang!
       </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: SETTINGS ==================== -->
-  <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop relative">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-10 h-10 rounded-2xl bg-indigo-200 border-2 border-[#2E234E] flex items-center justify-center text-xl">⚙️</span>
-          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Pengaturan</h3>
-        </div>
-        <button onclick="closeModal('modalSettings')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+  <!-- ==================== MODAL 2: SETTINGS ==================== -->
+  <div id="modalSettings" class="hidden fixed inset-0 z-50 bg-[#1B1433]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-3 mb-4">
+        <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-[#2E234E] flex items-center gap-2">
+          <span>⚙️</span> Pengaturan
+        </h2>
+        <button type="button" onclick="closeModal('modalSettings')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-black border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">✕</button>
       </div>
 
-      <div class="space-y-4 text-sm font-bold">
-        <!-- Sound Effects Toggle -->
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
-          <div>
-            <div class="font-extrabold text-[#2E234E]">Efek Suara (SFX)</div>
-            <div class="text-xs text-slate-500">Suara tombol, dadu, tangga &amp; kemenangan</div>
-          </div>
-          <button id="settingSoundBtn" type="button" onclick="toggleSound()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
-            ON
-          </button>
-        </div>
-
-        <!-- Master Volume Slider & Test Sound -->
-        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200 space-y-2">
+      <div class="space-y-4">
+        <!-- Sound Effects Toggle + Volume Slider -->
+        <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-slate-200 space-y-3">
           <div class="flex items-center justify-between">
-            <span class="font-extrabold text-[#2E234E]">Volume Efek Suara</span>
-            <span id="volumeValueLabel" class="text-xs font-black px-2 py-0.5 rounded-md bg-amber-200 text-[#2E234E]">85%</span>
+            <div>
+              <div class="font-fredoka text-base font-bold text-[#2E234E]">Efek Suara (SFX)</div>
+              <div class="text-xs font-bold text-slate-500">Suara klik tombol, dadu, tangga &amp; ular</div>
+            </div>
+            <button type="button" id="settingSoundBtn" onclick="toggleSound()" class="w-14 h-8 rounded-full bg-emerald-500 border-2 border-[#2E234E] p-0.5 transition-colors cursor-pointer relative">
+              <div id="settingSoundKnob" class="w-6 h-6 rounded-full bg-white border-2 border-[#2E234E] translate-x-6 transition-transform"></div>
+            </button>
           </div>
-          <div class="flex items-center gap-3">
+
+          <div class="pt-2 border-t border-slate-200 flex items-center gap-3">
+            <span class="text-xs font-extrabold text-slate-600 shrink-0">Volume:</span>
             <input
-              id="volumeSlider"
+              id="settingVolumeSlider"
               type="range"
               min="0"
               max="100"
               value="85"
               oninput="setMasterVolume(this.value)"
-              class="flex-1 accent-amber-500 cursor-pointer h-2 bg-slate-300 rounded-lg"
+              class="flex-1 accent-amber-500 cursor-pointer"
             />
-            <button type="button" onclick="SoundFX.testFanfare()" class="px-3 py-1.5 rounded-xl bg-amber-300 hover:bg-amber-400 border-2 border-[#2E234E] text-xs font-extrabold text-[#2E234E] shadow-[0_2px_0_#2E234E] active:translate-y-0.5 cursor-pointer shrink-0">
-              🔊 Tes Suara
+            <span id="settingVolumeLabel" class="font-fredoka text-xs font-bold text-[#2E234E] w-9 text-right">85%</span>
+            <button type="button" data-custom-sfx="1" onclick="SoundFX.testFanfare()" class="px-2.5 py-1 rounded-xl bg-amber-300 hover:bg-amber-400 border-2 border-[#2E234E] text-xs font-extrabold text-[#2E234E] cursor-pointer shrink-0">
+              🔊 Tes
             </button>
           </div>
         </div>
 
         <!-- Extra Turn on Rolling 6 Toggle -->
-        <div class="flex items-center justify-between p-3 rounded-2xl bg-slate-100 border-2 border-slate-200">
+        <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-slate-200 flex items-center justify-between">
           <div>
-            <div class="font-extrabold text-[#2E234E]">Bonus Lempar Angka 6</div>
-            <div class="text-xs text-slate-500">Kocok dadu lagi jika keluar angka 6</div>
+            <div class="font-fredoka text-base font-bold text-[#2E234E]">Bonus Lempar Angka 6</div>
+            <div class="text-xs font-bold text-slate-500">Dapat giliran tambahan jika dadu keluar 6</div>
           </div>
-          <button id="settingExtraSixBtn" type="button" onclick="toggleExtraSix()" class="px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] transition cursor-pointer">
-            ON
+          <button type="button" id="settingExtraSixBtn" onclick="toggleExtraSix()" class="w-14 h-8 rounded-full bg-emerald-500 border-2 border-[#2E234E] p-0.5 transition-colors cursor-pointer relative">
+            <div id="settingExtraSixKnob" class="w-6 h-6 rounded-full bg-white border-2 border-[#2E234E] translate-x-6 transition-transform"></div>
           </button>
         </div>
 
-        <!-- Board Theme Selector & Animation Speed -->
-        <div class="p-3 rounded-2xl bg-slate-100 border-2 border-slate-200 space-y-3">
-          <div>
-            <div class="font-extrabold text-[#2E234E] mb-2">Tema Papan Petualangan</div>
-            <div class="grid grid-cols-3 gap-2">
-              <button type="button" onclick="setBoardTheme('sky')" id="theme-sky" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-                ☁️ Sky
-              </button>
-              <button type="button" onclick="setBoardTheme('forest')" id="theme-forest" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-                🌿 Forest
-              </button>
-              <button type="button" onclick="setBoardTheme('sunset')" id="theme-sunset" class="theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-                🌅 Sunset
-              </button>
-            </div>
+        <!-- Animation Speed Selector -->
+        <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-slate-200">
+          <div class="font-fredoka text-base font-bold text-[#2E234E] mb-2">Kecepatan Gerak Pion</div>
+          <div class="grid grid-cols-2 gap-2">
+            <button type="button" id="speed-normal" onclick="setAnimSpeed('normal')" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] bg-amber-300 text-[#2E234E] cursor-pointer">
+              🐢 Normal
+            </button>
+            <button type="button" id="speed-fast" onclick="setAnimSpeed('fast')" class="py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-600 cursor-pointer">
+              ⚡ Cepat
+            </button>
           </div>
+        </div>
 
-          <div>
-            <div class="font-extrabold text-[#2E234E] mb-1.5">Kecepatan Langkah Pion</div>
-            <div class="grid grid-cols-2 gap-2">
-              <button type="button" onclick="setAnimSpeed('normal')" id="speed-normal" class="py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-                🐢 Normal
-              </button>
-              <button type="button" onclick="setAnimSpeed('fast')" id="speed-fast" class="py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer">
-                ⚡ Cepat
-              </button>
-            </div>
+        <!-- Board Theme Selector -->
+        <div class="p-3.5 rounded-2xl bg-slate-100 border-2 border-slate-200">
+          <div class="font-fredoka text-base font-bold text-[#2E234E] mb-2">Tema Papan Petualangan</div>
+          <div class="grid grid-cols-3 gap-2">
+            <button type="button" id="theme-sky" onclick="setBoardTheme('sky')" class="py-2 px-1 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] bg-amber-300 text-[#2E234E] cursor-pointer">
+              ☁️ Sky
+            </button>
+            <button type="button" id="theme-forest" onclick="setBoardTheme('forest')" class="py-2 px-1 rounded-xl font-extrabold text-xs border-2 border-slate-300 bg-white text-slate-600 cursor-pointer">
+              🌲 Forest
+            </button>
+            <button type="button" id="theme-sunset" onclick="setBoardTheme('sunset')" class="py-2 px-1 rounded-xl font-extrabold text-xs border-2 border-slate-300 bg-white text-slate-600 cursor-pointer">
+              🌅 Sunset
+            </button>
           </div>
         </div>
       </div>
 
-      <button onclick="closeModal('modalSettings')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
+      <button type="button" onclick="closeModal('modalSettings')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-xl font-bold text-[#4A2808] cursor-pointer">
         Simpan Pengaturan
       </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: LEADERBOARD ==================== -->
-  <div id="modalLeaderboard" class="hidden fixed inset-0 z-50 bg-[#1B1433]/65 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop relative">
-      <div class="flex items-center justify-between mb-4">
-        <div class="flex items-center gap-2.5">
-          <span class="w-10 h-10 rounded-2xl bg-amber-300 border-2 border-[#2E234E] flex items-center justify-center text-xl">🏆</span>
-          <h3 class="font-fredoka text-2xl font-bold text-[#2E234E]">Hall of Champions</h3>
-        </div>
-        <button onclick="closeModal('modalLeaderboard')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-fredoka font-bold border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] hover:brightness-110 cursor-pointer">✕</button>
+  <!-- ==================== MODAL 3: LEADERBOARD ==================== -->
+  <div id="modalLeaderboard" class="hidden fixed inset-0 z-50 bg-[#1B1433]/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-5 sm:p-6 animate-pop max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b-2 border-[#2E234E]/15 pb-3 mb-4">
+        <h2 class="font-fredoka text-2xl sm:text-3xl font-bold text-[#2E234E] flex items-center gap-2">
+          <span>🏆</span> Hall of Fame
+        </h2>
+        <button type="button" onclick="closeModal('modalLeaderboard')" class="w-9 h-9 rounded-full bg-rose-500 text-white font-black border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] active:translate-y-0.5 cursor-pointer">✕</button>
       </div>
-      <div id="leaderboardList" class="space-y-2 max-h-72 overflow-y-auto pr-1"></div>
-      <button onclick="closeModal('modalLeaderboard')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
+
+      <div id="leaderboardList" class="space-y-2"></div>
+
+      <button type="button" onclick="closeModal('modalLeaderboard')" class="btn-play-gold w-full mt-5 py-3 rounded-2xl font-fredoka text-xl font-bold text-[#4A2808] cursor-pointer">
         Tutup
       </button>
     </div>
   </div>
 
-  <!-- ==================== MODAL: VICTORY CELEBRATION ==================== -->
-  <div id="modalVictory" class="hidden fixed inset-0 z-50 bg-[#1B1433]/75 backdrop-blur-sm flex items-center justify-center p-4">
-    <div class="frosted-card w-full max-w-md rounded-3xl p-6 text-center animate-pop relative overflow-hidden">
-      <div class="text-5xl mb-2">🏆👑🎉</div>
-      <h3 class="font-fredoka text-3xl font-bold text-[#2E234E]">Selamat Juara!</h3>
-      <div id="winnerAvatarShowcase" class="w-24 h-24 mx-auto my-3 rounded-3xl border-4 border-[#2E234E] bg-amber-100 flex items-center justify-center shadow-lg"></div>
-      <p id="winnerNameText" class="font-fredoka text-2xl font-bold text-amber-600">Player 1</p>
-      <p class="text-sm font-bold text-slate-600 mt-1 mb-5">Berhasil menaklukkan puncak Kastil Petak 100!</p>
+  <!-- ==================== MODAL 4: VICTORY CELEBRATION ==================== -->
+  <div id="modalVictory" class="hidden fixed inset-0 z-50 bg-[#1B1433]/70 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="frosted-card w-full max-w-md rounded-3xl p-6 text-center animate-pop">
+      <div class="text-5xl mb-2 animate-bounce">👑</div>
+      <div id="victoryAvatarBox" class="w-24 h-24 mx-auto rounded-3xl border-4 border-[#2E234E] shadow-lg overflow-hidden mb-3"></div>
+      <h2 id="victoryWinnerName" class="font-fredoka text-3xl sm:text-4xl font-bold text-[#2E234E]">Player 1 Menang!</h2>
+      <p id="victorySubtitle" class="text-sm font-bold text-slate-600 mt-1 mb-5">Berhasil menaklukkan papan dan mencapai puncak kastil!</p>
 
-      <div class="flex gap-3">
-        <button onclick="backToLobby()" class="flex-1 py-3 rounded-2xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-fredoka font-bold text-[#2E234E] cursor-pointer">
-          Ke Lobi
+      <div class="grid grid-cols-2 gap-3">
+        <button type="button" onclick="backToLobby()" class="py-3 px-4 rounded-2xl bg-slate-200 hover:bg-slate-300 border-2 border-[#2E234E] font-fredoka text-lg font-bold text-[#2E234E] shadow-[0_4px_0_#2E234E] active:translate-y-0.5 cursor-pointer">
+          Ke Lobby
         </button>
-        <button id="btnVictoryRematch" onclick="restartMatch()" class="btn-play-gold flex-1 py-3 rounded-2xl font-fredoka font-bold text-[#4A2808] cursor-pointer">
+        <button id="btnPlayAgain" type="button" onclick="restartMatch()" class="btn-play-gold py-3 px-4 rounded-2xl font-fredoka text-lg font-bold text-[#4A2808] cursor-pointer">
           Main Lagi
         </button>
       </div>
     </div>
   </div>
 
-  <!-- ==================== FIREBASE REAL-TIME MULTIPLAYER MODULE ==================== -->
-  <script type="module">
-    import { initializeApp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-app.js";
-    import { getAuth, signInAnonymously, signInWithCustomToken, onAuthStateChanged } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-auth.js";
-    import { getFirestore, doc, getDoc, setDoc, updateDoc, onSnapshot, serverTimestamp } from "https://www.gstatic.com/firebasejs/11.6.1/firebase-firestore.js";
-
-    const appId = typeof __app_id !== 'undefined' ? __app_id : 'snake-ladder-quest';
-    const rawConfig = typeof __firebase_config !== 'undefined' ? __firebase_config : null;
-
+  <!-- ==================== NATIVE PORT-443 WEBSOCKET + HTTPS FALLBACK MULTIPLAYER ENGINE ==================== -->
+  <script>
     window.OnlineService = {
       ready: false,
-      db: null,
-      auth: null,
-      uid: null,
-      unsubscribeRoom: null,
+      wsConnected: false,
+      socket: null,
+      pollTimer: null,
+      heartbeatTimer: null,
+      uid: 'usr_' + Math.random().toString(36).slice(2, 9) + '_' + Date.now().toString(36).slice(-4),
+      isHost: false,
+      roomCode: null,
+      roomData: null,
+      seenEventIds: new Set(),
+      BASE_HTTPS: 'https://ntfy.sh',
+      BASE_WSS: 'wss://ntfy.sh',
+      TOPIC_PREFIX: 'snl_fq_v3_',
 
-      async init() {
-        if (!rawConfig) {
-          this.updateBadge('offline');
+      init() {
+        this.checkServerHealth();
+        window.addEventListener('beforeunload', () => {
+          if (this.roomCode) {
+            this.leaveRoom(true);
+          }
+        });
+      },
+
+      getTopic(code) {
+        return `${this.TOPIC_PREFIX}${String(code).toLowerCase()}`;
+      },
+
+      async checkServerHealth() {
+        this.updateStatusUI('connecting', 'Mengecek jalur WebSocket Port 443...');
+        try {
+          const controller = new AbortController();
+          const t = setTimeout(() => controller.abort(), 5000);
+          const res = await fetch(`${this.BASE_HTTPS}/v1/health`, { signal: controller.signal });
+          clearTimeout(t);
+          if (res.ok) {
+            this.ready = true;
+            this.updateStatusUI('online', 'WebSocket Port 443 Siap • Lintas HP & Laptop');
+            return true;
+          }
+        } catch (e) {}
+
+        // Tetap tandai siap dengan mode fallback apabila health endpoint dibatasi
+        this.ready = true;
+        this.updateStatusUI('online', 'Jalur Online Aktif • Siap Buat/Gabung Room');
+        return true;
+      },
+
+      reconnectNow() {
+        if (this.roomCode) {
+          this.openRoomChannel(this.roomCode, '15s').catch(() => {});
+        } else {
+          this.checkServerHealth();
+        }
+      },
+
+      updateStatusUI(status, detailText) {
+        const badge = document.getElementById('onlineConnBadge');
+        const dot = document.getElementById('onlineStatusDot');
+        const textEl = document.getElementById('onlineServerStatusText');
+        const retryBtn = document.getElementById('btnReconnectWs');
+
+        if (status === 'online') {
+          if (badge) {
+            badge.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#2E234E]';
+            badge.title = 'Online Siap';
+          }
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-emerald-500 shrink-0';
+          if (textEl) textEl.textContent = detailText || 'WebSocket Port 443 Aktif';
+          if (retryBtn) retryBtn.classList.add('hidden');
+        } else if (status === 'connecting') {
+          if (badge) {
+            badge.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse border border-[#2E234E]';
+            badge.title = 'Menghubungkan...';
+          }
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-amber-400 animate-pulse shrink-0';
+          if (textEl) textEl.textContent = detailText || 'Menghubungkan WebSocket...';
+          if (retryBtn) retryBtn.classList.add('hidden');
+        } else {
+          if (badge) {
+            badge.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 border border-[#2E234E]';
+            badge.title = 'Koneksi Terputus';
+          }
+          if (dot) dot.className = 'w-2.5 h-2.5 rounded-full bg-rose-500 shrink-0';
+          if (textEl) textEl.textContent = detailText || 'Koneksi terputus';
+          if (retryBtn) retryBtn.classList.remove('hidden');
+        }
+      },
+
+      openRoomChannel(code, sinceParam = 'none') {
+        this.closeChannelOnly();
+        const topic = this.getTopic(code);
+        const query = sinceParam && sinceParam !== 'none' ? `?since=${sinceParam}` : '';
+        const wsUrl = `${this.BASE_WSS}/${topic}/ws${query}`;
+
+        this.updateStatusUI('connecting', `Membuka WebSocket Room ${code}...`);
+
+        return new Promise((resolve) => {
+          let resolved = false;
+          const finish = () => {
+            if (!resolved) {
+              resolved = true;
+              resolve();
+            }
+          };
+
+          try {
+            const ws = new WebSocket(wsUrl);
+            this.socket = ws;
+
+            const fallbackTimer = setTimeout(() => {
+              if (!this.wsConnected) {
+                this.startHttpFallbackPolling(code);
+                this.updateStatusUI('online', `Mode Sinkronisasi Cepat • Room ${code}`);
+                finish();
+              }
+            }, 3200);
+
+            ws.onopen = () => {
+              clearTimeout(fallbackTimer);
+              this.wsConnected = true;
+              this.ready = true;
+              this.stopHttpFallbackPolling();
+              this.updateStatusUI('online', `WebSocket WSS Aktif • Room ${code}`);
+              finish();
+            };
+
+            ws.onmessage = (event) => {
+              this.handleRawEnvelope(event.data);
+            };
+
+            ws.onerror = () => {
+              this.wsConnected = false;
+              this.startHttpFallbackPolling(code);
+            };
+
+            ws.onclose = () => {
+              this.wsConnected = false;
+              if (this.roomCode === code) {
+                this.startHttpFallbackPolling(code);
+              }
+            };
+          } catch (e) {
+            this.startHttpFallbackPolling(code);
+            this.updateStatusUI('online', `Mode Sinkronisasi Cepat • Room ${code}`);
+            finish();
+          }
+        });
+      },
+
+      startHttpFallbackPolling(code) {
+        if (this.pollTimer) return;
+        const topic = this.getTopic(code);
+        this.pollTimer = setInterval(async () => {
+          if (this.roomCode !== code || this.wsConnected) return;
+          try {
+            const res = await fetch(`${this.BASE_HTTPS}/${topic}/json?poll=1&since=12s`);
+            if (!res.ok) return;
+            const text = await res.text();
+            const lines = text.trim().split('\n');
+            for (const line of lines) {
+              if (line.trim()) this.handleRawEnvelope(line);
+            }
+          } catch (e) {}
+        }, 1100);
+      },
+
+      stopHttpFallbackPolling() {
+        if (this.pollTimer) {
+          clearInterval(this.pollTimer);
+          this.pollTimer = null;
+        }
+      },
+
+      handleRawEnvelope(rawStr) {
+        let envelope = null;
+        try {
+          envelope = JSON.parse(rawStr);
+        } catch (e) {
           return;
         }
+        if (!envelope || envelope.event !== 'message' || !envelope.message) return;
+
+        let payload = null;
         try {
-          const firebaseConfig = typeof rawConfig === 'string' ? JSON.parse(rawConfig) : rawConfig;
-          const app = initializeApp(firebaseConfig);
-          this.auth = getAuth(app);
-          this.db = getFirestore(app);
+          payload = JSON.parse(envelope.message);
+        } catch (e) {
+          return;
+        }
+        if (!payload || !payload.evtId) return;
 
-          onAuthStateChanged(this.auth, (user) => {
-            if (user) {
-              this.uid = user.uid;
-              this.ready = true;
-              this.updateBadge('online');
+        if (this.seenEventIds.has(payload.evtId)) return;
+        this.seenEventIds.add(payload.evtId);
+        if (this.seenEventIds.size > 250) {
+          const first = this.seenEventIds.values().next().value;
+          this.seenEventIds.delete(first);
+        }
+
+        this.routeRoomMessage(payload);
+      },
+
+      routeRoomMessage(msg) {
+        if (!this.roomCode) return;
+
+        if (msg.type === 'ROOM_STATE') {
+          if (!this.isHost && msg.roomData && msg.roomData.code === this.roomCode) {
+            this.roomData = msg.roomData;
+            if (typeof window.handleOnlineRoomUpdate === 'function') {
+              window.handleOnlineRoomUpdate(JSON.parse(JSON.stringify(this.roomData)));
             }
-          });
-
-          if (typeof __initial_auth_token !== 'undefined' && __initial_auth_token) {
-            await signInWithCustomToken(this.auth, __initial_auth_token);
-          } else {
-            await signInAnonymously(this.auth);
           }
-        } catch (err) {
-          console.error('Firebase init error:', err);
-          this.updateBadge('offline');
+          if (typeof this._onJoinStateCallback === 'function') {
+            this._onJoinStateCallback(msg);
+          }
+        } else if (msg.type === 'JOIN_REJECTED') {
+          if (typeof this._onJoinStateCallback === 'function') {
+            this._onJoinStateCallback(msg);
+          }
+        } else if (msg.type === 'ROOM_CLOSED') {
+          if (!this.isHost) {
+            this.cleanupRoomStateOnly();
+            if (typeof window.handleOnlineRoomClosed === 'function') {
+              window.handleOnlineRoomClosed();
+            }
+          }
+        } else if (msg.type === 'EMOTE') {
+          if (typeof window.displayFloatingEmote === 'function') {
+            window.displayFloatingEmote(msg.senderName, msg.text);
+          }
+        } else if (this.isHost) {
+          this.handleIncomingRequestOnHost(msg);
         }
       },
 
-      updateBadge(status) {
-        const badge = document.getElementById('onlineConnBadge');
-        if (!badge) return;
-        if (status === 'online') {
-          badge.className = 'w-2.5 h-2.5 rounded-full bg-emerald-400 border border-[#2E234E]';
-          badge.title = 'Online Siap';
-        } else {
-          badge.className = 'w-2.5 h-2.5 rounded-full bg-rose-400 border border-[#2E234E]';
-          badge.title = 'Server Online Tidak Tersedia';
+      async publishEvent(data) {
+        if (!this.roomCode) return;
+        const topic = this.getTopic(this.roomCode);
+        const evtId = `${this.uid}_${Date.now()}_${Math.random().toString(36).slice(2, 6)}`;
+        const envelopeObj = { ...data, evtId };
+        this.seenEventIds.add(evtId);
+
+        try {
+          await fetch(`${this.BASE_HTTPS}/${topic}`, {
+            method: 'POST',
+            body: JSON.stringify(envelopeObj)
+          });
+        } catch (e) {}
+      },
+
+      broadcastRoomState() {
+        if (!this.isHost || !this.roomData || !this.roomCode) return;
+        this.publishEvent({ type: 'ROOM_STATE', roomData: this.roomData });
+        if (typeof window.handleOnlineRoomUpdate === 'function') {
+          window.handleOnlineRoomUpdate(JSON.parse(JSON.stringify(this.roomData)));
         }
       },
 
-      roomRef(code) {
-        return doc(this.db, 'artifacts', appId, 'public', 'data', 'snl_rooms', code);
+      startRoomHeartbeat() {
+        this.stopRoomHeartbeat();
+        this.heartbeatTimer = setInterval(() => {
+          if (!this.roomCode) return;
+          if (this.isHost && this.roomData) {
+            this.publishEvent({ type: 'ROOM_STATE', roomData: this.roomData });
+          } else if (!this.isHost) {
+            this.publishEvent({ type: 'PING', uid: this.uid });
+          }
+        }, 3800);
       },
 
-      async createRoom(code, hostPlayer, theme, extraSix) {
-        if (!this.ready || !this.uid) throw new Error('Koneksi server online belum siap. Coba sesaat lagi.');
-        const ref = this.roomRef(code);
-        const snap = await getDoc(ref);
-        if (snap.exists()) {
-          throw new Error('Kode room bentrok, silakan klik Buat Room sekali lagi.');
+      stopRoomHeartbeat() {
+        if (this.heartbeatTimer) {
+          clearInterval(this.heartbeatTimer);
+          this.heartbeatTimer = null;
         }
+      },
 
-        const roomData = {
+      async createRoom(preferredCode, hostPlayer, theme, extraSix) {
+        this.cleanupRoomStateOnly();
+        const code = preferredCode || generateRoomCode();
+        this.roomCode = code;
+        this.isHost = true;
+
+        await this.openRoomChannel(code, 'none');
+
+        this.roomData = {
           code,
           hostUid: this.uid,
-          status: 'waiting', // 'waiting' | 'playing' | 'finished'
+          status: 'waiting',
           boardTheme: theme,
           extraTurnOnSix: extraSix,
           currentTurn: 0,
@@ -1024,117 +1194,255 @@
               pos: 1
             }
           ],
-          lastAction: null,
-          lastEmote: null,
-          updatedAt: serverTimestamp()
+          lastAction: null
         };
 
-        await setDoc(ref, roomData);
-        this.listenToRoom(code);
-        return roomData;
+        this.startRoomHeartbeat();
+        this.broadcastRoomState();
+        return this.roomData;
       },
 
-      async joinRoom(code, joiningPlayer) {
-        if (!this.ready || !this.uid) throw new Error('Koneksi server online belum siap. Coba sesaat lagi.');
-        const ref = this.roomRef(code);
-        const snap = await getDoc(ref);
-        if (!snap.exists()) {
-          throw new Error(`Room "${code}" tidak ditemukan! Periksa kembali kodenya.`);
+      handleIncomingRequestOnHost(msg) {
+        if (!this.isHost || !this.roomData) return;
+
+        if (msg.type === 'PING') {
+          this.broadcastRoomState();
+          return;
         }
 
-        const data = snap.data();
-        const existingIdx = (data.players || []).findIndex(p => p.uid === this.uid);
-
-        if (existingIdx === -1) {
-          if (data.status !== 'waiting') {
-            throw new Error('Pertandingan di room ini sudah dimulai!');
+        if (msg.type === 'JOIN_REQ') {
+          const existing = this.roomData.players.find(p => p.uid === msg.uid);
+          if (existing) {
+            this.broadcastRoomState();
+            return;
           }
-          if ((data.players || []).length >= 4) {
-            throw new Error('Room sudah penuh (maksimal 4 pemain).');
+          if (this.roomData.status !== 'waiting') {
+            this.publishEvent({
+              type: 'JOIN_REJECTED',
+              targetUid: msg.uid,
+              reason: 'Pertandingan di room ini sudah dimulai!'
+            });
+            return;
+          }
+          if (this.roomData.players.length >= 4) {
+            this.publishEvent({
+              type: 'JOIN_REJECTED',
+              targetUid: msg.uid,
+              reason: 'Room sudah penuh (maksimal 4 pemain).'
+            });
+            return;
           }
 
-          // Pick distinct avatar automatically if host already took chosen avatar
-          let chosenAvatar = joiningPlayer.avatarId;
-          const usedAvatars = new Set(data.players.map(p => p.avatarId));
+          let chosenAvatar = msg.avatarId;
+          const usedAvatars = new Set(this.roomData.players.map(p => p.avatarId));
           if (usedAvatars.has(chosenAvatar)) {
             const free = window.AVATARS_LIST.find(a => !usedAvatars.has(a.id));
             if (free) chosenAvatar = free.id;
           }
 
-          const updatedPlayers = [
-            ...data.players,
-            {
-              uid: this.uid,
-              name: joiningPlayer.name,
-              avatarId: chosenAvatar,
-              pos: 1
-            }
-          ];
-
-          await updateDoc(ref, {
-            players: updatedPlayers,
-            updatedAt: serverTimestamp()
+          this.roomData.players.push({
+            uid: msg.uid,
+            name: msg.name,
+            avatarId: chosenAvatar,
+            pos: 1
           });
+          this.broadcastRoomState();
+        } else if (msg.type === 'ROLL_REQ') {
+          const activePlayer = this.roomData.players[this.roomData.currentTurn];
+          if (
+            this.roomData.status === 'playing' &&
+            activePlayer &&
+            activePlayer.uid === msg.uid &&
+            (!this.roomData.lastAction || this.roomData.lastAction.reqId !== msg.reqId)
+          ) {
+            this.executeAuthoritativeRoll(msg.reqId);
+          }
+        } else if (msg.type === 'LEAVE_REQ') {
+          const beforeLen = this.roomData.players.length;
+          this.roomData.players = this.roomData.players.filter(p => p.uid !== msg.uid);
+          if (this.roomData.players.length !== beforeLen) {
+            if (this.roomData.currentTurn >= this.roomData.players.length) {
+              this.roomData.currentTurn = 0;
+            }
+            this.broadcastRoomState();
+          }
         }
-
-        this.listenToRoom(code);
       },
 
-      listenToRoom(code) {
-        if (this.unsubscribeRoom) {
-          this.unsubscribeRoom();
-          this.unsubscribeRoom = null;
-        }
-        const ref = this.roomRef(code);
-        this.unsubscribeRoom = onSnapshot(
-          ref,
-          (snap) => {
-            if (!snap.exists()) {
-              window.handleOnlineRoomClosed();
+      async joinRoom(code, joiningPlayer) {
+        this.cleanupRoomStateOnly();
+        this.roomCode = code;
+        this.isHost = false;
+
+        await this.openRoomChannel(code, '15s');
+
+        return new Promise((resolve, reject) => {
+          let settled = false;
+          let retryTimer = null;
+
+          const finishCleanup = () => {
+            if (retryTimer) clearInterval(retryTimer);
+            this._onJoinStateCallback = null;
+          };
+
+          this._onJoinStateCallback = (msg) => {
+            if (settled) return;
+
+            if (msg.type === 'JOIN_REJECTED' && msg.targetUid === this.uid) {
+              settled = true;
+              finishCleanup();
+              this.cleanupRoomStateOnly();
+              reject(new Error(msg.reason || 'Tidak dapat bergabung ke room.'));
               return;
             }
-            window.handleOnlineRoomUpdate(snap.data());
-          },
-          (err) => {
-            console.error('Room snapshot error:', err);
-          }
-        );
-      },
 
-      async updateRoom(code, payload) {
-        if (!this.ready || !code) return;
-        const ref = this.roomRef(code);
-        await updateDoc(ref, {
-          ...payload,
-          updatedAt: serverTimestamp()
+            if (msg.type === 'ROOM_STATE' && msg.roomData && msg.roomData.code === code) {
+              const amIInList = (msg.roomData.players || []).some(p => p.uid === this.uid);
+              if (amIInList) {
+                settled = true;
+                finishCleanup();
+                this.roomData = msg.roomData;
+                this.startRoomHeartbeat();
+                if (typeof window.handleOnlineRoomUpdate === 'function') {
+                  window.handleOnlineRoomUpdate(JSON.parse(JSON.stringify(msg.roomData)));
+                }
+                resolve(msg.roomData);
+              }
+            }
+          };
+
+          const sendJoinReq = () => {
+            this.publishEvent({
+              type: 'JOIN_REQ',
+              uid: this.uid,
+              name: joiningPlayer.name,
+              avatarId: joiningPlayer.avatarId
+            });
+          };
+
+          sendJoinReq();
+          retryTimer = setInterval(sendJoinReq, 900);
+
+          setTimeout(() => {
+            if (!settled) {
+              settled = true;
+              finishCleanup();
+              this.cleanupRoomStateOnly();
+              reject(new Error(`Room "${code}" tidak ditemukan! Pastikan kode benar & Host sedang membuka room.`));
+            }
+          }, 6500);
         });
       },
 
-      async leaveRoom(code) {
-        if (this.unsubscribeRoom) {
-          this.unsubscribeRoom();
-          this.unsubscribeRoom = null;
+      async updateRoom(code, payload) {
+        if (!this.isHost || !this.roomData || this.roomData.code !== code) return;
+        Object.assign(this.roomData, payload);
+        this.broadcastRoomState();
+      },
+
+      executeAuthoritativeRoll(reqId = null) {
+        if (!this.isHost || !this.roomData) return;
+        const room = this.roomData;
+        const turnIdx = room.currentTurn;
+        const actor = room.players[turnIdx];
+        if (!actor) return;
+
+        const startPos = actor.pos;
+        const roll = Math.floor(Math.random() * 6) + 1;
+
+        let pos = startPos;
+        let dir = 1;
+        for (let s = 0; s < roll; s++) {
+          if (pos === 100) dir = -1;
+          pos += dir;
         }
-        if (!this.ready || !this.uid || !code) return;
-        try {
-          const ref = this.roomRef(code);
-          const snap = await getDoc(ref);
-          if (!snap.exists()) return;
-          const data = snap.data();
-          const remaining = (data.players || []).filter(p => p.uid !== this.uid);
-          if (remaining.length === 0) {
-            await updateDoc(ref, { status: 'closed', players: [] });
+        const afterWalkPos = pos;
+        let specialType = null;
+        if (LADDERS[pos]) {
+          pos = LADDERS[pos];
+          specialType = 'ladder';
+        } else if (SNAKES[pos]) {
+          pos = SNAKES[pos];
+          specialType = 'snake';
+        }
+
+        const won = pos === 100;
+        const bonusTurn = !won && roll === 6 && room.extraTurnOnSix;
+        const nextTurn = bonusTurn ? turnIdx : (turnIdx + 1) % room.players.length;
+
+        room.players[turnIdx] = { ...actor, pos };
+        room.currentTurn = nextTurn;
+        room.status = won ? 'finished' : 'playing';
+        room.lastAction = {
+          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
+          reqId,
+          playerIdx: turnIdx,
+          playerName: actor.name,
+          roll,
+          fromPos: startPos,
+          afterWalkPos,
+          finalPos: pos,
+          specialType,
+          bonusTurn,
+          won
+        };
+
+        this.broadcastRoomState();
+      },
+
+      async requestRoll() {
+        const reqId = `${this.uid}_${Date.now()}`;
+        if (this.isHost) {
+          this.executeAuthoritativeRoll(reqId);
+        } else {
+          await this.publishEvent({ type: 'ROLL_REQ', uid: this.uid, reqId });
+        }
+      },
+
+      async sendEmote(senderName, text) {
+        await this.publishEvent({
+          type: 'EMOTE',
+          senderName,
+          text
+        });
+      },
+
+      closeChannelOnly() {
+        this.wsConnected = false;
+        this.stopHttpFallbackPolling();
+        if (this.socket) {
+          try {
+            this.socket.onopen = null;
+            this.socket.onmessage = null;
+            this.socket.onerror = null;
+            this.socket.onclose = null;
+            this.socket.close();
+          } catch (e) {}
+          this.socket = null;
+        }
+      },
+
+      cleanupRoomStateOnly() {
+        this.stopRoomHeartbeat();
+        this.closeChannelOnly();
+        this._onJoinStateCallback = null;
+        this.isHost = false;
+        this.roomCode = null;
+        this.roomData = null;
+        this.seenEventIds.clear();
+      },
+
+      async leaveRoom(silent = false) {
+        if (this.roomCode) {
+          if (this.isHost) {
+            await this.publishEvent({ type: 'ROOM_CLOSED' });
           } else {
-            const newHost = data.hostUid === this.uid ? remaining[0].uid : data.hostUid;
-            const safeTurn = data.currentTurn >= remaining.length ? 0 : data.currentTurn;
-            await updateDoc(ref, {
-              players: remaining,
-              hostUid: newHost,
-              currentTurn: safeTurn
-            });
+            await this.publishEvent({ type: 'LEAVE_REQ', uid: this.uid });
           }
-        } catch (e) {
-          console.error('Leave room error:', e);
+        }
+        this.cleanupRoomStateOnly();
+        if (!silent) {
+          this.updateStatusUI('online', 'WebSocket Port 443 Siap • Lintas HP & Laptop');
         }
       }
     };
@@ -1142,9 +1450,9 @@
     window.OnlineService.init();
   </script>
 
-  <!-- ==================== APPLICATION LOGIC & SVG AVATARS ==================== -->
+  <!-- ==================== APPLICATION LOGIC, SOUNDFX & BOARD ENGINE ==================== -->
   <script>
-    // --- 1. CUSTOM CHIBI FANTASY AVATARS (6 EXPRESSIVE CHARACTERS) ---
+    // --- 1. CUSTOM CHIBI FANTASY AVATARS ---
     const AVATARS = [
       {
         id: 'adventurer',
@@ -1296,7 +1604,7 @@
 
     // --- 3. GAME & LOBBY STATE ---
     let state = {
-      lobbyMode: 'local', // 'local' | 'online'
+      lobbyMode: 'local',
       playerCount: 2,
       players: [
         { id: 0, name: 'Player 1', avatarId: 'adventurer', isBot: false, pos: 1 },
@@ -1316,7 +1624,7 @@
       soundEnabled: true,
       masterVolume: 0.85,
       extraTurnOnSix: true,
-      animSpeed: 'normal', // 'normal' | 'fast'
+      animSpeed: 'normal',
       boardTheme: 'sky',
       currentTurn: 0,
       isAnimating: false,
@@ -1339,7 +1647,6 @@
         return ctx;
       }
 
-      // Auto-unlock AudioContext on first user gesture anywhere on page
       ['pointerdown', 'touchstart', 'keydown'].forEach(evt => {
         window.addEventListener(evt, () => ensureContext(), { once: true, passive: true });
       });
@@ -1373,33 +1680,24 @@
       }
 
       return {
-        // 1. Standard crisp wooden marimba button pop
         buttonPop() {
           playNote({ freq: 540, endFreq: 720, type: 'triangle', duration: 0.085, gain: 0.22 });
           playNote({ freq: 1080, type: 'sine', duration: 0.045, delay: 0.015, gain: 0.09 });
         },
-
-        // 2. Modal close soft descending pop
         modalClose() {
           playNote({ freq: 520, endFreq: 310, type: 'sine', duration: 0.11, gain: 0.18 });
         },
-
-        // 3. Player count tab switch (pitch rises with 2 -> 3 -> 4 players)
         tabSwitch(count) {
           const base = count === 2 ? 440 : count === 3 ? 523.25 : 659.25;
           playNote({ freq: base, type: 'triangle', duration: 0.09, gain: 0.2 });
           playNote({ freq: base * 1.25, type: 'sine', duration: 0.11, delay: 0.045, gain: 0.16 });
         },
-
-        // 4. Avatar selection magical sparkle chime
         avatarSelect(index = 0) {
           const root = 523.25 + index * 45;
           playNote({ freq: root, type: 'sine', duration: 0.09, gain: 0.18 });
           playNote({ freq: root * 1.25, type: 'triangle', duration: 0.1, delay: 0.045, gain: 0.17 });
           playNote({ freq: root * 1.5, type: 'sine', duration: 0.14, delay: 0.09, gain: 0.18 });
         },
-
-        // 5. Mechanical switch toggle (Bot/Human or Settings)
         toggleSwitch(isOn = true) {
           playNote({
             freq: isOn ? 460 : 580,
@@ -1409,8 +1707,6 @@
             gain: 0.2
           });
         },
-
-        // 6. Heroic Play button fanfare burst
         playStart() {
           const notes = [523.25, 659.25, 783.99, 1046.5];
           notes.forEach((f, idx) => {
@@ -1418,8 +1714,6 @@
             playNote({ freq: f * 0.5, type: 'sine', duration: 0.2, delay: idx * 0.065, gain: 0.14 });
           });
         },
-
-        // 7. Dice wooden rattle tick & result chime
         diceTick(step = 0) {
           const pitch = 300 + ((step * 67) % 240);
           playNote({ freq: pitch, endFreq: pitch * 0.7, type: 'square', duration: 0.045, gain: 0.09 });
@@ -1431,27 +1725,19 @@
             playNote({ freq: 880, type: 'sine', duration: 0.16, delay: 0.07, gain: 0.2 });
           }
         },
-
-        // 8. Board token hop step
         tokenHop(pos) {
           const pitch = 380 + (pos % 10) * 24;
           playNote({ freq: pitch, endFreq: pitch * 1.28, type: 'sine', duration: 0.095, gain: 0.19 });
         },
-
-        // 9. Ladder climb ascending harp arpeggio
         ladderClimb() {
           [392, 440, 493.88, 587.33, 659.25, 783.99, 987.77].forEach((f, i) => {
             playNote({ freq: f, type: 'triangle', duration: 0.15, delay: i * 0.055, gain: 0.21 });
           });
         },
-
-        // 10. Snake slide comedic descending whistle
         snakeSlide() {
           playNote({ freq: 660, endFreq: 190, type: 'sawtooth', duration: 0.48, gain: 0.13 });
           playNote({ freq: 620, endFreq: 175, type: 'sine', duration: 0.48, delay: 0.03, gain: 0.16 });
         },
-
-        // 11. Victory celebratory melody
         victoryFanfare() {
           const melody = [
             { f: 523.25, d: 0.14, t: 0.00 },
@@ -1466,24 +1752,19 @@
             playNote({ freq: n.f * 0.5, type: 'sine', duration: n.d, delay: n.t, gain: 0.14 });
           });
         },
-
-        // 12. Online room player join chime & quick emote bubble pop
         roomJoin() {
           playNote({ freq: 587.33, type: 'sine', duration: 0.11, gain: 0.2 });
           playNote({ freq: 880, type: 'triangle', duration: 0.16, delay: 0.07, gain: 0.22 });
         },
-
         emotePop() {
           playNote({ freq: 620, endFreq: 940, type: 'sine', duration: 0.11, gain: 0.2 });
         },
-
         testFanfare() {
           this.playStart();
         }
       };
     })();
 
-    // Global delegated click sound for any button/input lacking a specialized SFX
     document.addEventListener('click', (e) => {
       const btn = e.target.closest('button');
       if (btn && !btn.dataset.customSfx) {
@@ -1686,21 +1967,43 @@
 
     function copyRoomCode() {
       if (!state.online.roomCode) return;
+      copyTextFallback(state.online.roomCode, 'copyCodeBtnText', 'Salin Kode');
+    }
+
+    function copyRoomLink() {
+      if (!state.online.roomCode) return;
+      const baseUrl = window.location.href.split('?')[0];
+      const inviteUrl = `${baseUrl}?room=${state.online.roomCode}`;
+      copyTextFallback(inviteUrl, 'copyLinkBtnText', 'Salin Link');
+    }
+
+    function copyTextFallback(text, btnLabelId, defaultLabel) {
       const tempInput = document.createElement('input');
-      tempInput.value = state.online.roomCode;
+      tempInput.value = text;
       document.body.appendChild(tempInput);
       tempInput.select();
       try {
         document.execCommand('copy');
-        const label = document.getElementById('copyCodeBtnText');
-        label.textContent = 'Tersalin!';
-        setTimeout(() => { label.textContent = 'Salin Kode'; }, 1800);
+        const label = document.getElementById(btnLabelId);
+        if (label) {
+          label.textContent = 'Tersalin!';
+          setTimeout(() => { label.textContent = defaultLabel; }, 1800);
+        }
       } catch (e) {}
       document.body.removeChild(tempInput);
     }
 
     async function leaveOnlineRoom() {
-      const code = state.online.roomCode;
+      if (window.OnlineService) {
+        await window.OnlineService.leaveRoom();
+      }
+      resetOnlineLocalState();
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+      closeModal('modalVictory');
+    }
+
+    function resetOnlineLocalState() {
       state.online.roomCode = null;
       state.online.roomData = null;
       state.online.lastProcessedActionId = null;
@@ -1709,138 +2012,125 @@
 
       document.getElementById('onlineWaitingRoomBox').classList.add('hidden');
       document.getElementById('onlineJoinCreateBox').classList.remove('hidden');
-      document.getElementById('hudPlayerSummary').textContent = 'Online Mode';
+      document.getElementById('hudPlayerSummary').textContent = state.lobbyMode === 'online'
+        ? 'Online Mode'
+        : `${state.playerCount} Adventurers`;
       updatePrimaryLobbyButton();
-
-      if (code && window.OnlineService) {
-        await window.OnlineService.leaveRoom(code);
-      }
     }
 
-    window.handleOnlineRoomClosed = function () {
-      state.online.roomCode = null;
-      state.online.roomData = null;
+    window.handleOnlineRoomClosed = function() {
+      resetOnlineLocalState();
       document.getElementById('gameView').classList.add('hidden');
       document.getElementById('lobbyView').classList.remove('hidden');
-      document.getElementById('onlineWaitingRoomBox').classList.add('hidden');
-      document.getElementById('onlineJoinCreateBox').classList.remove('hidden');
-      showOnlineAlert('Room telah ditutup karena semua pemain keluar.');
-      updatePrimaryLobbyButton();
+      closeModal('modalVictory');
+      showOnlineAlert('Host telah menutup room permainan.');
     };
 
-    window.handleOnlineRoomUpdate = async function (roomData) {
-      if (!roomData || roomData.status === 'closed') {
-        window.handleOnlineRoomClosed();
-        return;
-      }
+    window.handleOnlineRoomUpdate = async function(roomData) {
+      state.online.roomData = roomData;
+      const players = roomData.players || [];
 
-      const prevCount = state.online.prevPlayerCount;
-      const newCount = (roomData.players || []).length;
-      if (newCount > prevCount && prevCount > 0) {
+      if (players.length > state.online.prevPlayerCount && state.online.prevPlayerCount > 0) {
         SoundFX.roomJoin();
       }
-      state.online.prevPlayerCount = newCount;
-      state.online.roomData = roomData;
-      state.boardTheme = roomData.boardTheme || state.boardTheme;
-      state.extraTurnOnSix = roomData.extraTurnOnSix !== undefined ? roomData.extraTurnOnSix : true;
+      state.online.prevPlayerCount = players.length;
 
-      // Sync Waiting Room Roster
-      renderOnlineWaitingRoster(roomData);
+      // Render Waiting Room Roster
+      document.getElementById('waitingPlayerCount').textContent = players.length;
+      const isHost = window.OnlineService && roomData.hostUid === window.OnlineService.uid;
+      document.getElementById('waitingRoomRoleHint').textContent = isHost
+        ? (players.length >= 2 ? 'Siap dimulai! Tekan Mulai Game.' : 'Bagikan kode room ke temanmu...')
+        : 'Menunggu Host memulai permainan...';
+
+      const rosterGrid = document.getElementById('onlineRosterGrid');
+      if (rosterGrid) {
+        rosterGrid.innerHTML = players.map((p) => {
+          const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
+          const isMe = window.OnlineService && p.uid === window.OnlineService.uid;
+          const isRoomHost = p.uid === roomData.hostUid;
+          return `
+            <div class="rounded-2xl p-2.5 bg-white border-2 ${isMe ? 'border-amber-500 ring-2 ring-amber-300' : 'border-[#2E234E]'} flex items-center gap-2.5 shadow-sm">
+              <div class="w-11 h-11 rounded-xl border-2 border-[#2E234E] overflow-hidden shrink-0" style="background:${av.bg}">
+                ${av.svg}
+              </div>
+              <div class="min-w-0 flex-1">
+                <div class="font-fredoka text-sm sm:text-base font-bold text-[#2E234E] truncate">${p.name}</div>
+                <div class="flex items-center gap-1.5 mt-0.5">
+                  ${isRoomHost ? '<span class="px-2 py-0.5 rounded-full bg-amber-300 border border-[#2E234E] text-[10px] font-black text-[#2E234E]">👑 HOST</span>' : ''}
+                  ${isMe ? '<span class="px-2 py-0.5 rounded-full bg-sky-200 border border-sky-400 text-[10px] font-black text-sky-900">KAMU</span>' : ''}
+                </div>
+              </div>
+            </div>
+          `;
+        }).join('');
+      }
+
       updatePrimaryLobbyButton();
 
-      // Handle Incoming Quick Emote
+      // Handle Quick Emote Display
       if (roomData.lastEmote && roomData.lastEmote.id !== state.online.lastProcessedEmoteId) {
         state.online.lastProcessedEmoteId = roomData.lastEmote.id;
         displayFloatingEmote(roomData.lastEmote.senderName, roomData.lastEmote.text);
       }
 
-      // Transition into Playing Screen when Host starts or resets match
-      if (roomData.status === 'playing') {
-        const lobbyVisible = !document.getElementById('lobbyView').classList.contains('hidden');
-        const victoryVisible = !document.getElementById('modalVictory').classList.contains('hidden');
+      // Transition from Waiting Room into Active Board
+      if (roomData.status === 'playing' || roomData.status === 'finished') {
+        const gameView = document.getElementById('gameView');
+        const wasHidden = gameView.classList.contains('hidden');
 
-        if (lobbyVisible || victoryVisible) {
-          document.getElementById('modalVictory').classList.add('hidden');
-          document.getElementById('lobbyView').classList.add('hidden');
-          document.getElementById('gameView').classList.remove('hidden');
-          SoundFX.playStart();
-          state.gameOver = false;
+        state.boardTheme = roomData.boardTheme || 'sky';
+        state.extraTurnOnSix = roomData.extraTurnOnSix !== false;
+        state.playerCount = players.length;
+
+        if (wasHidden) {
+          state.players = players.map((p, idx) => ({
+            id: idx,
+            uid: p.uid,
+            name: p.name,
+            avatarId: p.avatarId,
+            isBot: false,
+            pos: 1
+          }));
+          state.currentTurn = roomData.currentTurn || 0;
           state.isAnimating = false;
-          drawDiceFace(6);
+          state.gameOver = false;
+          state.online.lastProcessedActionId = roomData.lastAction ? roomData.lastAction.id : null;
+
+          SoundFX.playStart();
+          document.getElementById('lobbyView').classList.add('hidden');
+          gameView.classList.remove('hidden');
+          closeModal('modalVictory');
+
+          document.getElementById('btnLeaveMatchText').textContent = 'Keluar Room';
+          const badge = document.getElementById('onlineRoomGameBadge');
+          badge.textContent = `ROOM: ${roomData.code}`;
+          badge.classList.remove('hidden');
+          document.getElementById('onlineQuickEmotesBar').classList.remove('hidden');
+          document.getElementById('btnPlayAgain').classList.add('hidden');
+
+          renderBoard();
+          renderTokens();
+          updateGameHUD();
         }
 
-        // Sync players array into state
-        state.playerCount = roomData.players.length;
-        state.players = roomData.players.map((p, idx) => ({
-          id: idx,
-          uid: p.uid,
-          name: p.name,
-          avatarId: p.avatarId,
-          isBot: false,
-          pos: p.pos
-        }));
-
-        // Check if there is a new dice roll action to animate
-        const action = roomData.lastAction;
-        if (action && action.id !== state.online.lastProcessedActionId) {
-          state.online.lastProcessedActionId = action.id;
-          await animateOnlineTurn(action, roomData);
+        // Replay synced turn action if new
+        if (roomData.lastAction && roomData.lastAction.id !== state.online.lastProcessedActionId) {
+          state.online.lastProcessedActionId = roomData.lastAction.id;
+          await animateOnlineTurn(roomData.lastAction, roomData);
         } else if (!state.isAnimating) {
-          state.currentTurn = roomData.currentTurn;
-          renderBoard();
+          players.forEach((rp, idx) => {
+            if (state.players[idx]) {
+              state.players[idx].pos = rp.pos;
+              state.players[idx].name = rp.name;
+              state.players[idx].avatarId = rp.avatarId;
+            }
+          });
+          state.currentTurn = roomData.currentTurn || 0;
+          updateTokensPosition();
           updateGameHUD();
         }
       }
     };
-
-    function renderOnlineWaitingRoster(roomData) {
-      const rosterEl = document.getElementById('onlineRosterGrid');
-      const countEl = document.getElementById('waitingPlayerCount');
-      const hintEl = document.getElementById('waitingRoomRoleHint');
-      if (!rosterEl) return;
-
-      const players = roomData.players || [];
-      countEl.textContent = players.length;
-
-      const isHost = window.OnlineService && roomData.hostUid === window.OnlineService.uid;
-      hintEl.textContent = isHost
-        ? (players.length >= 2 ? 'Siap dimulai! Klik Mulai Game.' : 'Bagikan kode room ke temanmu!')
-        : 'Menunggu Host memulai permainan...';
-
-      let slotsHtml = players.map((p, idx) => {
-        const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
-        const isMe = window.OnlineService && p.uid === window.OnlineService.uid;
-        const pIsHost = p.uid === roomData.hostUid;
-        return `
-          <div class="rounded-2xl p-2.5 bg-white border-2 border-[#2E234E] flex items-center gap-2.5 shadow-sm">
-            <div class="w-11 h-11 rounded-xl border-2 border-[#2E234E] overflow-hidden shrink-0" style="background:${av.bg}">
-              ${av.svg}
-            </div>
-            <div class="min-w-0 flex-1">
-              <div class="flex items-center gap-1.5">
-                <span class="font-extrabold text-sm text-[#2E234E] truncate">${p.name}</span>
-                ${isMe ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-emerald-200 text-emerald-900">KAMU</span>' : ''}
-              </div>
-              <div class="flex items-center gap-1.5 mt-0.5">
-                <span class="text-[11px] font-bold text-slate-500">${av.name}</span>
-                ${pIsHost ? '<span class="text-[10px] font-black px-1.5 py-0.5 rounded bg-amber-300 text-[#2E234E]">👑 HOST</span>' : ''}
-              </div>
-            </div>
-          </div>
-        `;
-      }).join('');
-
-      for (let i = players.length; i < 4; i++) {
-        slotsHtml += `
-          <div class="rounded-2xl p-2.5 bg-white/50 border-2 border-dashed border-[#2E234E]/30 flex items-center gap-2.5 text-slate-400">
-            <div class="w-11 h-11 rounded-xl border-2 border-dashed border-slate-300 flex items-center justify-center font-fredoka text-lg">?</div>
-            <div class="text-xs font-extrabold">Slot Pemain ${i + 1} (Kosong)</div>
-          </div>
-        `;
-      }
-
-      rosterEl.innerHTML = slotsHtml;
-    }
 
     async function startOnlineMatch() {
       const room = state.online.roomData;
@@ -1850,127 +2140,129 @@
       const resetPlayers = room.players.map(p => ({ ...p, pos: 1 }));
       await window.OnlineService.updateRoom(room.code, {
         status: 'playing',
-        boardTheme: state.boardTheme,
-        extraTurnOnSix: state.extraTurnOnSix,
         currentTurn: 0,
         players: resetPlayers,
-        lastAction: null
+        lastAction: null,
+        boardTheme: state.boardTheme,
+        extraTurnOnSix: state.extraTurnOnSix
       });
     }
 
+    // --- 6. LOCAL LOBBY RENDERING & AVATAR CUSTOMIZATION ---
     function setPlayerCount(count) {
       SoundFX.tabSwitch(count);
       state.playerCount = count;
-
-      // Update Tab Active Styling
       [2, 3, 4].forEach(n => {
         const tab = document.getElementById(`tab-${n}`);
+        if (!tab) return;
         if (n === count) {
-          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm bg-gradient-to-b from-amber-300 to-amber-500 text-[#2E234E] border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] scale-[1.03] transition-all cursor-pointer';
+          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm bg-gradient-to-b from-amber-300 to-amber-500 text-[#2E234E] border-2 border-[#2E234E] shadow-[0_3px_0_#2E234E] transition-all cursor-pointer';
         } else {
-          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm text-[#2E234E]/75 hover:text-[#2E234E] hover:bg-white/50 transition-all cursor-pointer';
+          tab.className = 'player-tab px-3 sm:px-5 py-2 rounded-xl font-fredoka font-bold text-xs sm:text-sm text-[#2E234E]/70 hover:text-[#2E234E] hover:bg-white/50 transition-all cursor-pointer';
         }
       });
 
-      document.getElementById('hudPlayerSummary').textContent = `${count} Adventurers`;
-      renderPlayerSlots();
-    }
-
-    function selectPlayerAvatar(playerIdx, avatarId) {
-      const avIndex = AVATARS.findIndex(a => a.id === avatarId);
-      SoundFX.avatarSelect(Math.max(0, avIndex));
-      // Swap if already used by another active player so avatars stay distinct
-      const activePlayers = state.players.slice(0, state.playerCount);
-      const other = activePlayers.find(p => p.id !== playerIdx && p.avatarId === avatarId);
-      if (other) {
-        other.avatarId = state.players[playerIdx].avatarId;
+      if (state.lobbyMode === 'local') {
+        document.getElementById('hudPlayerSummary').textContent = `${count} Adventurers`;
       }
-      state.players[playerIdx].avatarId = avatarId;
-      renderPlayerSlots();
-    }
-
-    function updatePlayerName(playerIdx, val) {
-      state.players[playerIdx].name = val.trim() || `Player ${playerIdx + 1}`;
-    }
-
-    function togglePlayerBot(playerIdx) {
-      state.players[playerIdx].isBot = !state.players[playerIdx].isBot;
-      SoundFX.toggleSwitch(!state.players[playerIdx].isBot);
       renderPlayerSlots();
     }
 
     function renderPlayerSlots() {
       const container = document.getElementById('playerSlotsContainer');
-      const activePlayers = state.players.slice(0, state.playerCount);
+      if (!container) return;
+      container.innerHTML = '';
 
-      container.innerHTML = activePlayers.map((p, idx) => {
-        const selectedAvatar = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
-        return `
-          <div class="rounded-2xl p-3 bg-white/95 border-2 border-[#2E234E] shadow-[0_4px_0_rgba(46,35,78,0.2)] flex flex-col gap-2.5 animate-pop">
-            <div class="flex items-center gap-2.5">
-              <!-- Active Avatar Preview Ring -->
-              <div class="w-12 h-12 rounded-2xl border-[2.5px] border-[#2E234E] shrink-0 overflow-hidden shadow-sm" style="background:${selectedAvatar.bg}">
-                ${selectedAvatar.svg}
-              </div>
+      for (let i = 0; i < state.playerCount; i++) {
+        const player = state.players[i];
+        const selectedAvatar = AVATARS.find(a => a.id === player.avatarId) || AVATARS[i];
 
-              <!-- Editable Name & Character Tag -->
-              <div class="flex-1 min-w-0">
-                <div class="flex items-center gap-1.5">
-                  <span class="text-[11px] font-black uppercase px-2 py-0.5 rounded-md text-white" style="background:${selectedAvatar.color}">
-                    P${idx + 1}
-                  </span>
-                  <input
-                    type="text"
-                    maxlength="14"
-                    value="${p.name}"
-                    onchange="updatePlayerName(${idx}, this.value)"
-                    aria-label="Nama Pemain ${idx + 1}"
-                    class="w-full font-extrabold text-sm text-[#2E234E] bg-slate-100 focus:bg-amber-50 border border-slate-300 focus:border-[#2E234E] rounded-lg px-2 py-1 outline-none"
-                  />
-                </div>
-                <div class="flex items-center justify-between mt-1">
-                  <span class="text-[11px] font-bold text-slate-500 truncate">${selectedAvatar.name}</span>
-                  <button type="button" data-custom-sfx="1" onclick="togglePlayerBot(${idx})" class="text-[10px] font-extrabold px-2 py-0.5 rounded-full border border-[#2E234E] ${p.isBot ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} cursor-pointer">
-                    ${p.isBot ? '🤖 CPU' : '🧑 Human'}
-                  </button>
-                </div>
-              </div>
+        const card = document.createElement('div');
+        card.className = 'rounded-2xl p-3 bg-white/95 border-2 border-[#2E234E] shadow-[0_4px_0_rgba(46,35,78,0.18)] flex flex-col gap-2.5';
+
+        card.innerHTML = `
+          <div class="flex items-center gap-2.5">
+            <div class="w-12 h-12 rounded-2xl border-[2.5px] border-[#2E234E] shrink-0 overflow-hidden shadow-inner" style="background:${selectedAvatar.bg}">
+              ${selectedAvatar.svg}
             </div>
 
-            <!-- 6 Avatar Quick-Pick Row -->
-            <div class="grid grid-cols-6 gap-1.5 pt-1 border-t border-slate-200">
-              ${AVATARS.map(av => {
-                const isSelected = av.id === p.avatarId;
-                const isTakenByOther = activePlayers.some(op => op.id !== p.id && op.avatarId === av.id);
-                return `
-                  <button
-                    type="button"
-                    data-custom-sfx="1"
-                    onclick="selectPlayerAvatar(${idx}, '${av.id}')"
-                    title="${av.name}"
-                    class="relative aspect-square rounded-xl border-2 transition-transform cursor-pointer overflow-hidden ${
-                      isSelected
-                        ? 'border-[#2E234E] ring-2 ring-amber-400 scale-105 shadow-sm'
-                        : isTakenByOther
-                        ? 'border-slate-300 opacity-50 hover:opacity-90'
-                        : 'border-slate-300 hover:border-[#2E234E] hover:scale-105'
-                    }"
-                  >
-                    ${av.svg}
+            <div class="flex-1 min-w-0">
+              <div class="flex items-center justify-between gap-1 mb-1">
+                <span class="text-[11px] font-black uppercase tracking-wider px-2 py-0.5 rounded-full text-white" style="background:${selectedAvatar.color}">
+                  P${i + 1}
+                </span>
+                ${i > 0 ? `
+                  <button type="button" data-custom-sfx="1" onclick="togglePlayerBot(${i})" class="text-[11px] font-extrabold px-2 py-0.5 rounded-full border border-[#2E234E]/30 ${player.isBot ? 'bg-indigo-100 text-indigo-800' : 'bg-emerald-100 text-emerald-800'} cursor-pointer hover:brightness-95">
+                    ${player.isBot ? '🤖 CPU Bot' : '🧑 Human'}
                   </button>
-                `;
-              }).join('')}
+                ` : `<span class="text-[11px] font-extrabold text-amber-700 bg-amber-100 px-2 py-0.5 rounded-full">👑 Host</span>`}
+              </div>
+              <input
+                type="text"
+                maxlength="14"
+                value="${player.name}"
+                onchange="updatePlayerName(${i}, this.value)"
+                placeholder="Nama Pemain ${i + 1}"
+                class="w-full font-extrabold text-sm text-[#2E234E] bg-slate-100 focus:bg-amber-50 border-2 border-slate-200 focus:border-[#2E234E] rounded-xl px-2.5 py-1 outline-none transition"
+              />
             </div>
           </div>
+
+          <div class="grid grid-cols-6 gap-1.5 pt-1 border-t border-slate-200/80">
+            ${AVATARS.map(av => {
+              const isSelected = av.id === player.avatarId;
+              const takenByOther = state.players.slice(0, state.playerCount).some((p, idx) => idx !== i && p.avatarId === av.id);
+              return `
+                <button
+                  type="button"
+                  data-custom-sfx="1"
+                  onclick="selectAvatar(${i}, '${av.id}')"
+                  title="${av.name}"
+                  class="relative aspect-square rounded-xl border-2 transition-transform cursor-pointer overflow-hidden ${
+                    isSelected
+                      ? 'border-[#2E234E] ring-2 ring-amber-400 scale-105 shadow-sm'
+                      : takenByOther
+                        ? 'border-slate-200 opacity-45 hover:opacity-80'
+                        : 'border-slate-300 hover:border-[#2E234E] hover:scale-105'
+                  }"
+                >
+                  ${av.svg}
+                </button>
+              `;
+            }).join('')}
+          </div>
         `;
-      }).join('');
+        container.appendChild(card);
+      }
     }
 
-    // --- 6. MODALS & SETTINGS ---
+    function updatePlayerName(index, val) {
+      const trimmed = val.trim();
+      state.players[index].name = trimmed || `Player ${index + 1}`;
+    }
+
+    function selectAvatar(playerIndex, avatarId) {
+      const avIdx = AVATARS.findIndex(a => a.id === avatarId);
+      SoundFX.avatarSelect(Math.max(0, avIdx));
+      const otherIdx = state.players.findIndex((p, idx) => idx !== playerIndex && p.avatarId === avatarId);
+      if (otherIdx !== -1) {
+        state.players[otherIdx].avatarId = state.players[playerIndex].avatarId;
+      }
+      state.players[playerIndex].avatarId = avatarId;
+      renderPlayerSlots();
+    }
+
+    function togglePlayerBot(playerIndex) {
+      state.players[playerIndex].isBot = !state.players[playerIndex].isBot;
+      SoundFX.toggleSwitch(!state.players[playerIndex].isBot);
+      renderPlayerSlots();
+    }
+
+    // --- 7. MODALS & SETTINGS ---
     function openModal(id) {
       document.getElementById(id).classList.remove('hidden');
       if (id === 'modalLeaderboard') renderLeaderboard();
-      syncSettingsUI();
+      if (id === 'modalSettings') syncSettingsUI();
     }
 
     function closeModal(id) {
@@ -1980,21 +2272,23 @@
 
     function toggleSound() {
       state.soundEnabled = !state.soundEnabled;
-      if (state.soundEnabled) SoundFX.toggleSwitch(true);
       document.getElementById('iconSoundOn').classList.toggle('hidden', !state.soundEnabled);
       document.getElementById('iconSoundOff').classList.toggle('hidden', state.soundEnabled);
       syncSettingsUI();
+      if (state.soundEnabled) SoundFX.toggleSwitch(true);
     }
 
     function setMasterVolume(val) {
-      state.masterVolume = Number(val) / 100;
-      document.getElementById('volumeValueLabel').textContent = `${val}%`;
-      if (state.masterVolume > 0 && !state.soundEnabled) {
+      const num = Math.max(0, Math.min(100, Number(val)));
+      state.masterVolume = num / 100;
+      const lbl = document.getElementById('settingVolumeLabel');
+      if (lbl) lbl.textContent = `${num}%`;
+      if (num > 0 && !state.soundEnabled) {
         state.soundEnabled = true;
         document.getElementById('iconSoundOn').classList.remove('hidden');
         document.getElementById('iconSoundOff').classList.add('hidden');
+        syncSettingsUI();
       }
-      syncSettingsUI();
     }
 
     function toggleExtraSix() {
@@ -2009,64 +2303,81 @@
       syncSettingsUI();
     }
 
-    function setBoardTheme(themeKey) {
-      SoundFX.toggleSwitch(true);
-      state.boardTheme = themeKey;
+    function setBoardTheme(theme) {
+      SoundFX.tabSwitch(theme === 'sky' ? 2 : theme === 'forest' ? 3 : 4);
+      state.boardTheme = theme;
       syncSettingsUI();
       if (!document.getElementById('gameView').classList.contains('hidden')) {
         renderBoard();
       }
     }
 
-    function renderLeaderboard() {
-      const listEl = document.getElementById('leaderboardList');
-      const entries = Object.entries(state.wins).sort((a, b) => b[1] - a[1]);
-      if (!entries.length) {
-        listEl.innerHTML = `<div class="text-center text-sm font-bold text-slate-500 py-6">Belum ada juara tercatat. Ayo mulai bermain!</div>`;
-        return;
-      }
-      listEl.innerHTML = entries.map(([name, count], idx) => `
-        <div class="flex items-center justify-between px-3.5 py-2.5 rounded-2xl border-2 border-[#2E234E]/20 ${idx === 0 ? 'bg-amber-100 border-[#2E234E]' : 'bg-slate-50'}">
-          <div class="flex items-center gap-2.5">
-            <span class="w-7 h-7 rounded-full flex items-center justify-center font-fredoka font-bold text-xs border-2 border-[#2E234E] ${idx === 0 ? 'bg-amber-400 text-[#2E234E]' : 'bg-white text-slate-700'}">
-              ${idx === 0 ? '👑' : idx + 1}
-            </span>
-            <span class="font-extrabold text-sm text-[#2E234E]">${name}</span>
-          </div>
-          <span class="text-xs font-black px-2.5 py-1 rounded-full bg-amber-300/80 text-[#2E234E] border border-[#2E234E]">
-            ${count} Win${count > 1 ? 's' : ''}
-          </span>
-        </div>
-      `).join('');
-    }
-
     function syncSettingsUI() {
       const sBtn = document.getElementById('settingSoundBtn');
-      if (sBtn) {
-        sBtn.textContent = state.soundEnabled ? 'ON' : 'OFF';
-        sBtn.className = `px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] cursor-pointer ${state.soundEnabled ? 'bg-emerald-400 text-[#2E234E]' : 'bg-slate-300 text-slate-600'}`;
+      const sKnob = document.getElementById('settingSoundKnob');
+      if (sBtn && sKnob) {
+        sBtn.className = `w-14 h-8 rounded-full ${state.soundEnabled ? 'bg-emerald-500' : 'bg-slate-300'} border-2 border-[#2E234E] p-0.5 transition-colors cursor-pointer relative`;
+        sKnob.className = `w-6 h-6 rounded-full bg-white border-2 border-[#2E234E] ${state.soundEnabled ? 'translate-x-6' : 'translate-x-0'} transition-transform`;
       }
+
+      const volSlider = document.getElementById('settingVolumeSlider');
+      const volLabel = document.getElementById('settingVolumeLabel');
+      if (volSlider && volLabel) {
+        const pct = Math.round(state.masterVolume * 100);
+        volSlider.value = pct;
+        volLabel.textContent = `${pct}%`;
+      }
+
       const eBtn = document.getElementById('settingExtraSixBtn');
-      if (eBtn) {
-        eBtn.textContent = state.extraTurnOnSix ? 'ON' : 'OFF';
-        eBtn.className = `px-4 py-1.5 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] cursor-pointer ${state.extraTurnOnSix ? 'bg-emerald-400 text-[#2E234E]' : 'bg-slate-300 text-slate-600'}`;
+      const eKnob = document.getElementById('settingExtraSixKnob');
+      if (eBtn && eKnob) {
+        eBtn.className = `w-14 h-8 rounded-full ${state.extraTurnOnSix ? 'bg-emerald-500' : 'bg-slate-300'} border-2 border-[#2E234E] p-0.5 transition-colors cursor-pointer relative`;
+        eKnob.className = `w-6 h-6 rounded-full bg-white border-2 border-[#2E234E] ${state.extraTurnOnSix ? 'translate-x-6' : 'translate-x-0'} transition-transform`;
       }
-      ['sky', 'forest', 'sunset'].forEach(t => {
-        const el = document.getElementById(`theme-${t}`);
-        if (el) {
-          el.className = `theme-btn py-2 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer ${
-            state.boardTheme === t ? 'bg-amber-300 text-[#2E234E] shadow-[0_2px_0_#2E234E]' : 'bg-white text-slate-600'
-          }`;
-        }
-      });
+
       ['normal', 'fast'].forEach(sp => {
         const el = document.getElementById(`speed-${sp}`);
-        if (el) {
-          el.className = `py-1.5 px-2 rounded-xl border-2 border-[#2E234E] text-xs font-extrabold cursor-pointer ${
-            state.animSpeed === sp ? 'bg-amber-300 text-[#2E234E] shadow-[0_2px_0_#2E234E]' : 'bg-white text-slate-600'
-          }`;
-        }
+        if (!el) return;
+        el.className = sp === state.animSpeed
+          ? 'py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-[#2E234E] bg-amber-300 text-[#2E234E] cursor-pointer'
+          : 'py-2 rounded-xl font-extrabold text-xs sm:text-sm border-2 border-slate-300 bg-white text-slate-600 cursor-pointer';
       });
+
+      ['sky', 'forest', 'sunset'].forEach(th => {
+        const el = document.getElementById(`theme-${th}`);
+        if (!el) return;
+        el.className = th === state.boardTheme
+          ? 'py-2 px-1 rounded-xl font-extrabold text-xs border-2 border-[#2E234E] bg-amber-300 text-[#2E234E] cursor-pointer'
+          : 'py-2 px-1 rounded-xl font-extrabold text-xs border-2 border-slate-300 bg-white text-slate-600 cursor-pointer';
+      });
+    }
+
+    function renderLeaderboard() {
+      const list = document.getElementById('leaderboardList');
+      if (!list) return;
+      const entries = Object.entries(state.wins)
+        .sort((a, b) => b[1] - a[1])
+        .slice(0, 6);
+
+      if (entries.length === 0) {
+        list.innerHTML = `<p class="text-center text-sm font-bold text-slate-500 py-6">Belum ada catatan kemenangan. Ayo main sekarang!</p>`;
+        return;
+      }
+
+      list.innerHTML = entries.map(([name, count], idx) => {
+        const medal = idx === 0 ? '🥇' : idx === 1 ? '🥈' : idx === 2 ? '🥉' : `#${idx + 1}`;
+        return `
+          <div class="flex items-center justify-between p-3 rounded-2xl bg-white border-2 border-[#2E234E]/20">
+            <div class="flex items-center gap-3">
+              <span class="font-fredoka text-lg font-bold w-8 text-center">${medal}</span>
+              <span class="font-extrabold text-sm sm:text-base text-[#2E234E]">${name}</span>
+            </div>
+            <span class="px-3 py-1 rounded-full bg-amber-200 border border-[#2E234E] font-fredoka text-xs sm:text-sm font-bold text-[#2E234E]">
+              ${count} Wins
+            </span>
+          </div>
+        `;
+      }).join('');
     }
 
     function toggleFullscreen() {
@@ -2077,121 +2388,185 @@
       }
     }
 
-    // --- 7. BOARD COORDINATES & SVG RENDERING ---
-    function tileToCoords(tile) {
-      const idx = tile - 1;
-      const rowFromBottom = Math.floor(idx / 10);
-      const colInRow = idx % 10;
-      const col = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
-      const rowFromTop = 9 - rowFromBottom;
-      return {
-        x: col * 100 + 50,
-        y: rowFromTop * 100 + 50,
-        col,
-        rowFromTop
-      };
+    // --- 8. GAME BOARD INITIALIZATION & RENDERING ---
+    function startGame() {
+      SoundFX.playStart();
+      state.currentTurn = 0;
+      state.isAnimating = false;
+      state.gameOver = false;
+      for (let i = 0; i < state.playerCount; i++) {
+        state.players[i].pos = 1;
+      }
+
+      document.getElementById('btnLeaveMatchText').textContent = 'Lobby';
+      document.getElementById('onlineRoomGameBadge').classList.add('hidden');
+      document.getElementById('onlineQuickEmotesBar').classList.add('hidden');
+      document.getElementById('btnPlayAgain').classList.remove('hidden');
+
+      document.getElementById('lobbyView').classList.add('hidden');
+      document.getElementById('gameView').classList.remove('hidden');
+      closeModal('modalVictory');
+
+      renderBoard();
+      renderTokens();
+      updateGameHUD();
+      setStatusMessage(`Giliran ${state.players[0].name}! Kocok dadu untuk mulai.`);
+
+      if (state.players[0].isBot) {
+        setTimeout(() => executeRoll(), 700);
+      }
+    }
+
+    async function backToLobby() {
+      closeModal('modalVictory');
+      if (state.lobbyMode === 'online' && state.online.roomCode) {
+        await leaveOnlineRoom();
+        return;
+      }
+      document.getElementById('gameView').classList.add('hidden');
+      document.getElementById('lobbyView').classList.remove('hidden');
+    }
+
+    function restartMatch() {
+      if (state.lobbyMode === 'online') {
+        backToLobby();
+        return;
+      }
+      startGame();
     }
 
     function renderBoard() {
       const grid = document.getElementById('boardGrid');
       const theme = BOARD_THEMES[state.boardTheme];
       document.getElementById('boardThemeBadge').textContent = theme.label;
+      grid.innerHTML = '';
 
-      let cellsHtml = '';
-      for (let r = 0; r < 10; r++) {
-        const rowFromBottom = 9 - r;
-        for (let c = 0; c < 10; c++) {
-          const colInRow = rowFromBottom % 2 === 0 ? c : 9 - c;
-          const tileNum = rowFromBottom * 10 + colInRow + 1;
-          const isLadderBase = Boolean(LADDERS[tileNum]);
+      for (let row = 9; row >= 0; row--) {
+        const isLeftToRight = row % 2 === 0;
+        for (let col = 0; col < 10; col++) {
+          const actualCol = isLeftToRight ? col : 9 - col;
+          const tileNum = row * 10 + actualCol + 1;
+
+          const isLadderStart = Boolean(LADDERS[tileNum]);
           const isSnakeHead = Boolean(SNAKES[tileNum]);
-          const isFinish = tileNum === 100;
+          const isGoal = tileNum === 100;
           const isStart = tileNum === 1;
 
-          let bg = (r + c) % 2 === 0 ? theme.even : theme.odd;
-          if (isFinish || isStart) bg = '#FDE68A';
-          else if (isLadderBase) bg = '#D1FAE5';
+          let bg = (row + col) % 2 === 0 ? theme.even : theme.odd;
+          if (isGoal) bg = '#FDE047';
+          else if (isStart) bg = '#BBF7D0';
+          else if (isLadderStart) bg = '#D1FAE5';
           else if (isSnakeHead) bg = '#FFE4E6';
 
-          cellsHtml += `
-            <div style="background:${bg}; border-color:${theme.border};" class="relative border flex flex-col justify-between p-0.5 sm:p-1 select-none">
-              <span class="text-[9px] sm:text-xs font-black leading-none ${isFinish ? 'text-amber-700' : 'text-[#2E234E]/75'}">
-                ${isFinish ? '👑100' : isStart ? '🚩1' : tileNum}
-              </span>
-              ${isLadderBase ? `<span class="self-end text-[8px] sm:text-[10px] font-extrabold text-emerald-700">▲${LADDERS[tileNum]}</span>` : ''}
-              ${isSnakeHead ? `<span class="self-end text-[8px] sm:text-[10px] font-extrabold text-rose-600">▼${SNAKES[tileNum]}</span>` : ''}
-            </div>
+          const cell = document.createElement('div');
+          cell.className = 'relative flex flex-col justify-between p-1 border-[0.5px] select-none';
+          cell.style.backgroundColor = bg;
+          cell.style.borderColor = theme.border;
+
+          cell.innerHTML = `
+            <span class="font-fredoka text-[10px] sm:text-xs font-bold leading-none ${isGoal ? 'text-amber-900' : 'text-[#2E234E]/75'}">
+              ${tileNum}
+            </span>
+            <span class="self-end text-[10px] sm:text-xs leading-none">
+              ${isGoal ? '👑' : isStart ? '🚩' : isLadderStart ? '🪜' : isSnakeHead ? '🐍' : ''}
+            </span>
           `;
+          grid.appendChild(cell);
         }
       }
-      grid.innerHTML = cellsHtml;
-      renderBoardOverlay();
-      renderTokens();
+
+      drawSnakesAndLadders();
     }
 
-    function renderBoardOverlay() {
+    function getTileCoords(tileNum) {
+      const zeroIdx = tileNum - 1;
+      const rowFromBottom = Math.floor(zeroIdx / 10);
+      const colInRow = zeroIdx % 10;
+      const colFromLeft = rowFromBottom % 2 === 0 ? colInRow : 9 - colInRow;
+      const rowFromTop = 9 - rowFromBottom;
+      return {
+        x: colFromLeft * 100 + 50,
+        y: rowFromTop * 100 + 50,
+        xPct: colFromLeft * 10 + 5,
+        yPct: rowFromTop * 10 + 5
+      };
+    }
+
+    function drawSnakesAndLadders() {
       const svg = document.getElementById('boardSvgOverlay');
       let markup = '';
 
-      // Draw Wooden Ladders
-      Object.entries(LADDERS).forEach(([startStr, end]) => {
-        const start = Number(startStr);
-        const p1 = tileToCoords(start);
-        const p2 = tileToCoords(end);
-        const dx = p2.x - p1.x;
-        const dy = p2.y - p1.y;
+      // 1. Draw Ladders
+      Object.entries(LADDERS).forEach(([fromStr, toNum]) => {
+        const start = getTileCoords(Number(fromStr));
+        const end = getTileCoords(toNum);
+        const dx = end.x - start.x;
+        const dy = end.y - start.y;
         const len = Math.hypot(dx, dy);
-        const nx = (-dy / len) * 14;
-        const ny = (dx / len) * 14;
+        const ux = dx / len;
+        const uy = dy / len;
+        const px = -uy * 16;
+        const py = ux * 16;
 
-        // Rails
-        markup += `
-          <line x1="${p1.x + nx}" y1="${p1.y + ny}" x2="${p2.x + nx}" y2="${p2.y + ny}" stroke="#2E234E" stroke-width="11" stroke-linecap="round" />
-          <line x1="${p1.x + nx}" y1="${p1.y + ny}" x2="${p2.x + nx}" y2="${p2.y + ny}" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
-          <line x1="${p1.x - nx}" y1="${p1.y - ny}" x2="${p2.x - nx}" y2="${p2.y - ny}" stroke="#2E234E" stroke-width="11" stroke-linecap="round" />
-          <line x1="${p1.x - nx}" y1="${p1.y - ny}" x2="${p2.x - nx}" y2="${p2.y - ny}" stroke="#D97706" stroke-width="6" stroke-linecap="round" />
-        `;
+        const r1x1 = start.x + px, r1y1 = start.y + py;
+        const r1x2 = end.x + px, r1y2 = end.y + py;
+        const r2x1 = start.x - px, r2y1 = start.y - py;
+        const r2x2 = end.x - px, r2y2 = end.y - py;
 
-        // Rungs
-        const steps = Math.max(3, Math.floor(len / 42));
-        for (let i = 1; i < steps; i++) {
-          const t = i / steps;
-          const rx = p1.x + dx * t;
-          const ry = p1.y + dy * t;
-          markup += `
-            <line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#2E234E" stroke-width="9" stroke-linecap="round" />
-            <line x1="${rx + nx}" y1="${ry + ny}" x2="${rx - nx}" y2="${ry - ny}" stroke="#FBBF24" stroke-width="4.5" stroke-linecap="round" />
-          `;
+        const steps = Math.max(4, Math.floor(len / 42));
+        let rungs = '';
+        for (let s = 1; s < steps; s++) {
+          const t = s / steps;
+          const rx1 = r1x1 + (r1x2 - r1x1) * t;
+          const ry1 = r1y1 + (r1y2 - r1y1) * t;
+          const rx2 = r2x1 + (r2x2 - r2x1) * t;
+          const ry2 = r2y1 + (r2y2 - r2y1) * t;
+          rungs += `<line x1="${rx1}" y1="${ry1}" x2="${rx2}" y2="${ry2}" stroke="#2E234E" stroke-width="11" stroke-linecap="round"/>
+                    <line x1="${rx1}" y1="${ry1}" x2="${rx2}" y2="${ry2}" stroke="#FBBF24" stroke-width="6" stroke-linecap="round"/>`;
         }
+
+        markup += `
+          <g opacity="0.93">
+            ${rungs}
+            <line x1="${r1x1}" y1="${r1y1}" x2="${r1x2}" y2="${r1y2}" stroke="#2E234E" stroke-width="12" stroke-linecap="round"/>
+            <line x1="${r1x1}" y1="${r1y1}" x2="${r1x2}" y2="${r1y2}" stroke="#D97706" stroke-width="6.5" stroke-linecap="round"/>
+            <line x1="${r2x1}" y1="${r2y1}" x2="${r2x2}" y2="${r2y2}" stroke="#2E234E" stroke-width="12" stroke-linecap="round"/>
+            <line x1="${r2x1}" y1="${r2y1}" x2="${r2x2}" y2="${r2y2}" stroke="#D97706" stroke-width="6.5" stroke-linecap="round"/>
+          </g>
+        `;
       });
 
-      // Draw Colorful Curved Snakes
-      const snakeColors = ['#EF4444', '#8B5CF6', '#EC4899', '#10B981', '#F97316'];
-      Object.entries(SNAKES).forEach(([headStr, tail], idx) => {
-        const head = Number(headStr);
-        const p1 = tileToCoords(head);
-        const p2 = tileToCoords(tail);
-        const midX = (p1.x + p2.x) / 2;
-        const midY = (p1.y + p2.y) / 2;
-        const perpX = -(p2.y - p1.y) * 0.25;
-        const perpY = (p2.x - p1.x) * 0.25;
-        const c1x = (p1.x + midX) / 2 + perpX;
-        const c1y = (p1.y + midY) / 2 + perpY;
-        const c2x = (midX + p2.x) / 2 - perpX;
-        const c2y = (midY + p2.y) / 2 - perpY;
-        const col = snakeColors[idx % snakeColors.length];
+      // 2. Draw Friendly Curved Snakes
+      const snakeColors = ['#EF4444', '#8B5CF6', '#EC4899', '#F97316', '#10B981'];
+      Object.entries(SNAKES).forEach(([headStr, tailNum], idx) => {
+        const head = getTileCoords(Number(headStr));
+        const tail = getTileCoords(tailNum);
+        const bodyColor = snakeColors[idx % snakeColors.length];
 
-        const d = `M ${p1.x} ${p1.y} Q ${c1x} ${c1y}, ${midX} ${midY} Q ${c2x} ${c2y}, ${p2.x} ${p2.y}`;
+        const midX = (head.x + tail.x) / 2;
+        const midY = (head.y + tail.y) / 2;
+        const perpX = -(tail.y - head.y) * 0.28;
+        const perpY = (tail.x - head.x) * 0.28;
+
+        const c1x = (head.x + midX) / 2 + perpX;
+        const c1y = (head.y + midY) / 2 + perpY;
+        const c2x = (midX + tail.x) / 2 - perpX;
+        const c2y = (midY + tail.y) / 2 - perpY;
+
+        const pathD = `M ${head.x} ${head.y} Q ${c1x} ${c1y}, ${midX} ${midY} T ${tail.x} ${tail.y}`;
+
         markup += `
-          <path d="${d}" fill="none" stroke="#2E234E" stroke-width="17" stroke-linecap="round" opacity="0.88" />
-          <path d="${d}" fill="none" stroke="${col}" stroke-width="11" stroke-linecap="round" />
-          <path d="${d}" fill="none" stroke="#FFFFFF" stroke-width="3" stroke-dasharray="8 12" stroke-linecap="round" opacity="0.65" />
-          <!-- Cute Snake Head -->
-          <circle cx="${p1.x}" cy="${p1.y}" r="14" fill="${col}" stroke="#2E234E" stroke-width="3.5" />
-          <circle cx="${p1.x - 4}" cy="${p1.y - 3}" r="2.5" fill="#FFFFFF" />
-          <circle cx="${p1.x + 4}" cy="${p1.y - 3}" r="2.5" fill="#FFFFFF" />
-          <circle cx="${p1.x - 4}" cy="${p1.y - 3}" r="1.2" fill="#2E234E" />
-          <circle cx="${p1.x + 4}" cy="${p1.y - 3}" r="1.2" fill="#2E234E" />
+          <g opacity="0.92">
+            <path d="${pathD}" fill="none" stroke="#2E234E" stroke-width="22" stroke-linecap="round" />
+            <path d="${pathD}" fill="none" stroke="${bodyColor}" stroke-width="14" stroke-linecap="round" />
+            <path d="${pathD}" fill="none" stroke="#FEF08A" stroke-width="5" stroke-dasharray="10 18" stroke-linecap="round" />
+            <circle cx="${head.x}" cy="${head.y}" r="18" fill="${bodyColor}" stroke="#2E234E" stroke-width="3.5" />
+            <circle cx="${head.x - 6}" cy="${head.y - 4}" r="4.5" fill="#FFFFFF" />
+            <circle cx="${head.x + 6}" cy="${head.y - 4}" r="4.5" fill="#FFFFFF" />
+            <circle cx="${head.x - 6}" cy="${head.y - 4}" r="2.2" fill="#2E234E" />
+            <circle cx="${head.x + 6}" cy="${head.y - 4}" r="2.2" fill="#2E234E" />
+            <path d="M ${head.x} ${head.y + 15} L ${head.x - 4} ${head.y + 25} M ${head.x} ${head.y + 15} L ${head.x + 4} ${head.y + 25}" stroke="#DC2626" stroke-width="2.5" stroke-linecap="round" />
+          </g>
         `;
       });
 
@@ -2200,436 +2575,345 @@
 
     function renderTokens() {
       const layer = document.getElementById('tokensLayer');
-      const activePlayers = state.players.slice(0, state.playerCount);
+      layer.innerHTML = '';
 
-      // Group players on same tile so they offset slightly and don't completely overlap
-      const offsets = [
-        { dx: -1.6, dy: -1.6 },
-        { dx: 1.6, dy: -1.6 },
-        { dx: -1.6, dy: 1.6 },
-        { dx: 1.6, dy: 1.6 }
-      ];
+      for (let i = 0; i < state.playerCount; i++) {
+        const player = state.players[i];
+        const avatar = AVATARS.find(a => a.id === player.avatarId) || AVATARS[i];
+        const token = document.createElement('div');
+        token.id = `token-p${i}`;
+        token.className = 'token-wrapper absolute w-[8.2%] h-[8.2%] -translate-x-1/2 -translate-y-1/2 rounded-full border-[2.5px] border-[#2E234E] shadow-md overflow-hidden bg-white';
+        token.style.zIndex = 20 + i;
+        token.innerHTML = avatar.svg;
+        layer.appendChild(token);
+      }
 
-      layer.innerHTML = activePlayers.map((p, i) => {
-        const coords = tileToCoords(p.pos);
-        const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
-        const sameTileCount = activePlayers.filter(op => op.pos === p.pos).length;
-        const off = sameTileCount > 1 ? offsets[i] : { dx: 0, dy: 0 };
-        const leftPct = coords.x / 10 + off.dx;
-        const topPct = coords.y / 10 + off.dy;
-        const isCurrent = i === state.currentTurn;
-
-        return `
-          <div
-            style="left: ${leftPct}%; top: ${topPct}%; border-color: #2E234E; background: ${av.bg};"
-            class="token-wrapper absolute -translate-x-1/2 -translate-y-1/2 w-7 h-7 sm:w-9 sm:h-9 rounded-full border-[2.5px] shadow-md overflow-hidden ${isCurrent ? 'ring-2 ring-amber-400 scale-110 z-30' : 'z-20'}"
-          >
-            ${av.svg}
-          </div>
-        `;
-      }).join('');
+      updateTokensPosition();
     }
 
-    // --- 8. DICE & TURN GAMEPLAY FLOW ---
-    function drawDiceFace(val) {
+    function updateTokensPosition() {
+      const offsets = [
+        { dx: -1.4, dy: -1.4 },
+        { dx: 1.4, dy: -1.4 },
+        { dx: -1.4, dy: 1.4 },
+        { dx: 1.4, dy: 1.4 }
+      ];
+
+      for (let i = 0; i < state.playerCount; i++) {
+        const player = state.players[i];
+        const token = document.getElementById(`token-p${i}`);
+        if (!token) continue;
+        const coords = getTileCoords(player.pos);
+        const sameTilePlayers = state.players
+          .slice(0, state.playerCount)
+          .filter(p => p.pos === player.pos);
+
+        const off = sameTilePlayers.length > 1 ? offsets[i] : { dx: 0, dy: 0 };
+        token.style.left = `${coords.xPct + off.dx}%`;
+        token.style.top = `${coords.yPct + off.dy}%`;
+      }
+    }
+
+    function updateGameHUD() {
+      const activePlayer = state.players[state.currentTurn];
+      if (!activePlayer) return;
+      const avatar = AVATARS.find(a => a.id === activePlayer.avatarId) || AVATARS[state.currentTurn];
+
+      document.getElementById('turnAvatarBox').innerHTML = avatar.svg;
+      document.getElementById('turnAvatarBox').style.background = avatar.bg;
+      document.getElementById('turnPlayerName').textContent = activePlayer.name;
+      document.getElementById('turnPlayerPos').textContent = `Petak: ${activePlayer.pos} / 100`;
+
+      const rollBtn = document.getElementById('btnRollDice');
+      const rollSub = document.getElementById('rollSubLabel');
+
+      let canControl = !state.isAnimating && !state.gameOver && !activePlayer.isBot;
+      if (state.lobbyMode === 'online' && window.OnlineService) {
+        canControl = canControl && activePlayer.uid === window.OnlineService.uid;
+      }
+
+      rollBtn.disabled = !canControl;
+      if (state.isAnimating) {
+        rollBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        rollSub.textContent = 'Sedang bergerak...';
+      } else if (state.lobbyMode === 'online' && window.OnlineService && activePlayer.uid !== window.OnlineService.uid) {
+        rollBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        rollSub.textContent = `⏳ Giliran ${activePlayer.name}`;
+      } else if (activePlayer.isBot) {
+        rollBtn.classList.add('opacity-60', 'cursor-not-allowed');
+        rollSub.textContent = 'Giliran CPU Bot...';
+      } else {
+        rollBtn.classList.remove('opacity-60', 'cursor-not-allowed');
+        rollSub.textContent = state.lobbyMode === 'online' ? 'Giliranmu! Klik dadu' : 'Klik untuk jalan';
+      }
+
+      const list = document.getElementById('gamePlayersList');
+      list.innerHTML = '';
+      for (let i = 0; i < state.playerCount; i++) {
+        const p = state.players[i];
+        const av = AVATARS.find(a => a.id === p.avatarId) || AVATARS[i];
+        const isCurrent = i === state.currentTurn;
+        const isMeOnline = state.lobbyMode === 'online' && window.OnlineService && p.uid === window.OnlineService.uid;
+
+        const row = document.createElement('div');
+        row.className = `flex items-center justify-between px-3 py-2 rounded-xl border-2 transition ${
+          isCurrent ? 'bg-amber-100/90 border-[#2E234E] shadow-sm' : 'bg-white/80 border-slate-200'
+        }`;
+        row.innerHTML = `
+          <div class="flex items-center gap-2 min-w-0">
+            <div class="w-7 h-7 rounded-lg border border-[#2E234E] overflow-hidden shrink-0" style="background:${av.bg}">${av.svg}</div>
+            <span class="font-extrabold text-xs sm:text-sm text-[#2E234E] truncate">${p.name}</span>
+            ${isMeOnline ? '<span class="text-[10px] font-black px-1.5 py-0.2 rounded bg-sky-200 text-sky-900">KAMU</span>' : ''}
+            ${p.isBot ? '<span class="text-[10px] font-bold px-1.5 py-0.2 rounded bg-indigo-100 text-indigo-700">BOT</span>' : ''}
+          </div>
+          <span class="font-fredoka text-xs sm:text-sm font-bold px-2.5 py-0.5 rounded-full bg-white border border-[#2E234E]/30 text-[#2E234E]">
+            #${p.pos}
+          </span>
+        `;
+        list.appendChild(row);
+      }
+    }
+
+    function setStatusMessage(msg) {
+      document.getElementById('gameStatusMsg').textContent = msg;
+    }
+
+    // --- 9. DICE & TURN EXECUTION ENGINE (LOCAL + ONLINE SYNC) ---
+    function renderDiceFace(val) {
       const pips = {
         1: [[50, 50]],
         2: [[28, 28], [72, 72]],
         3: [[26, 26], [50, 50], [74, 74]],
         4: [[28, 28], [72, 28], [28, 72], [72, 72]],
-        5: [[26, 26], [74, 26], [50, 50], [26, 74], [74, 74]],
+        5: [[28, 28], [72, 28], [50, 50], [28, 72], [72, 72]],
         6: [[28, 24], [72, 24], [28, 50], [72, 50], [28, 76], [72, 76]]
       };
-      const svg = document.getElementById('diceSvg');
-      svg.innerHTML = pips[val].map(([cx, cy]) => `
-        <circle cx="${cx}" cy="${cy}" r="10.5" fill="${val === 1 || val === 6 ? '#E53935' : '#2E234E'}" />
-      `).join('');
-    }
-
-    function updateGameHUD() {
-      const activePlayers = state.players.slice(0, state.playerCount);
-      const curr = activePlayers[state.currentTurn] || activePlayers[0];
-      const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
-      const isOnline = state.lobbyMode === 'online' && Boolean(state.online.roomCode);
-
-      document.getElementById('turnAvatarBox').innerHTML = av.svg;
-      document.getElementById('turnPlayerName').textContent = `${curr.name} ${curr.isBot ? '(CPU)' : ''}`;
-      document.getElementById('turnPlayerPos').textContent = `Petak: ${curr.pos} / 100`;
-
-      // Toggle Online-specific HUD controls
-      const roomBadge = document.getElementById('onlineRoomGameBadge');
-      const emoteBar = document.getElementById('quickEmoteBar');
-      const leaveText = document.getElementById('btnLeaveMatchText');
-      if (isOnline) {
-        roomBadge.classList.remove('hidden');
-        roomBadge.textContent = `ROOM: ${state.online.roomCode}`;
-        emoteBar.classList.remove('hidden');
-        leaveText.textContent = 'Keluar';
-      } else {
-        roomBadge.classList.add('hidden');
-        emoteBar.classList.add('hidden');
-        leaveText.textContent = 'Lobby';
-      }
-
-      const rollBtn = document.getElementById('btnRollDice');
-      const isMyOnlineTurn = !isOnline || (window.OnlineService && curr.uid === window.OnlineService.uid);
-
-      if (state.isAnimating || curr.isBot || state.gameOver || !isMyOnlineTurn) {
-        rollBtn.disabled = true;
-        rollBtn.classList.add('opacity-70', 'cursor-not-allowed');
-        if (curr.isBot) {
-          document.getElementById('rollSubLabel').textContent = 'Giliran CPU...';
-        } else if (!isMyOnlineTurn) {
-          document.getElementById('rollSubLabel').textContent = `Menunggu ${curr.name}...`;
-        } else {
-          document.getElementById('rollSubLabel').textContent = 'Sedang bergerak...';
-        }
-      } else {
-        rollBtn.disabled = false;
-        rollBtn.classList.remove('opacity-70', 'cursor-not-allowed');
-        document.getElementById('rollSubLabel').textContent = 'Giliranmu! Klik';
-      }
-
-      document.getElementById('standingsList').innerHTML = activePlayers.map((p, idx) => {
-        const pav = AVATARS.find(a => a.id === p.avatarId) || AVATARS[0];
-        const active = idx === state.currentTurn;
-        const isMe = isOnline && window.OnlineService && p.uid === window.OnlineService.uid;
-        return `
-          <div class="flex items-center justify-between px-2.5 py-1.5 rounded-xl border-2 ${active ? 'bg-amber-100 border-[#2E234E]' : 'bg-white/80 border-slate-200'}">
-            <div class="flex items-center gap-2 min-w-0">
-              <div class="w-6 h-6 rounded-lg border border-[#2E234E] overflow-hidden shrink-0">${pav.svg}</div>
-              <span class="text-xs font-extrabold text-[#2E234E] truncate">${p.name}${isMe ? ' (Kamu)' : ''}</span>
-            </div>
-            <span class="text-xs font-black px-2 py-0.5 rounded-md bg-[#2E234E]/10 text-[#2E234E]">#${p.pos}</span>
-          </div>
-        `;
-      }).join('');
-    }
-
-    function startGame() {
-      SoundFX.playStart();
-      state.lobbyMode = 'local';
-      state.players.forEach(p => { p.pos = 1; });
-      state.currentTurn = 0;
-      state.isAnimating = false;
-      state.gameOver = false;
-
-      document.getElementById('lobbyView').classList.add('hidden');
-      document.getElementById('gameView').classList.remove('hidden');
-      document.getElementById('gameStatusMsg').textContent = `Giliran ${state.players[0].name}! Kocok dadu untuk memulai.`;
-
-      drawDiceFace(6);
-      renderBoard();
-      updateGameHUD();
-      checkBotTurn();
-    }
-
-    async function backToLobby() {
-      closeModal('modalVictory');
-      state.isAnimating = false;
-      state.gameOver = true;
-      document.getElementById('gameView').classList.add('hidden');
-      document.getElementById('lobbyView').classList.remove('hidden');
-
-      if (state.lobbyMode === 'online' && state.online.roomCode) {
-        await leaveOnlineRoom();
-      }
-    }
-
-    async function restartMatch() {
-      closeModal('modalVictory');
-      if (state.lobbyMode === 'online' && state.online.roomCode) {
-        await startOnlineMatch();
-      } else {
-        startGame();
-      }
+      const color = val === 1 || val === 6 ? '#E53935' : '#2E234E';
+      const dots = (pips[val] || pips[1])
+        .map(([cx, cy]) => `<circle cx="${cx}" cy="${cy}" r="9.5" fill="${color}" />`)
+        .join('');
+      document.getElementById('diceSvg').innerHTML = dots;
     }
 
     function handleRollClick() {
-      const curr = state.players[state.currentTurn];
-      if (state.isAnimating || state.gameOver || curr.isBot) return;
+      if (state.isAnimating || state.gameOver) return;
+      const activePlayer = state.players[state.currentTurn];
+      if (!activePlayer || activePlayer.isBot) return;
 
-      if (state.lobbyMode === 'online' && state.online.roomCode) {
-        if (!window.OnlineService || curr.uid !== window.OnlineService.uid) return;
-        executeOnlineRoll();
-      } else {
-        executeTurn();
+      if (state.lobbyMode === 'online') {
+        if (window.OnlineService && activePlayer.uid === window.OnlineService.uid) {
+          executeOnlineRoll();
+        }
+        return;
       }
+
+      executeRoll();
     }
 
     async function executeOnlineRoll() {
       const room = state.online.roomData;
-      if (!room || state.isAnimating) return;
+      if (!room || state.isAnimating || !window.OnlineService) return;
 
       state.isAnimating = true;
       updateGameHUD();
-
-      const turnIdx = room.currentTurn;
-      const actor = room.players[turnIdx];
-      const startPos = actor.pos;
-      const roll = Math.floor(Math.random() * 6) + 1;
-
-      // Compute final landing square
-      let pos = startPos;
-      let dir = 1;
-      for (let s = 0; s < roll; s++) {
-        if (pos === 100) dir = -1;
-        pos += dir;
-      }
-      const afterWalkPos = pos;
-      let specialType = null;
-      if (LADDERS[pos]) {
-        pos = LADDERS[pos];
-        specialType = 'ladder';
-      } else if (SNAKES[pos]) {
-        pos = SNAKES[pos];
-        specialType = 'snake';
-      }
-
-      const won = pos === 100;
-      const bonusTurn = !won && roll === 6 && room.extraTurnOnSix;
-      const nextTurn = bonusTurn ? turnIdx : (turnIdx + 1) % room.players.length;
-
-      const updatedPlayers = room.players.map((p, idx) =>
-        idx === turnIdx ? { ...p, pos } : p
-      );
-
-      const actionPayload = {
-        id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-        playerIdx: turnIdx,
-        playerName: actor.name,
-        roll,
-        fromPos: startPos,
-        afterWalkPos,
-        finalPos: pos,
-        specialType,
-        bonusTurn,
-        won
-      };
-
-      await window.OnlineService.updateRoom(room.code, {
-        players: updatedPlayers,
-        currentTurn: nextTurn,
-        status: won ? 'finished' : 'playing',
-        lastAction: actionPayload
-      });
+      await window.OnlineService.requestRoll();
     }
 
     async function animateOnlineTurn(action, roomData) {
       state.isAnimating = true;
-      state.currentTurn = action.playerIdx;
       updateGameHUD();
 
-      const stepDelay = state.animSpeed === 'fast' ? 120 : 220;
-      const diceBox = document.getElementById('diceBox');
-      diceBox.classList.add('animate-dice-roll');
-
-      for (let i = 0; i < 6; i++) {
-        drawDiceFace(Math.floor(Math.random() * 6) + 1);
-        SoundFX.diceTick(i);
-        await sleep(60);
-      }
-
-      drawDiceFace(action.roll);
-      SoundFX.diceResult(action.roll);
-      diceBox.classList.remove('animate-dice-roll');
-
-      const statusEl = document.getElementById('gameStatusMsg');
-      statusEl.textContent = `${action.playerName} mendapat dadu angka ${action.roll}!`;
-
-      // Temporarily rewind animated player to fromPos so steps animate smoothly on all devices
-      const animPlayer = state.players[action.playerIdx];
-      if (animPlayer) {
-        animPlayer.pos = action.fromPos;
-        renderTokens();
-
-        let dir = 1;
-        for (let s = 0; s < action.roll; s++) {
-          if (animPlayer.pos === 100) dir = -1;
-          animPlayer.pos += dir;
-          SoundFX.tokenHop(animPlayer.pos);
-          renderTokens();
-          updateGameHUD();
-          await sleep(stepDelay);
-        }
-
-        if (action.specialType === 'ladder') {
-          statusEl.textContent = `🪜 Hebat! ${action.playerName} menaiki tangga ke petak ${action.finalPos}!`;
-          SoundFX.ladderClimb();
-          await sleep(300);
-          animPlayer.pos = action.finalPos;
-          renderTokens();
-          updateGameHUD();
-          await sleep(320);
-        } else if (action.specialType === 'snake') {
-          statusEl.textContent = `🐍 Ups! ${action.playerName} tergelincir ular turun ke petak ${action.finalPos}!`;
-          SoundFX.snakeSlide();
-          await sleep(300);
-          animPlayer.pos = action.finalPos;
-          renderTokens();
-          updateGameHUD();
-          await sleep(320);
-        }
-      }
-
-      if (action.won) {
-        state.gameOver = true;
+      const actorIdx = action.playerIdx;
+      const player = state.players[actorIdx];
+      if (!player) {
         state.isAnimating = false;
-        SoundFX.victoryFanfare();
-        state.wins[action.playerName] = (state.wins[action.playerName] || 0) + 1;
-        localStorage.setItem('snl_fantasy_wins', JSON.stringify(state.wins));
-        const av = AVATARS.find(a => a.id === (animPlayer ? animPlayer.avatarId : 'adventurer')) || AVATARS[0];
-        document.getElementById('winnerAvatarShowcase').innerHTML = av.svg;
-        document.getElementById('winnerNameText').textContent = action.playerName;
-
-        const isHost = window.OnlineService && roomData.hostUid === window.OnlineService.uid;
-        const rematchBtn = document.getElementById('btnVictoryRematch');
-        if (rematchBtn) {
-          rematchBtn.classList.toggle('hidden', !isHost);
-        }
-        openModal('modalVictory');
         return;
       }
 
-      // Sync exact authoritative state from Firestore
-      state.players = roomData.players.map((p, idx) => ({
-        id: idx,
-        uid: p.uid,
-        name: p.name,
-        avatarId: p.avatarId,
-        isBot: false,
-        pos: p.pos
-      }));
-      state.currentTurn = roomData.currentTurn;
-      const nextP = state.players[state.currentTurn];
-      statusEl.textContent = action.bonusTurn
-        ? `🎲 Angka 6! ${action.playerName} mendapat bonus lempar dadu lagi!`
-        : `Giliran ${nextP ? nextP.name : 'Pemain berikutnya'}!`;
+      const diceBox = document.getElementById('diceBox');
+      diceBox.classList.add('animate-dice-roll');
 
+      const spinTicks = state.animSpeed === 'fast' ? 5 : 8;
+      for (let t = 0; t < spinTicks; t++) {
+        renderDiceFace(Math.floor(Math.random() * 6) + 1);
+        SoundFX.diceTick(t);
+        await sleep(state.animSpeed === 'fast' ? 35 : 52);
+      }
+
+      renderDiceFace(action.roll);
+      SoundFX.diceResult(action.roll);
+      diceBox.classList.remove('animate-dice-roll');
+      setStatusMessage(`${player.name} melempar dadu angka ${action.roll}!`);
+      await sleep(state.animSpeed === 'fast' ? 140 : 240);
+
+      player.pos = action.fromPos;
+      await moveTokenStepByStep(actorIdx, action.roll);
+
+      if (action.specialType === 'ladder') {
+        setStatusMessage(`🪜 Hebat! ${player.name} naik tangga ke petak ${action.finalPos}!`);
+        SoundFX.ladderClimb();
+        await slideTokenSmooth(actorIdx, action.finalPos);
+      } else if (action.specialType === 'snake') {
+        setStatusMessage(`🐍 Ups! ${player.name} terkena ular dan turun ke petak ${action.finalPos}!`);
+        SoundFX.snakeSlide();
+        await slideTokenSmooth(actorIdx, action.finalPos);
+      }
+
+      if (roomData.players) {
+        roomData.players.forEach((rp, idx) => {
+          if (state.players[idx]) state.players[idx].pos = rp.pos;
+        });
+      }
+      updateTokensPosition();
+
+      if (action.won) {
+        state.isAnimating = false;
+        handleVictory(player);
+        return;
+      }
+
+      state.currentTurn = roomData.currentTurn || 0;
       state.isAnimating = false;
-      renderTokens();
       updateGameHUD();
+
+      if (action.bonusTurn) {
+        setStatusMessage(`🎲 Angka 6! ${player.name} mendapat bonus lempar dadu lagi!`);
+      } else {
+        const nextP = state.players[state.currentTurn];
+        if (nextP) setStatusMessage(`Giliran ${nextP.name}!`);
+      }
     }
 
     async function sendQuickEmote(emoteText) {
       if (state.lobbyMode !== 'online' || !state.online.roomCode || !window.OnlineService) return;
       const me = state.players.find(p => p.uid === window.OnlineService.uid);
       const senderName = me ? me.name : state.online.nickname;
-      await window.OnlineService.updateRoom(state.online.roomCode, {
-        lastEmote: {
-          id: `${Date.now()}_${Math.random().toString(36).slice(2, 6)}`,
-          senderName,
-          text: emoteText
-        }
-      });
+      await window.OnlineService.sendEmote(senderName, emoteText);
     }
 
     function displayFloatingEmote(senderName, text) {
-      SoundFX.emotePop();
       const layer = document.getElementById('emoteOverlayLayer');
       if (!layer) return;
+      SoundFX.emotePop();
+
       const bubble = document.createElement('div');
-      bubble.className = 'animate-emote-pop absolute left-1/2 bottom-12 px-4 py-2 rounded-2xl bg-white/95 border-[2.5px] border-[#2E234E] shadow-lg text-center whitespace-nowrap';
-      bubble.innerHTML = `<span class="text-[11px] font-black text-indigo-700 block leading-none">${senderName}</span><span class="font-fredoka text-base sm:text-lg font-bold text-[#2E234E]">${text}</span>`;
+      const leftPct = 25 + Math.random() * 50;
+      const topPct = 35 + Math.random() * 35;
+      bubble.style.left = `${leftPct}%`;
+      bubble.style.top = `${topPct}%`;
+      bubble.className = 'animate-emote-pop absolute px-3.5 py-1.5 rounded-full bg-white/95 border-[2.5px] border-[#2E234E] shadow-lg flex items-center gap-1.5 whitespace-nowrap';
+      bubble.innerHTML = `
+        <span class="text-[11px] font-black text-indigo-700">${senderName}:</span>
+        <span class="font-fredoka text-sm sm:text-base font-bold text-[#2E234E]">${text}</span>
+      `;
       layer.appendChild(bubble);
       setTimeout(() => bubble.remove(), 2350);
     }
 
-    function checkBotTurn() {
-      const curr = state.players[state.currentTurn];
-      if (!state.gameOver && !state.isAnimating && curr && curr.isBot) {
-        setTimeout(() => {
-          if (!state.gameOver && !state.isAnimating && state.players[state.currentTurn].isBot) {
-            executeTurn();
-          }
-        }, 750);
-      }
-    }
-
-    async function executeTurn() {
+    async function executeRoll() {
       state.isAnimating = true;
       updateGameHUD();
 
-      const curr = state.players[state.currentTurn];
+      const player = state.players[state.currentTurn];
       const diceBox = document.getElementById('diceBox');
       diceBox.classList.add('animate-dice-roll');
 
-      // Rapid visual roll faces
-      for (let i = 0; i < 6; i++) {
-        drawDiceFace(Math.floor(Math.random() * 6) + 1);
-        SoundFX.diceTick(i);
-        await sleep(65);
+      const spinTicks = state.animSpeed === 'fast' ? 5 : 8;
+      for (let t = 0; t < spinTicks; t++) {
+        renderDiceFace(Math.floor(Math.random() * 6) + 1);
+        SoundFX.diceTick(t);
+        await sleep(state.animSpeed === 'fast' ? 35 : 52);
       }
 
       const roll = Math.floor(Math.random() * 6) + 1;
-      drawDiceFace(roll);
+      renderDiceFace(roll);
       SoundFX.diceResult(roll);
       diceBox.classList.remove('animate-dice-roll');
+      setStatusMessage(`${player.name} melempar dadu angka ${roll}!`);
 
-      const statusEl = document.getElementById('gameStatusMsg');
-      statusEl.textContent = `${curr.name} mendapat dadu angka ${roll}!`;
+      await sleep(state.animSpeed === 'fast' ? 140 : 240);
 
-      // Step-by-step forward movement (bounce back if > 100)
-      const stepDelay = state.animSpeed === 'fast' ? 120 : 230;
-      let direction = 1;
-      for (let s = 0; s < roll; s++) {
-        if (curr.pos === 100) direction = -1;
-        curr.pos += direction;
-        SoundFX.tokenHop(curr.pos);
-        renderTokens();
-        updateGameHUD();
-        await sleep(stepDelay);
-      }
+      await moveTokenStepByStep(state.currentTurn, roll);
 
-      // Check Ladder or Snake
-      if (LADDERS[curr.pos]) {
-        const dest = LADDERS[curr.pos];
-        statusEl.textContent = `🪜 Hebat! ${curr.name} menaiki tangga ke petak ${dest}!`;
+      const landedPos = player.pos;
+      if (LADDERS[landedPos]) {
+        const dest = LADDERS[landedPos];
+        setStatusMessage(`🪜 Hebat! ${player.name} naik tangga dari ${landedPos} ke ${dest}!`);
         SoundFX.ladderClimb();
-        await sleep(320);
-        curr.pos = dest;
-        renderTokens();
-        updateGameHUD();
-        await sleep(350);
-      } else if (SNAKES[curr.pos]) {
-        const dest = SNAKES[curr.pos];
-        statusEl.textContent = `🐍 Ups! ${curr.name} tergelincir ular turun ke petak ${dest}!`;
+        await slideTokenSmooth(state.currentTurn, dest);
+      } else if (SNAKES[landedPos]) {
+        const dest = SNAKES[landedPos];
+        setStatusMessage(`🐍 Ups! ${player.name} terkena ular di ${landedPos} dan turun ke ${dest}!`);
         SoundFX.snakeSlide();
-        await sleep(320);
-        curr.pos = dest;
-        renderTokens();
-        updateGameHUD();
-        await sleep(350);
+        await slideTokenSmooth(state.currentTurn, dest);
       }
 
-      // Check Victory
-      if (curr.pos === 100) {
-        state.gameOver = true;
+      if (player.pos === 100) {
         state.isAnimating = false;
-        SoundFX.victoryFanfare();
-        state.wins[curr.name] = (state.wins[curr.name] || 0) + 1;
-        localStorage.setItem('snl_fantasy_wins', JSON.stringify(state.wins));
-        const av = AVATARS.find(a => a.id === curr.avatarId) || AVATARS[0];
-        document.getElementById('winnerAvatarShowcase').innerHTML = av.svg;
-        document.getElementById('winnerNameText').textContent = curr.name;
-        const rematchBtn = document.getElementById('btnVictoryRematch');
-        if (rematchBtn) rematchBtn.classList.remove('hidden');
-        openModal('modalVictory');
+        handleVictory(player);
         return;
       }
 
-      // Advance Turn or Bonus Turn on 6
-      if (roll === 6 && state.extraTurnOnSix) {
-        statusEl.textContent = `🎲 Angka 6! ${curr.name} mendapat bonus lempar dadu lagi!`;
+      const gotExtraTurn = roll === 6 && state.extraTurnOnSix;
+      if (gotExtraTurn) {
+        setStatusMessage(`🎲 Angka 6! ${player.name} mendapat bonus lempar dadu lagi!`);
       } else {
         state.currentTurn = (state.currentTurn + 1) % state.playerCount;
-        const nextPlayer = state.players[state.currentTurn];
-        statusEl.textContent = `Giliran ${nextPlayer.name}!`;
+        setStatusMessage(`Giliran ${state.players[state.currentTurn].name}!`);
       }
 
       state.isAnimating = false;
       updateGameHUD();
-      checkBotTurn();
+
+      const nextPlayer = state.players[state.currentTurn];
+      if (nextPlayer && nextPlayer.isBot && !state.gameOver) {
+        await sleep(state.animSpeed === 'fast' ? 400 : 650);
+        executeRoll();
+      }
+    }
+
+    async function moveTokenStepByStep(playerIdx, steps) {
+      const player = state.players[playerIdx];
+      const tokenEl = document.getElementById(`token-p${playerIdx}`);
+      let direction = 1;
+
+      for (let s = 0; s < steps; s++) {
+        if (player.pos === 100) direction = -1;
+        player.pos += direction;
+
+        if (tokenEl) {
+          tokenEl.classList.remove('animate-token-hop');
+          void tokenEl.offsetWidth;
+          tokenEl.classList.add('animate-token-hop');
+        }
+        SoundFX.tokenHop(player.pos);
+        updateTokensPosition();
+        updateGameHUD();
+        await sleep(state.animSpeed === 'fast' ? 115 : 210);
+      }
+    }
+
+    async function slideTokenSmooth(playerIdx, destTile) {
+      await sleep(160);
+      state.players[playerIdx].pos = destTile;
+      updateTokensPosition();
+      updateGameHUD();
+      await sleep(state.animSpeed === 'fast' ? 220 : 380);
+    }
+
+    function handleVictory(winner) {
+      state.gameOver = true;
+      SoundFX.victoryFanfare();
+
+      state.wins[winner.name] = (state.wins[winner.name] || 0) + 1;
+      localStorage.setItem('snl_fantasy_wins', JSON.stringify(state.wins));
+
+      const avatar = AVATARS.find(a => a.id === winner.avatarId) || AVATARS[0];
+      document.getElementById('victoryAvatarBox').innerHTML = avatar.svg;
+      document.getElementById('victoryAvatarBox').style.background = avatar.bg;
+      document.getElementById('victoryWinnerName').textContent = `${winner.name} Menang!`;
+      document.getElementById('victorySubtitle').textContent = `Berhasil menaklukkan papan dan mencapai puncak kastil di petak 100!`;
+      openModal('modalVictory');
     }
 
     function sleep(ms) {
@@ -2638,9 +2922,19 @@
 
     // Initialize Lobby on Load
     window.addEventListener('DOMContentLoaded', () => {
-      switchLobbyMode('local');
       setPlayerCount(2);
       syncSettingsUI();
+
+      // Auto-switch to Online Multiplayer & pre-fill code if opened via ?room=XXXXX link
+      const params = new URLSearchParams(window.location.search);
+      const inviteRoom = (params.get('room') || '').trim().toUpperCase().replace(/[^A-Z0-9]/g, '');
+      if (inviteRoom.length >= 4) {
+        switchLobbyMode('online');
+        const joinInput = document.getElementById('joinRoomCodeInput');
+        if (joinInput) joinInput.value = inviteRoom.slice(0, 5);
+      } else {
+        switchLobbyMode('local');
+      }
     });
   </script>
 </body>
